@@ -1,0 +1,37 @@
+format = 1
+
+[[pack]]
+file = "basic-v2.en.ksdoc"
+id = "basic-v2"
+lang = "en"
+title = "BASIC V2"
+version = "1.0"
+size = 22666
+sha256 = "57893f9b052b5f0158bbadb4e4f9913322192f71be0872d98dc41ee3998aa762"
+
+[[pack]]
+file = "basic-v2.fr.ksdoc"
+id = "basic-v2"
+lang = "fr"
+title = "BASIC V2"
+version = "1.0"
+size = 24591
+sha256 = "393a06de417d4490ce0dcbb31228f190a61cc89bb61e24ce73262c7e326d9fc4"
+
+[[pack]]
+file = "c64-memory.en.ksdoc"
+id = "c64-memory"
+lang = "en"
+title = "C64 memory map"
+version = "1.0"
+size = 15822
+sha256 = "9c8f39b05efd5a569e36a8d824c596ae3869bcbe1e2b30abead31eab974f4eaf"
+
+[[pack]]
+file = "c64-memory.fr.ksdoc"
+id = "c64-memory"
+lang = "fr"
+title = "Carte mémoire du C64"
+version = "1.0"
+size = 17224
+sha256 = "7f241056852278108e3a9732e33f556869dde24e4f0c79f43ca9ce49f26fab4c"

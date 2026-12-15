@@ -32,8 +32,13 @@ IDE rely on them. Only the texts are translated.
 scripts/build.sh
 ```
 
-builds `dist/<id>.<lang>.ksdoc` with the `ksdoc` tool of Kernal Studio (repository next to
-this one, or `KERNAL_STUDIO=/path`). Kernal Studio's `packaging/linux/install.sh` installs
+builds `dist/<id>.<lang>.ksdoc` and `dist/index.toml` with the `ksdoc` tool of Kernal
+Studio (repository next to this one, or `KERNAL_STUDIO=/path`).
+
+`dist/` is versioned on purpose: it is what Kernal Studio installs and downloads. Rebuild
+it and commit it with every change of `manuals/`. `index.toml` lists each pack with its
+identifier, language, title, version, size and SHA-256, so that the IDE can offer the
+packs it lacks and check what it downloads. Kernal Studio's `packaging/linux/install.sh` installs
 the packs of `../kernal-studio-docs/dist`; a single pack can also be added from the IDE
 (Settings > Tools > Documentation > Import a pack…).
 
