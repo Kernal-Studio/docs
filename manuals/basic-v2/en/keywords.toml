@@ -1,0 +1,750 @@
+language = "basic-v2"
+
+[[keyword]]
+name = "END"
+abbrev = "eN"
+token = 0x80
+syntax = "END"
+summary = "Ends the program and returns to READY."
+description = """Stops the program without any message. Unlike [STOP](#stop) it does not print `BREAK`, but [CONT](#cont) can still resume after it if more lines follow.
+
+END is optional at the very end of a program; it is mostly used to stop before subroutines placed at the end."""
+
+[[keyword]]
+name = "FOR"
+abbrev = "fO"
+token = 0x81
+syntax = "FOR variable = start TO limit [STEP increment]"
+summary = "Starts a counted loop closed by NEXT."
+description = """Sets the variable to the start value and remembers the limit and the increment (1 by default). Each [NEXT](#next) adds the increment and loops back while the limit is not passed.
+
+```basic
+10 FOR I=10 TO 1 STEP -1:PRINT I;:NEXT
+```
+
+The variable must be a simple floating-point variable. The body always runs at least once. See [Loops](#loops)."""
+
+[[keyword]]
+name = "NEXT"
+abbrev = "nE"
+token = 0x82
+syntax = "NEXT [variable [, variable …]]"
+summary = "Closes a FOR loop: increments the counter and loops back if needed."
+description = """Without a variable, NEXT closes the innermost loop. With several variables, it closes nested loops in order: `NEXT J,I` is the same as `NEXT J:NEXT I`.
+
+A NEXT that matches no open FOR gives `?NEXT WITHOUT FOR ERROR`. Omitting the variable is slightly faster."""
+
+[[keyword]]
+name = "DATA"
+abbrev = "dA"
+token = 0x83
+syntax = "DATA constant [, constant …]"
+summary = "Stores constants in the program, to be read by READ."
+description = """DATA lines are skipped during execution; their items are read in order by [READ](#read), from the first DATA of the program to the last, whatever the line they are on.
+
+```basic
+10 READ N$,X:PRINT N$;X
+20 DATA "SPEED",12
+```
+
+Strings need quotes only if they contain commas, colons or leading spaces. [RESTORE](#restore) starts reading again from the first item."""
+
+[[keyword]]
+name = "INPUT"
+token = 0x85
+syntax = "INPUT [\"prompt\";] variable [, variable …]"
+summary = "Asks the user to type values on the keyboard."
+description = """Prints the optional prompt, then `? `, and waits for a line ended by RETURN. Typed values are separated by commas and assigned to the variables in order.
+
+```basic
+10 INPUT "YOUR NAME";N$
+20 PRINT "HELLO ";N$
+```
+
+A non-numeric answer for a numeric variable prints `?REDO FROM START`. Pressing RETURN without typing anything leaves the variable unchanged. INPUT is not allowed in direct mode. See [INPUT messages](#input-messages)."""
+
+[[keyword]]
+name = "INPUT#"
+abbrev = "iN"
+token = 0x84
+syntax = "INPUT# file, variable [, variable …]"
+summary = "Reads values from an open logical file into variables."
+description = """Works like [INPUT](#input) but reads from the file opened with that number, without prompt or question mark. Values are separated by commas or carriage returns in the file.
+
+```basic
+10 OPEN 2,8,2,"DATA,S,R"
+20 INPUT#2,A$:PRINT A$
+30 IF ST=0 THEN 20
+40 CLOSE 2
+```
+
+Records longer than the 88-character input buffer cannot be read in one piece; the status variable `ST` signals the end of the file (64). Use only in a program."""
+
+[[keyword]]
+name = "DIM"
+abbrev = "dI"
+token = 0x86
+syntax = "DIM name(max [, max …]) [, name(…) …]"
+summary = "Declares arrays and their size."
+description = """Creates one or more arrays, giving the highest index of each dimension; indices start at 0. All elements start at 0 or the empty string.
+
+```basic
+10 DIM A(100),B$(20),M%(7,7)
+```
+
+An array can be declared only once (`?REDIM'D ARRAY ERROR`). Arrays used without DIM get indices 0 to 10. See [Arrays](#arrays)."""
+
+[[keyword]]
+name = "READ"
+abbrev = "rE"
+token = 0x87
+syntax = "READ variable [, variable …]"
+summary = "Reads the next DATA items into variables."
+description = """Takes the next items from the [DATA](#data) statements, in program order. Reading past the last item gives `?OUT OF DATA ERROR`; reading text into a numeric variable gives `?SYNTAX ERROR` on the DATA line.
+
+```basic
+10 FOR I=1 TO 3:READ X:PRINT X:NEXT
+20 DATA 5,10,15
+```"""
+
+[[keyword]]
+name = "LET"
+abbrev = "lE"
+token = 0x88
+syntax = "[LET] variable = expression"
+summary = "Assigns a value to a variable (the keyword is optional)."
+description = """`LET A=5` and `A=5` are identical; LET is almost never written, since it takes space and time. The value must have the type of the variable (`?TYPE MISMATCH ERROR` otherwise); a number assigned to an integer variable is truncated."""
+
+[[keyword]]
+name = "GOTO"
+abbrev = "gO"
+token = 0x89
+syntax = "GOTO line"
+summary = "Continues execution at the given line."
+description = """Jumps unconditionally to a line number, which must be a constant. A line that does not exist gives `?UNDEF'D STATEMENT ERROR`.
+
+In direct mode, `GOTO line` starts the program at that line without clearing the variables, unlike [RUN](#run). It may also be written `GO TO`."""
+
+[[keyword]]
+name = "RUN"
+abbrev = "rU"
+token = 0x8A
+syntax = "RUN [line]"
+summary = "Clears the variables and starts the program."
+description = """Clears all variables, arrays, open-file table and [DATA](#data) pointer, then runs the program from its first line or from the given line.
+
+To start without losing the variables, use `GOTO line` in direct mode instead."""
+
+[[keyword]]
+name = "IF"
+token = 0x8B
+syntax = "IF expression THEN statements | IF expression THEN line | IF expression GOTO line"
+summary = "Executes the rest of the line only when a condition is true."
+description = """The expression is true when non-zero. When it is false, everything after THEN on the same line is skipped and execution moves to the next line.
+
+```basic
+10 IF X>100 THEN X=100:PRINT "LIMIT"
+20 IF A$="Y" THEN 500
+```
+
+There is no ELSE. See [Conditions](#conditions)."""
+
+[[keyword]]
+name = "RESTORE"
+abbrev = "reS"
+token = 0x8C
+syntax = "RESTORE"
+summary = "Makes the next READ start again from the first DATA item."
+description = """Resets the DATA pointer to the beginning of the program. BASIC V2 does not accept a line number: to reach a given DATA line, RESTORE then READ and discard the items before it."""
+
+[[keyword]]
+name = "GOSUB"
+abbrev = "goS"
+token = 0x8D
+syntax = "GOSUB line"
+summary = "Calls a subroutine that ends with RETURN."
+description = """Saves the current position on the stack and jumps to the line; [RETURN](#return) comes back to the statement following the GOSUB.
+
+```basic
+10 GOSUB 1000:PRINT "BACK"
+20 END
+1000 PRINT "IN SUBROUTINE":RETURN
+```
+
+Subroutines may call other subroutines; too deep a nesting gives `?OUT OF MEMORY ERROR`."""
+
+[[keyword]]
+name = "RETURN"
+abbrev = "reT"
+token = 0x8E
+syntax = "RETURN"
+summary = "Returns from a subroutine to the statement after its GOSUB."
+description = """Takes the most recent [GOSUB](#gosub) off the stack and continues after it. Any FOR loop opened inside the subroutine is discarded at the same time. Without a pending GOSUB: `?RETURN WITHOUT GOSUB ERROR`.
+
+Note that RETURN is also the name of the key that ends a typed line."""
+
+[[keyword]]
+name = "REM"
+token = 0x8F
+syntax = "REM [comment]"
+summary = "Comment: the rest of the line is ignored."
+description = """Everything after REM up to the end of the line is ignored, including colons. The comment is not tokenized, but keywords typed after REM with shifted abbreviations may list strangely.
+
+```basic
+10 REM *** MAIN LOOP ***
+```
+
+Comments take memory and a little time: they are often removed from finished programs."""
+
+[[keyword]]
+name = "STOP"
+abbrev = "sT"
+token = 0x90
+syntax = "STOP"
+summary = "Stops the program and prints BREAK IN line."
+description = """Has the same effect as pressing RUN/STOP. Variables are kept and can be inspected in direct mode; [CONT](#cont) resumes after the STOP. Useful for debugging."""
+
+[[keyword]]
+name = "ON"
+token = 0x91
+syntax = "ON expression GOTO line [, line …] | ON expression GOSUB line [, line …]"
+summary = "Jumps to the n-th line of a list, according to a value."
+description = """The value is truncated to an integer: 1 selects the first line, 2 the second… A value of 0 or larger than the list continues with the next statement; a negative value or one above 255 gives `?ILLEGAL QUANTITY ERROR`.
+
+```basic
+10 ON M GOSUB 100,200,300
+```
+
+See [Computed jumps](#computed-jumps)."""
+
+[[keyword]]
+name = "WAIT"
+abbrev = "wA"
+token = 0x92
+syntax = "WAIT address, mask [, invert]"
+summary = "Pauses until some bits of a memory location change."
+description = """Reads the address repeatedly, applies an exclusive-or with `invert` (0 if absent), then an AND with `mask`, and continues as soon as the result is non-zero.
+
+```basic
+WAIT 198,255
+```
+
+waits for a key press. RUN/STOP does not interrupt a WAIT; only RUN/STOP + RESTORE does. See [Waiting for hardware](#waiting-for-hardware)."""
+
+[[keyword]]
+name = "LOAD"
+abbrev = "lO"
+token = 0x93
+syntax = "LOAD [\"name\" [, device [, secondary]]]"
+summary = "Loads a program or a file from tape or disk."
+description = """Without arguments, loads the next program from the cassette. With a device number (8 for the usual disk drive), loads the named file. With secondary address 1, the file is loaded at the address stored in its first two bytes instead of the start of BASIC.
+
+```basic
+LOAD "GAME",8
+LOAD "SPRITES",8,1
+```
+
+Inside a program, LOAD chains: the new program runs from its first line with the variables kept. See [Loading and saving](#loading-and-saving)."""
+
+[[keyword]]
+name = "SAVE"
+abbrev = "sA"
+token = 0x94
+syntax = "SAVE [\"name\" [, device [, secondary]]]"
+summary = "Saves the program in memory to tape or disk."
+description = """Writes the BASIC program to the cassette (default) or to the given device. On disk, a name is required and an existing file is not replaced unless the name starts with `@0:`, a feature known to be unreliable on some drives.
+
+```basic
+SAVE "GAME",8
+```
+
+On tape, secondary address 1 saves for a fixed-address reload, 2 adds an end-of-tape mark."""
+
+[[keyword]]
+name = "VERIFY"
+abbrev = "vE"
+token = 0x95
+syntax = "VERIFY [\"name\" [, device [, secondary]]]"
+summary = "Compares a saved file with the program in memory."
+description = """Reads the file like [LOAD](#load) but only compares it with memory. Prints `OK` when they match, `?VERIFY ERROR` otherwise. Useful after a SAVE on tape."""
+
+[[keyword]]
+name = "DEF"
+abbrev = "dE"
+token = 0x96
+syntax = "DEF FN name(variable) = expression"
+summary = "Defines a one-line numeric function, called with FN."
+description = """The function has exactly one numeric parameter and returns a numeric value; the parameter name is local to the formula, other variables are read at call time.
+
+```basic
+10 DEF FN SQ(X)=X*X+1
+20 PRINT FN SQ(3)
+```
+
+DEF must be executed before the first call (`?UNDEF'D FUNCTION ERROR`), and only in a program."""
+
+[[keyword]]
+name = "POKE"
+abbrev = "pO"
+token = 0x97
+syntax = "POKE address, value"
+summary = "Writes a byte into memory."
+description = """Stores a value from 0 to 255 at an address from 0 to 65535. It is the way to drive the hardware from BASIC: colours, sprites, sound.
+
+```basic
+POKE 53280,2
+```
+
+turns the border red. A wrong POKE in system areas can crash the machine. See [PEEK and POKE](#peek-and-poke)."""
+
+[[keyword]]
+name = "PRINT"
+abbrev = "?"
+token = 0x99
+syntax = "PRINT [expression] [; | ,] [expression] …"
+summary = "Writes values on the screen (or to the CMD device)."
+description = """Prints numbers, strings and the results of [TAB(](#tab) and [SPC(](#spc). A semicolon joins values, a comma moves to the next 10-column zone, and a final separator keeps the cursor on the line.
+
+```basic
+10 PRINT "SCORE:";S,"LIVES:";L
+20 PRINT CHR$(147);
+```
+
+Numbers get a leading space (or minus sign) and a trailing space. See [Printing on the screen](#printing)."""
+
+[[keyword]]
+name = "PRINT#"
+abbrev = "pR"
+token = 0x98
+syntax = "PRINT# file [, expression [; | ,] …]"
+summary = "Writes values to an open logical file."
+description = """Works like [PRINT](#print) but sends the characters to the file opened with that number. A comma after the file number is required; in the list, `;` and `,` separate values as in PRINT.
+
+```basic
+PRINT#1,A$;",";B
+```
+
+Note that `?#` is not an abbreviation of PRINT#: it gives the PRINT token followed by `#`, which causes `?SYNTAX ERROR`."""
+
+[[keyword]]
+name = "CONT"
+abbrev = "cO"
+token = 0x9A
+syntax = "CONT"
+summary = "Resumes a program stopped by STOP, END or RUN/STOP."
+description = """Continues from the statement after the stop, with the variables as they are (they may have been changed in direct mode). After an error, or once the program has been edited, CONT gives `?CAN'T CONTINUE ERROR`."""
+
+[[keyword]]
+name = "LIST"
+abbrev = "lI"
+token = 0x9B
+syntax = "LIST [first] [- [last]]"
+summary = "Shows the program lines."
+description = """Lists the whole program or part of it:
+
+- `LIST` all lines
+- `LIST 100` line 100 only
+- `LIST 100-200` lines 100 to 200
+- `LIST -200` up to line 200
+- `LIST 100-` from line 100 to the end
+
+Holding CTRL slows the listing, RUN/STOP interrupts it. Used in a program, LIST stops the program after listing."""
+
+[[keyword]]
+name = "CLR"
+abbrev = "cL"
+token = 0x9C
+syntax = "CLR"
+summary = "Erases all variables and arrays, keeping the program."
+description = """Clears variables, arrays, strings, the FOR and GOSUB stack and the DATA pointer, and forgets open files without closing them properly. Used after changing the BASIC memory limits with POKE."""
+
+[[keyword]]
+name = "CMD"
+abbrev = "cM"
+token = 0x9D
+syntax = "CMD file [, expression …]"
+summary = "Redirects the normal output to an open logical file."
+description = """After CMD, PRINT and LIST send their output to the file instead of the screen. The optional list is printed to the file at once.
+
+```basic
+OPEN 4,4:CMD 4:LIST
+PRINT#4:CLOSE 4
+```
+
+Sending `PRINT#` to the file before closing it restores the output to the screen cleanly."""
+
+[[keyword]]
+name = "SYS"
+abbrev = "sY"
+token = 0x9E
+syntax = "SYS address"
+summary = "Calls a machine-language routine."
+description = """Loads A, X, Y and the status register from 780–783, jumps to the address, and stores the registers back when the routine returns with `RTS`.
+
+```basic
+SYS 49152
+SYS 64738
+```
+
+The second line resets the computer. See [Calling machine code](#machine-code)."""
+
+[[keyword]]
+name = "OPEN"
+abbrev = "oP"
+token = 0x9F
+syntax = "OPEN file [, device [, secondary [, \"name\"]]]"
+summary = "Opens a logical file on a device."
+description = """Associates a logical file number (1–255) with a device (keyboard 0, cassette 1 by default, screen 3, printer 4, disk 8…), a secondary address and a name or command string.
+
+```basic
+OPEN 1,8,2,"LOG,S,W"
+OPEN 15,8,15
+```
+
+Logical file numbers above 127 make PRINT# add a line feed after each carriage return, which some printers need. See [Logical files](#logical-files)."""
+
+[[keyword]]
+name = "CLOSE"
+abbrev = "clO"
+token = 0xA0
+syntax = "CLOSE file"
+summary = "Closes a logical file."
+description = """Finishes the transfer and frees the logical file number. Files written on disk must be closed, or they are left incomplete. Closing the command channel 15 of a disk drive closes all the files open on that drive."""
+
+[[keyword]]
+name = "GET"
+abbrev = "gE"
+token = 0xA1
+syntax = "GET variable [, variable …] | GET# file, variable [, variable …]"
+summary = "Reads one character from the keyboard, or from a file with GET#, without waiting."
+description = """GET returns the next key in the keyboard buffer, or the empty string if no key is waiting. With a numeric variable, any key other than a digit gives `?SYNTAX ERROR`, so string variables are preferred.
+
+```basic
+10 GET K$:IF K$="" THEN 10
+```
+
+`GET#` reads one byte from an open file; a zero byte reads as the empty string, so `ASC(A$+CHR$(0))` is used to get its code safely. Not allowed in direct mode."""
+
+[[keyword]]
+name = "NEW"
+token = 0xA2
+syntax = "NEW"
+summary = "Erases the program and the variables."
+description = """Deletes the program in memory and clears all variables. The program bytes are not really overwritten, but BASIC no longer sees them; save the program before using NEW."""
+
+[[keyword]]
+name = "TAB("
+abbrev = "tA"
+token = 0xA3
+syntax = "TAB(column)"
+summary = "In PRINT, moves the cursor to a column."
+description = """Moves the cursor right to the given column (0–255) of the logical line; if the cursor is already past it, nothing happens. Usable only in [PRINT](#print) and `PRINT#`.
+
+```basic
+PRINT "NAME";TAB(20);"SCORE"
+```"""
+
+[[keyword]]
+name = "TO"
+token = 0xA4
+syntax = "FOR variable = start TO limit"
+summary = "Introduces the limit of a FOR loop."
+description = """Used only in [FOR](#for). The `GO TO` spelling of GOTO also uses this token, after [GO](#go)."""
+
+[[keyword]]
+name = "FN"
+token = 0xA5
+syntax = "FN name(expression)"
+summary = "Calls a function defined with DEF."
+description = """Evaluates the formula given in [DEF](#def), with the argument in place of the parameter. Also written after DEF in the definition itself."""
+
+[[keyword]]
+name = "SPC("
+abbrev = "sP"
+token = 0xA6
+syntax = "SPC(count)"
+summary = "In PRINT, skips a number of columns."
+description = """Moves the cursor right by 0 to 255 positions. On the screen the skipped characters are not erased; to a file or printer, spaces are sent. Usable only in [PRINT](#print) and `PRINT#`."""
+
+[[keyword]]
+name = "THEN"
+abbrev = "tH"
+token = 0xA7
+syntax = "IF expression THEN statements | line"
+summary = "Introduces what IF does when its condition is true."
+description = """Followed by statements, or by a line number to jump to. See [IF](#if)."""
+
+[[keyword]]
+name = "NOT"
+abbrev = "nO"
+token = 0xA8
+syntax = "NOT expression"
+summary = "Logical negation, bit by bit on a 16-bit integer."
+description = """Inverts every bit of the value converted to an integer: `NOT X` equals `-X-1`. Since true is -1 and false 0, `NOT` also inverts a condition. Its priority is lower than the comparisons. See [Logical operators](#logical-operators)."""
+
+[[keyword]]
+name = "STEP"
+abbrev = "stE"
+token = 0xA9
+syntax = "FOR variable = start TO limit STEP increment"
+summary = "Gives the increment of a FOR loop."
+description = """Optional; the increment defaults to 1. It can be negative to count down, or fractional. A STEP of 0 makes an endless loop."""
+
+[[keyword]]
+name = "+"
+token = 0xAA
+summary = "a + b: adds two numbers, or joins two strings."
+
+[[keyword]]
+name = "-"
+token = 0xAB
+summary = "a - b: subtraction; -a: negation."
+
+[[keyword]]
+name = "*"
+token = 0xAC
+summary = "a * b: multiplication."
+
+[[keyword]]
+name = "/"
+token = 0xAD
+summary = "a / b: division (by zero: ?DIVISION BY ZERO ERROR)."
+
+[[keyword]]
+name = "^"
+token = 0xAE
+summary = "a ^ b: a raised to the power b (typed with the up-arrow key)."
+
+[[keyword]]
+name = "AND"
+abbrev = "aN"
+token = 0xAF
+syntax = "a AND b"
+summary = "Logical and, bit by bit on 16-bit integers."
+description = """Combines conditions (`IF X>0 AND X<40`) or masks bits (`PEEK(53265) AND 127`). Operands must lie between -32768 and 32767. See [Logical operators](#logical-operators)."""
+
+[[keyword]]
+name = "OR"
+token = 0xB0
+syntax = "a OR b"
+summary = "Logical or, bit by bit on 16-bit integers."
+description = """Combines conditions (`IF K$="Y" OR K$="N"`) or sets bits (`PEEK(53269) OR 1`). Operands must lie between -32768 and 32767."""
+
+[[keyword]]
+name = ">"
+token = 0xB1
+summary = "a > b: greater than; a >= b: greater than or equal. Gives -1 (true) or 0 (false)."
+
+[[keyword]]
+name = "="
+token = 0xB2
+summary = "a = b: equality test giving -1 or 0; also the assignment sign."
+
+[[keyword]]
+name = "<"
+token = 0xB3
+summary = "a < b: less than; a <= b: less than or equal; a <> b: different. Gives -1 (true) or 0 (false)."
+
+[[keyword]]
+name = "SGN"
+abbrev = "sG"
+token = 0xB4
+syntax = "SGN(x)"
+summary = "Sign of a number: -1, 0 or 1."
+description = """Returns -1 if x is negative, 0 if it is zero, 1 if it is positive."""
+
+[[keyword]]
+name = "INT"
+token = 0xB5
+syntax = "INT(x)"
+summary = "Largest integer less than or equal to a number."
+description = """Rounds down: `INT(3.7)` is 3, `INT(-3.2)` is -4. To round to the nearest integer: `INT(X+.5)`. The result stays a floating-point value, so it may exceed the integer range."""
+
+[[keyword]]
+name = "ABS"
+abbrev = "aB"
+token = 0xB6
+syntax = "ABS(x)"
+summary = "Absolute value of a number."
+description = """Returns x without its sign: `ABS(-5)` is 5."""
+
+[[keyword]]
+name = "USR"
+abbrev = "uS"
+token = 0xB7
+syntax = "USR(x)"
+summary = "Calls a machine-language function whose address is stored in 785–786."
+description = """Puts x in the floating-point accumulator and jumps to the address held in 785–786 (low byte first); the routine returns its result in the same accumulator. By default the vector points to a routine giving `?ILLEGAL QUANTITY ERROR`. See [Calling machine code](#machine-code)."""
+
+[[keyword]]
+name = "FRE"
+abbrev = "fR"
+token = 0xB8
+syntax = "FRE(x)"
+summary = "Free memory in bytes; the argument is ignored."
+description = """Returns the space left between the arrays and the strings, after collecting unused strings. The result is a signed 16-bit value: above 32767 it is negative, and `FRE(0)+65536` gives the real figure."""
+
+[[keyword]]
+name = "POS"
+token = 0xB9
+syntax = "POS(x)"
+summary = "Current cursor column; the argument is ignored."
+description = """Returns the cursor position in the current logical line, from 0 to 79."""
+
+[[keyword]]
+name = "SQR"
+abbrev = "sQ"
+token = 0xBA
+syntax = "SQR(x)"
+summary = "Square root."
+description = """Returns the square root of x, which must not be negative (`?ILLEGAL QUANTITY ERROR`)."""
+
+[[keyword]]
+name = "RND"
+abbrev = "rN"
+token = 0xBB
+syntax = "RND(x)"
+summary = "Pseudo-random number between 0 and 1."
+description = """With x positive, returns the next number of the sequence; with x negative, restarts a sequence determined by x; with x = 0, takes a value from the hardware timers.
+
+```basic
+10 D=INT(RND(1)*6)+1
+```
+
+gives a die roll from 1 to 6. `X=RND(-TI)` at the start of a program gives a different sequence on each run."""
+
+[[keyword]]
+name = "LOG"
+token = 0xBC
+syntax = "LOG(x)"
+summary = "Natural logarithm."
+description = """Returns the logarithm in base e of x, which must be positive. The base-10 logarithm is `LOG(X)/LOG(10)`."""
+
+[[keyword]]
+name = "EXP"
+abbrev = "eX"
+token = 0xBD
+syntax = "EXP(x)"
+summary = "e raised to a power."
+description = """Returns e (2.71828183) to the power x; above about 88 the result overflows."""
+
+[[keyword]]
+name = "COS"
+token = 0xBE
+syntax = "COS(x)"
+summary = "Cosine of an angle in radians."
+description = """For degrees, multiply by π/180: `COS(A*π/180)`."""
+
+[[keyword]]
+name = "SIN"
+abbrev = "sI"
+token = 0xBF
+syntax = "SIN(x)"
+summary = "Sine of an angle in radians."
+description = """For degrees, multiply by π/180: `SIN(A*π/180)`."""
+
+[[keyword]]
+name = "TAN"
+token = 0xC0
+syntax = "TAN(x)"
+summary = "Tangent of an angle in radians."
+description = """Angles close to π/2 (plus a multiple of π) give very large results. For degrees, multiply by π/180."""
+
+[[keyword]]
+name = "ATN"
+abbrev = "aT"
+token = 0xC1
+syntax = "ATN(x)"
+summary = "Arctangent, in radians."
+description = """Returns the angle, between -π/2 and π/2, whose tangent is x."""
+
+[[keyword]]
+name = "PEEK"
+abbrev = "pE"
+token = 0xC2
+syntax = "PEEK(address)"
+summary = "Reads a byte from memory."
+description = """Returns the value (0–255) at an address from 0 to 65535. In ROM areas it reads the ROM.
+
+```basic
+PRINT PEEK(43)+256*PEEK(44)
+```
+
+prints the start address of the BASIC program. See [PEEK and POKE](#peek-and-poke)."""
+
+[[keyword]]
+name = "LEN"
+token = 0xC3
+syntax = "LEN(string)"
+summary = "Number of characters in a string."
+description = """Returns 0 to 255; control characters count like the others."""
+
+[[keyword]]
+name = "STR$"
+abbrev = "stR"
+token = 0xC4
+syntax = "STR$(x)"
+summary = "Converts a number to a string."
+description = """Gives the number as PRINT would show it, with a leading space for positive numbers but no trailing space: `STR$(12)` is `" 12"`. Use `MID$(STR$(X),2)` to drop the space."""
+
+[[keyword]]
+name = "VAL"
+abbrev = "vA"
+token = 0xC5
+syntax = "VAL(string)"
+summary = "Converts a string to a number."
+description = """Reads the number at the start of the string, stopping at the first character that cannot belong to it: `VAL("12AB")` is 12, `VAL("AB")` is 0."""
+
+[[keyword]]
+name = "ASC"
+abbrev = "aS"
+token = 0xC6
+syntax = "ASC(string)"
+summary = "PETSCII code of the first character of a string."
+description = """`ASC("A")` is 65. An empty string gives `?ILLEGAL QUANTITY ERROR`."""
+
+[[keyword]]
+name = "CHR$"
+abbrev = "cH"
+token = 0xC7
+syntax = "CHR$(code)"
+summary = "One-character string of a PETSCII code."
+description = """The code goes from 0 to 255. Useful for characters that are hard to type: `CHR$(34)` is the double quote, `CHR$(13)` a carriage return, `CHR$(147)` clears the screen, `CHR$(14)` switches to lowercase."""
+
+[[keyword]]
+name = "LEFT$"
+abbrev = "leF"
+token = 0xC8
+syntax = "LEFT$(string, n)"
+summary = "First n characters of a string."
+description = """`LEFT$("COMMODORE",3)` is `"COM"`. If n exceeds the length, the whole string is returned; n must be between 0 and 255."""
+
+[[keyword]]
+name = "RIGHT$"
+abbrev = "rI"
+token = 0xC9
+syntax = "RIGHT$(string, n)"
+summary = "Last n characters of a string."
+description = """`RIGHT$("COMMODORE",4)` is `"DORE"`. If n exceeds the length, the whole string is returned."""
+
+[[keyword]]
+name = "MID$"
+abbrev = "mI"
+token = 0xCA
+syntax = "MID$(string, start [, length])"
+summary = "Part of a string, from a position."
+description = """Positions start at 1. Without a length, returns everything from the start position to the end: `MID$("COMMODORE",4,3)` is `"MOD"`. A start of 0 gives `?ILLEGAL QUANTITY ERROR`. MID$ cannot be used on the left of `=` to modify a string."""
+
+[[keyword]]
+name = "GO"
+token = 0xCB
+syntax = "GO TO line"
+summary = "First half of the GO TO spelling of GOTO."
+description = """Allows writing `GO TO 100` with a space; it behaves exactly like [GOTO](#goto). It is useful only for readability."""
+
+[[keyword]]
+name = "π"
+token = 0xFF
+syntax = "π"
+summary = "The constant pi (3.14159265), typed with SHIFT and the up-arrow key."
+description = """Stored as a single byte in the program. Usable in any expression: `C=2*π*R`."""

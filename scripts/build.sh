@@ -1,0 +1,13 @@
+#!/bin/sh
+# Builds the documentation packs of manuals/ into dist/ and checks them.
+# Needs the Kernal Studio repository, for the ksdoc tool: next to this one
+# by default, or set KERNAL_STUDIO=/path/to/it.
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+studio=${KERNAL_STUDIO:-"$here/../IDE64"}
+ksdoc() {
+    cargo run --quiet --release --manifest-path "$studio/Cargo.toml" -p c64-docs --bin ksdoc -- "$@"
+}
+rm -rf "$here/dist"
+ksdoc build "$here"/manuals/*/ -o "$here/dist"
+ksdoc check "$here"/dist/*.ksdoc

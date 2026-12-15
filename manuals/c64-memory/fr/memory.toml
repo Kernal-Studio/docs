@@ -1,0 +1,2252 @@
+[[region]]
+start = 0x0000
+end = 0x00FF
+name = "Page zéro"
+kind = "zero-page"
+summary = "Page à accès rapide, utilisée par le port du processeur, le BASIC et le KERNAL."
+link = "c64-memory#system-area"
+
+[[region]]
+start = 0x00FB
+end = 0x00FE
+name = "Octets libres de la page zéro"
+kind = "free"
+summary = "Quatre octets de page zéro inutilisés par le BASIC et le KERNAL, pratiques pour des pointeurs."
+
+[[region]]
+start = 0x0100
+end = 0x01FF
+name = "Pile"
+kind = "stack"
+summary = "Pile du processeur, remplie à partir de $01FF en descendant."
+
+[[region]]
+start = 0x0200
+end = 0x03FF
+name = "Zone système"
+kind = "system"
+summary = "Tampon de saisie, tables de fichiers, tampon clavier, variables de l’éditeur, vecteurs en RAM et tampon cassette."
+link = "c64-memory#system-area"
+
+[[region]]
+start = 0x02A7
+end = 0x02FF
+name = "Octets système inutilisés"
+kind = "free"
+summary = "Inutilisés par le système ; libres pour de petites routines."
+
+[[region]]
+start = 0x0334
+end = 0x033B
+name = "Octets inutilisés après les vecteurs"
+kind = "free"
+summary = "Inutilisés par le système."
+
+[[region]]
+start = 0x03FC
+end = 0x03FF
+name = "Octets inutilisés après le tampon cassette"
+kind = "free"
+summary = "Inutilisés par le système."
+
+[[region]]
+start = 0x0400
+end = 0x07E7
+name = "Mémoire écran"
+kind = "video"
+summary = "Écran texte par défaut : 40×25 codes de caractères, un octet chacun."
+link = "c64-memory#vic-pointers"
+
+[[region]]
+start = 0x07E8
+end = 0x07F7
+name = "Octets inutilisés après l’écran"
+kind = "free"
+summary = "Entre l’écran par défaut et les pointeurs de sprites ; inutilisés par le système."
+
+[[region]]
+start = 0x07F8
+end = 0x07FF
+name = "Pointeurs de sprites"
+kind = "video"
+summary = "Pointeurs de forme des sprites 0-7 pour l’écran par défaut : forme à l’adresse pointeur × 64 dans la banque du VIC-II."
+link = "c64-memory#vic-pointers"
+
+[[region]]
+start = 0x0801
+end = 0x9FFF
+name = "Zone du programme BASIC"
+kind = "basic-program"
+summary = "Texte du programme BASIC, puis variables, tableaux et chaînes ($0800 doit valoir 0)."
+link = "c64-memory#basic-memory"
+
+[[region]]
+start = 0xA000
+end = 0xBFFF
+name = "RAM sous la ROM BASIC"
+kind = "free"
+summary = "RAM cachée par la ROM BASIC ; lisible quand LORAM ou HIRAM vaut 0, toujours accessible en écriture."
+link = "c64-memory#banking"
+
+[[region]]
+start = 0xA000
+end = 0xBFFF
+name = "ROM BASIC"
+kind = "basic"
+bank = "basic"
+summary = "Interpréteur BASIC V2."
+link = "c64-memory#banking"
+
+[[region]]
+start = 0xC000
+end = 0xCFFF
+name = "RAM libre"
+kind = "free"
+summary = "4 Ko de RAM jamais cachés par une ROM ni utilisés par le système."
+
+[[region]]
+start = 0xD000
+end = 0xDFFF
+name = "RAM sous les entrées-sorties"
+kind = "free"
+summary = "RAM cachée par les entrées-sorties ou la ROM de caractères ; lisible seulement quand $01 y montre la RAM, accessible en écriture quand les entrées-sorties sont masquées."
+link = "c64-memory#banking"
+
+[[region]]
+start = 0xD000
+end = 0xDFFF
+name = "ROM de caractères"
+kind = "video"
+bank = "chargen"
+summary = "Formes des caractères, 8 octets par caractère, deux jeux de 256 caractères."
+link = "c64-memory#vic-banks"
+
+[[region]]
+start = 0xD000
+end = 0xD7FF
+name = "Jeu majuscules et graphiques"
+kind = "video"
+bank = "chargen"
+summary = "Premier jeu de caractères : majuscules et symboles graphiques, normaux puis inversés."
+
+[[region]]
+start = 0xD800
+end = 0xDFFF
+name = "Jeu minuscules et majuscules"
+kind = "video"
+bank = "chargen"
+summary = "Second jeu de caractères : minuscules et majuscules, normales puis inversées."
+
+[[region]]
+start = 0xD000
+end = 0xDFFF
+name = "Zone des entrées-sorties"
+kind = "io"
+bank = "io"
+summary = "Registres du VIC-II, du SID et des CIA, RAM couleur et entrées-sorties d’extension."
+link = "c64-memory#banking"
+
+[[region]]
+start = 0xD000
+end = 0xD3FF
+name = "VIC-II"
+kind = "io"
+bank = "io"
+summary = "Registres du circuit vidéo $D000-$D02E, répétés tous les 64 octets."
+
+[[region]]
+start = 0xD400
+end = 0xD7FF
+name = "SID"
+kind = "io"
+bank = "io"
+summary = "Registres du circuit sonore $D400-$D41C, répétés tous les 32 octets."
+
+[[region]]
+start = 0xD800
+end = 0xDBFF
+name = "RAM couleur"
+kind = "color"
+bank = "io"
+summary = "1024 cellules de 4 bits : couleur de chaque caractère de l’écran ; seul le quartet de poids faible existe."
+link = "c64-memory#color-ram"
+
+[[region]]
+start = 0xDC00
+end = 0xDCFF
+name = "CIA 1"
+kind = "io"
+bank = "io"
+summary = "Clavier, manettes, paddles, temporisateurs ; pilote la ligne IRQ. Registres répétés tous les 16 octets."
+
+[[region]]
+start = 0xDD00
+end = 0xDDFF
+name = "CIA 2"
+kind = "io"
+bank = "io"
+summary = "Bus série, port utilisateur, RS-232, banque du VIC-II, temporisateurs ; pilote la ligne NMI. Registres répétés tous les 16 octets."
+link = "c64-memory#vic-banks"
+
+[[region]]
+start = 0xDE00
+end = 0xDEFF
+name = "I/O 1"
+kind = "cartridge"
+bank = "io"
+summary = "Zone du port d’extension (ligne I/O1), utilisée par certaines cartouches ; bus flottant sinon."
+link = "c64-memory#cartridges"
+
+[[region]]
+start = 0xDF00
+end = 0xDFFF
+name = "I/O 2"
+kind = "cartridge"
+bank = "io"
+summary = "Zone du port d’extension (ligne I/O2), utilisée par certaines cartouches ; bus flottant sinon."
+link = "c64-memory#cartridges"
+
+[[region]]
+start = 0xE000
+end = 0xFFFF
+name = "RAM sous la ROM KERNAL"
+kind = "free"
+summary = "RAM cachée par la ROM KERNAL ; lisible quand HIRAM vaut 0, toujours accessible en écriture."
+link = "c64-memory#banking"
+
+[[region]]
+start = 0xE000
+end = 0xFFFF
+name = "ROM KERNAL"
+kind = "kernal"
+bank = "kernal"
+summary = "Système d’exploitation : éditeur d’écran, routines d’entrée-sortie, gestion des interruptions, fin de l’interpréteur BASIC."
+link = "c64-memory#banking"
+
+[[region]]
+start = 0xFF81
+end = 0xFFF5
+name = "Table de sauts du KERNAL"
+kind = "kernal"
+bank = "kernal"
+summary = "Points d’entrée stables des routines du KERNAL, 3 octets (JMP) chacun."
+
+[[region]]
+start = 0xFFFA
+end = 0xFFFF
+name = "Vecteurs matériels"
+kind = "kernal"
+bank = "kernal"
+summary = "Vecteurs NMI, RESET et IRQ/BRK lus par le processeur."
+
+[[location]]
+addr = 0x0000
+name = "D6510"
+summary = "Direction du port du processeur"
+access = "rw"
+description = """Chaque bit à 1 fait de la ligne correspondante de `$01` une sortie. Le KERNAL y place `$2F`."""
+bits = [
+  { bits = "0-5", summary = "Direction des lignes 0-5 (1 = sortie)" },
+]
+
+[[location]]
+addr = 0x0001
+name = "R6510"
+summary = "Port du processeur : banques mémoire et cassette"
+access = "rw"
+description = """Choisit ce que le processeur voit en `$A000-$BFFF`, `$D000-$DFFF` et `$E000-$FFFF`. Valeur par défaut `$37`."""
+link = "c64-memory#processor-port"
+bits = [
+  { bits = "0", name = "LORAM", summary = "1 = ROM BASIC en $A000 (avec HIRAM)" },
+  { bits = "1", name = "HIRAM", summary = "1 = ROM KERNAL en $E000" },
+  { bits = "2", name = "CHAREN", summary = "1 = entrées-sorties en $D000, 0 = ROM de caractères" },
+  { bits = "3", summary = "Ligne d’écriture de la cassette" },
+  { bits = "4", summary = "Détection des touches de la cassette (0 = enfoncée)" },
+  { bits = "5", summary = "Moteur de la cassette (0 = en marche)" },
+]
+values = [
+  { value = 55, summary = "BASIC, entrées-sorties, KERNAL (par défaut)" },
+  { value = 54, summary = "RAM, entrées-sorties, KERNAL" },
+  { value = 53, summary = "RAM, entrées-sorties, RAM" },
+  { value = 52, summary = "Tout en RAM" },
+  { value = 51, summary = "BASIC, ROM de caractères, KERNAL" },
+  { value = 50, summary = "RAM, ROM de caractères, KERNAL" },
+  { value = 49, summary = "RAM, ROM de caractères, RAM" },
+  { value = 48, summary = "Tout en RAM" },
+]
+
+[[location]]
+addr = 0x000D
+name = "VALTYP"
+summary = "Type de la dernière expression : $FF chaîne, $00 nombre"
+
+[[location]]
+addr = 0x000E
+name = "INTFLG"
+summary = "Type numérique de la dernière expression : $80 entier, $00 flottant"
+
+[[location]]
+addr = 0x0013
+name = "CHANNL"
+summary = "Canal d’entrée-sortie courant du BASIC (0 = clavier et écran)"
+
+[[location]]
+addr = 0x0014
+size = 2
+name = "LINNUM"
+summary = "Valeur entière de travail : numéro de ligne, ou adresse pour PEEK, POKE, SYS, WAIT"
+
+[[location]]
+addr = 0x002B
+size = 2
+name = "TXTTAB"
+summary = "Pointeur : début du texte du programme BASIC ($0801 par défaut)"
+link = "c64-memory#basic-memory"
+
+[[location]]
+addr = 0x002D
+size = 2
+name = "VARTAB"
+summary = "Pointeur : début des variables simples (fin du programme)"
+link = "c64-memory#basic-memory"
+
+[[location]]
+addr = 0x002F
+size = 2
+name = "ARYTAB"
+summary = "Pointeur : début des tableaux"
+link = "c64-memory#basic-memory"
+
+[[location]]
+addr = 0x0031
+size = 2
+name = "STREND"
+summary = "Pointeur : fin des tableaux, premier octet libre"
+link = "c64-memory#basic-memory"
+
+[[location]]
+addr = 0x0033
+size = 2
+name = "FRETOP"
+summary = "Pointeur : bas de la zone des chaînes"
+link = "c64-memory#basic-memory"
+
+[[location]]
+addr = 0x0035
+size = 2
+name = "FRESPC"
+summary = "Pointeur : dernière chaîne créée"
+
+[[location]]
+addr = 0x0037
+size = 2
+name = "MEMSIZ"
+summary = "Pointeur : haut de la mémoire BASIC plus un ($A000 par défaut)"
+link = "c64-memory#basic-memory"
+
+[[location]]
+addr = 0x0039
+size = 2
+name = "CURLIN"
+summary = "Numéro de la ligne en cours d’exécution ($FF dans l’octet de poids fort en mode direct)"
+
+[[location]]
+addr = 0x003B
+size = 2
+name = "OLDLIN"
+summary = "Numéro de la ligne où le programme s’est arrêté (pour CONT)"
+
+[[location]]
+addr = 0x003D
+size = 2
+name = "OLDTXT"
+summary = "Pointeur vers l’instruction où reprendre (pour CONT)"
+
+[[location]]
+addr = 0x003F
+size = 2
+name = "DATLIN"
+summary = "Numéro de ligne de l’instruction DATA courante"
+
+[[location]]
+addr = 0x0041
+size = 2
+name = "DATPTR"
+summary = "Pointeur vers la prochaine donnée DATA à lire par READ"
+
+[[location]]
+addr = 0x0043
+size = 2
+name = "INPPTR"
+summary = "Pointeur vers la source de INPUT, GET ou READ"
+
+[[location]]
+addr = 0x0045
+size = 2
+name = "VARNAM"
+summary = "Nom de la variable recherchée"
+
+[[location]]
+addr = 0x0047
+size = 2
+name = "VARPNT"
+summary = "Pointeur vers la valeur de la variable courante"
+
+[[location]]
+addr = 0x0061
+size = 6
+name = "FAC1"
+summary = "Accumulateur flottant 1 (exposant, 4 octets de mantisse, signe)"
+
+[[location]]
+addr = 0x0069
+size = 6
+name = "FAC2"
+summary = "Accumulateur flottant 2 (argument)"
+
+[[location]]
+addr = 0x0073
+size = 7
+name = "CHRGET"
+summary = "Routine : lecture du caractère suivant du texte BASIC (entrée CHRGOT en $79)"
+description = """`CHRGET` incrémente `TXTPTR` puis lit le caractère ; `CHRGOT` (`$79`) le relit sans avancer. Toutes deux sautent les espaces et mettent la retenue à 1 si le caractère n’est pas un chiffre. La routine est copiée en RAM au démarrage et peut être modifiée pour étendre le BASIC."""
+
+[[location]]
+addr = 0x007A
+size = 2
+name = "TXTPTR"
+summary = "Pointeur vers le caractère courant du texte BASIC (dans CHRGET)"
+
+[[location]]
+addr = 0x008B
+size = 5
+name = "RNDX"
+summary = "Germe de RND, en virgule flottante"
+
+[[location]]
+addr = 0x0090
+name = "STATUS"
+summary = "Mot d’état des entrées-sorties du KERNAL (ST en BASIC)"
+description = """Se lit avec `READST` (`$FFB7`). Les significations diffèrent entre bus série et cassette."""
+bits = [
+  { bits = "0", summary = "Série : délai dépassé en écriture" },
+  { bits = "1", summary = "Série : délai dépassé en lecture" },
+  { bits = "2", summary = "Cassette : bloc trop court" },
+  { bits = "3", summary = "Cassette : bloc trop long" },
+  { bits = "4", summary = "Cassette : erreur de lecture ou différence au VERIFY" },
+  { bits = "5", summary = "Cassette : erreur de somme de contrôle" },
+  { bits = "6", summary = "Fin de fichier (série : EOI)" },
+  { bits = "7", summary = "Série : périphérique absent ; cassette : fin de bande" },
+]
+
+[[location]]
+addr = 0x0091
+name = "STKEY"
+summary = "Indicateur de la touche STOP : $7F si STOP était enfoncée lors de la dernière mise à jour de l’horloge"
+
+[[location]]
+addr = 0x0093
+name = "VERCK"
+summary = "Indicateur LOAD ou VERIFY : 0 = chargement, 1 = vérification"
+
+[[location]]
+addr = 0x0098
+name = "LDTND"
+summary = "Nombre de fichiers ouverts"
+
+[[location]]
+addr = 0x0099
+name = "DFLTN"
+summary = "Périphérique d’entrée courant (0 = clavier)"
+
+[[location]]
+addr = 0x009A
+name = "DFLTO"
+summary = "Périphérique de sortie courant (3 = écran)"
+
+[[location]]
+addr = 0x009D
+name = "MSGFLG"
+summary = "Contrôle des messages du KERNAL (réglé par SETMSG)"
+bits = [
+  { bits = "6", summary = "1 = afficher les messages d’erreur" },
+  { bits = "7", summary = "1 = afficher les messages de contrôle (SEARCHING, LOADING…)" },
+]
+
+[[location]]
+addr = 0x00A0
+size = 3
+name = "TIME"
+summary = "Horloge en soixantièmes de seconde depuis la mise sous tension ou minuit, poids fort en premier"
+description = """Incrémentée par le gestionnaire d’interruption du KERNAL (`UDTIM`) 60 fois par seconde, sur les machines PAL comme NTSC ; remise à zéro après 24 heures. Le BASIC la lit sous les noms `TI` et `TI$`."""
+
+[[location]]
+addr = 0x00AE
+size = 2
+name = "EAL"
+summary = "Adresse de fin du dernier LOAD ou SAVE"
+
+[[location]]
+addr = 0x00B7
+name = "FNLEN"
+summary = "Longueur du nom du fichier courant"
+
+[[location]]
+addr = 0x00B8
+name = "LA"
+summary = "Numéro logique du fichier courant"
+
+[[location]]
+addr = 0x00B9
+name = "SA"
+summary = "Adresse secondaire courante"
+
+[[location]]
+addr = 0x00BA
+name = "FA"
+summary = "Numéro du périphérique courant"
+
+[[location]]
+addr = 0x00BB
+size = 2
+name = "FNADR"
+summary = "Pointeur vers le nom du fichier courant"
+
+[[location]]
+addr = 0x00C1
+size = 2
+name = "STAL"
+summary = "Adresse de début du LOAD ou SAVE en cours"
+
+[[location]]
+addr = 0x00C5
+name = "LSTX"
+summary = "Code matriciel de la dernière touche enfoncée (64 = aucune)"
+
+[[location]]
+addr = 0x00C6
+name = "NDX"
+summary = "Nombre de caractères dans le tampon clavier"
+
+[[location]]
+addr = 0x00C7
+name = "RVS"
+summary = "Indicateur du mode inversé (non nul = caractères inversés)"
+
+[[location]]
+addr = 0x00CB
+name = "SFDX"
+summary = "Code matriciel de la touche enfoncée actuellement (64 = aucune)"
+
+[[location]]
+addr = 0x00CC
+name = "BLNSW"
+summary = "Clignotement du curseur : 0 = le curseur clignote"
+
+[[location]]
+addr = 0x00D1
+size = 2
+name = "PNT"
+summary = "Pointeur vers le début de la ligne d’écran courante"
+
+[[location]]
+addr = 0x00D3
+name = "PNTR"
+summary = "Colonne du curseur dans la ligne logique courante (0-79)"
+
+[[location]]
+addr = 0x00D4
+name = "QTSW"
+summary = "Indicateur du mode guillemets (non nul = les touches de contrôle s’affichent en symboles)"
+
+[[location]]
+addr = 0x00D5
+name = "LNMX"
+summary = "Longueur de la ligne logique courante moins un (39 ou 79)"
+
+[[location]]
+addr = 0x00D6
+name = "TBLX"
+summary = "Ligne du curseur (0-24)"
+
+[[location]]
+addr = 0x00D8
+name = "INSRT"
+summary = "Nombre d’insertions en attente (caractères tapés après INST)"
+
+[[location]]
+addr = 0x00F3
+size = 2
+name = "USER"
+summary = "Pointeur vers la RAM couleur de la ligne d’écran courante"
+
+[[location]]
+addr = 0x00F5
+size = 2
+name = "KEYTAB"
+summary = "Pointeur vers la table de décodage du clavier courante"
+
+[[location]]
+addr = 0x0200
+size = 89
+name = "BUF"
+summary = "Tampon de saisie du BASIC : ligne tapée ou lue par INPUT (89 octets)"
+
+[[location]]
+addr = 0x0259
+size = 10
+name = "LAT"
+summary = "Table des numéros logiques des fichiers ouverts"
+
+[[location]]
+addr = 0x0263
+size = 10
+name = "FAT"
+summary = "Table des numéros de périphérique des fichiers ouverts"
+
+[[location]]
+addr = 0x026D
+size = 10
+name = "SAT"
+summary = "Table des adresses secondaires des fichiers ouverts"
+
+[[location]]
+addr = 0x0277
+size = 10
+name = "KEYD"
+summary = "Tampon clavier (10 octets, nombre dans NDX $C6)"
+description = """Les caractères tapés y sont mis en file par le gestionnaire d’interruption et repris par `GETIN`. Un programme peut y placer des caractères et régler `NDX` pour simuler une frappe."""
+
+[[location]]
+addr = 0x0281
+size = 2
+name = "MEMSTR"
+summary = "Pointeur : bas de la mémoire pour le système ($0800 par défaut)"
+
+[[location]]
+addr = 0x0283
+size = 2
+name = "MEMEND"
+summary = "Pointeur : haut de la mémoire pour le système ($A000 par défaut), lu et réglé par MEMTOP"
+
+[[location]]
+addr = 0x0286
+name = "COLOR"
+summary = "Code de la couleur courante du texte"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+values = [
+  { value = 0, summary = "noir" },
+  { value = 1, summary = "blanc" },
+  { value = 2, summary = "rouge" },
+  { value = 3, summary = "cyan" },
+  { value = 4, summary = "violet" },
+  { value = 5, summary = "vert" },
+  { value = 6, summary = "bleu" },
+  { value = 7, summary = "jaune" },
+  { value = 8, summary = "orange" },
+  { value = 9, summary = "marron" },
+  { value = 10, summary = "rouge clair" },
+  { value = 11, summary = "gris foncé" },
+  { value = 12, summary = "gris" },
+  { value = 13, summary = "vert clair" },
+  { value = 14, summary = "bleu clair" },
+  { value = 15, summary = "gris clair" },
+]
+
+[[location]]
+addr = 0x0287
+name = "GDCOL"
+summary = "Couleur sous le curseur"
+
+[[location]]
+addr = 0x0288
+name = "HIBASE"
+summary = "Octet de poids fort de l’adresse de l’écran utilisée par l’éditeur ($04 par défaut)"
+link = "c64-memory#vic-pointers"
+
+[[location]]
+addr = 0x0289
+name = "XMAX"
+summary = "Taille maximale du tampon clavier (10 par défaut)"
+
+[[location]]
+addr = 0x028A
+name = "RPTFLG"
+summary = "Mode de répétition des touches"
+values = [
+  { value = 0, summary = "Seules les touches curseur, INST/DEL et espace se répètent (par défaut)" },
+  { value = 64, summary = "Aucune touche ne se répète" },
+  { value = 128, summary = "Toutes les touches se répètent" },
+]
+
+[[location]]
+addr = 0x028D
+name = "SHFLAG"
+summary = "Touches de modification enfoncées"
+bits = [
+  { bits = "0", name = "SHIFT", summary = "SHIFT (ou SHIFT LOCK)" },
+  { bits = "1", name = "CBM", summary = "Touche Commodore" },
+  { bits = "2", name = "CTRL", summary = "CTRL" },
+]
+
+[[location]]
+addr = 0x028F
+size = 2
+name = "KEYLOG"
+summary = "Vecteur : routine qui choisit la table du clavier ($EB48 par défaut)"
+
+[[location]]
+addr = 0x0291
+name = "MODE"
+summary = "Changement de jeu de caractères par SHIFT + Commodore : $80 = interdit, $00 = permis"
+
+[[location]]
+addr = 0x02A6
+name = "PALNTS"
+summary = "Norme vidéo détectée au démarrage : 1 = PAL, 0 = NTSC"
+
+[[location]]
+addr = 0x0300
+size = 2
+name = "IERROR"
+summary = "Vecteur : routine des messages d’erreur du BASIC ($E38B par défaut)"
+
+[[location]]
+addr = 0x0302
+size = 2
+name = "IMAIN"
+summary = "Vecteur : boucle principale du BASIC (mode direct) ($A483 par défaut)"
+
+[[location]]
+addr = 0x0304
+size = 2
+name = "ICRNCH"
+summary = "Vecteur : conversion d’une ligne BASIC en jetons ($A57C par défaut)"
+
+[[location]]
+addr = 0x0306
+size = 2
+name = "IQPLOP"
+summary = "Vecteur : affichage des jetons BASIC (LIST) ($A71A par défaut)"
+
+[[location]]
+addr = 0x0308
+size = 2
+name = "IGONE"
+summary = "Vecteur : exécution d’une instruction BASIC ($A7E4 par défaut)"
+
+[[location]]
+addr = 0x030A
+size = 2
+name = "IEVAL"
+summary = "Vecteur : évaluation d’un terme d’expression BASIC ($AE86 par défaut)"
+
+[[location]]
+addr = 0x030C
+name = "SAREG"
+summary = "Registre A pour SYS (chargé avant, sauvé après)"
+
+[[location]]
+addr = 0x030D
+name = "SXREG"
+summary = "Registre X pour SYS"
+
+[[location]]
+addr = 0x030E
+name = "SYREG"
+summary = "Registre Y pour SYS"
+
+[[location]]
+addr = 0x030F
+name = "SPREG"
+summary = "Registre d’état (P) pour SYS"
+
+[[location]]
+addr = 0x0310
+name = "USRPOK"
+summary = "Code de JMP ($4C) pour la fonction USR"
+
+[[location]]
+addr = 0x0311
+size = 2
+name = "USRADD"
+summary = "Adresse de la routine USR ($B248 par défaut : ILLEGAL QUANTITY)"
+
+[[location]]
+addr = 0x0314
+size = 2
+name = "CINV"
+summary = "Vecteur : gestionnaire d’IRQ ($EA31 par défaut)"
+description = """Appelé par le KERNAL après avoir sauvé A, X et Y sur la pile. Un gestionnaire personnalisé se termine en général par `JMP $EA31` (conserve horloge, clavier et curseur) ou `JMP $EA81` (restaure seulement les registres et revient). À modifier avec les interruptions interdites (`SEI`)."""
+
+[[location]]
+addr = 0x0316
+size = 2
+name = "CBINV"
+summary = "Vecteur : gestionnaire de l’instruction BRK ($FE66 par défaut)"
+
+[[location]]
+addr = 0x0318
+size = 2
+name = "NMINV"
+summary = "Vecteur : gestionnaire de NMI ($FE47 par défaut)"
+
+[[location]]
+addr = 0x031A
+size = 2
+name = "IOPEN"
+summary = "Vecteur : OPEN du KERNAL ($F34A par défaut)"
+
+[[location]]
+addr = 0x031C
+size = 2
+name = "ICLOSE"
+summary = "Vecteur : CLOSE du KERNAL ($F291 par défaut)"
+
+[[location]]
+addr = 0x031E
+size = 2
+name = "ICHKIN"
+summary = "Vecteur : CHKIN du KERNAL ($F20E par défaut)"
+
+[[location]]
+addr = 0x0320
+size = 2
+name = "ICKOUT"
+summary = "Vecteur : CHKOUT du KERNAL ($F250 par défaut)"
+
+[[location]]
+addr = 0x0322
+size = 2
+name = "ICLRCH"
+summary = "Vecteur : CLRCHN du KERNAL ($F333 par défaut)"
+
+[[location]]
+addr = 0x0324
+size = 2
+name = "IBASIN"
+summary = "Vecteur : CHRIN du KERNAL ($F157 par défaut)"
+
+[[location]]
+addr = 0x0326
+size = 2
+name = "IBSOUT"
+summary = "Vecteur : CHROUT du KERNAL ($F1CA par défaut)"
+
+[[location]]
+addr = 0x0328
+size = 2
+name = "ISTOP"
+summary = "Vecteur : STOP du KERNAL ($F6ED par défaut)"
+
+[[location]]
+addr = 0x032A
+size = 2
+name = "IGETIN"
+summary = "Vecteur : GETIN du KERNAL ($F13E par défaut)"
+
+[[location]]
+addr = 0x032C
+size = 2
+name = "ICLALL"
+summary = "Vecteur : CLALL du KERNAL ($F32F par défaut)"
+
+[[location]]
+addr = 0x032E
+size = 2
+name = "USRCMD"
+summary = "Vecteur : commande définie par l’utilisateur (inutilisée par le système) ($FE66 par défaut)"
+
+[[location]]
+addr = 0x0330
+size = 2
+name = "ILOAD"
+summary = "Vecteur : LOAD du KERNAL ($F4A5 par défaut)"
+
+[[location]]
+addr = 0x0332
+size = 2
+name = "ISAVE"
+summary = "Vecteur : SAVE du KERNAL ($F5ED par défaut)"
+
+[[location]]
+addr = 0x033C
+size = 192
+name = "TBUFFR"
+summary = "Tampon cassette (192 octets) ; libre quand la cassette n’est pas utilisée"
+
+[[location]]
+addr = 0xD000
+bank = "io"
+name = "M0X"
+summary = "Position X du sprite 0, bits 0-7 (bit 8 dans MSIGX)"
+access = "rw"
+
+[[location]]
+addr = 0xD001
+bank = "io"
+name = "M0Y"
+summary = "Position Y du sprite 0"
+access = "rw"
+
+[[location]]
+addr = 0xD002
+bank = "io"
+name = "M1X"
+summary = "Position X du sprite 1, bits 0-7 (bit 8 dans MSIGX)"
+access = "rw"
+
+[[location]]
+addr = 0xD003
+bank = "io"
+name = "M1Y"
+summary = "Position Y du sprite 1"
+access = "rw"
+
+[[location]]
+addr = 0xD004
+bank = "io"
+name = "M2X"
+summary = "Position X du sprite 2, bits 0-7 (bit 8 dans MSIGX)"
+access = "rw"
+
+[[location]]
+addr = 0xD005
+bank = "io"
+name = "M2Y"
+summary = "Position Y du sprite 2"
+access = "rw"
+
+[[location]]
+addr = 0xD006
+bank = "io"
+name = "M3X"
+summary = "Position X du sprite 3, bits 0-7 (bit 8 dans MSIGX)"
+access = "rw"
+
+[[location]]
+addr = 0xD007
+bank = "io"
+name = "M3Y"
+summary = "Position Y du sprite 3"
+access = "rw"
+
+[[location]]
+addr = 0xD008
+bank = "io"
+name = "M4X"
+summary = "Position X du sprite 4, bits 0-7 (bit 8 dans MSIGX)"
+access = "rw"
+
+[[location]]
+addr = 0xD009
+bank = "io"
+name = "M4Y"
+summary = "Position Y du sprite 4"
+access = "rw"
+
+[[location]]
+addr = 0xD00A
+bank = "io"
+name = "M5X"
+summary = "Position X du sprite 5, bits 0-7 (bit 8 dans MSIGX)"
+access = "rw"
+
+[[location]]
+addr = 0xD00B
+bank = "io"
+name = "M5Y"
+summary = "Position Y du sprite 5"
+access = "rw"
+
+[[location]]
+addr = 0xD00C
+bank = "io"
+name = "M6X"
+summary = "Position X du sprite 6, bits 0-7 (bit 8 dans MSIGX)"
+access = "rw"
+
+[[location]]
+addr = 0xD00D
+bank = "io"
+name = "M6Y"
+summary = "Position Y du sprite 6"
+access = "rw"
+
+[[location]]
+addr = 0xD00E
+bank = "io"
+name = "M7X"
+summary = "Position X du sprite 7, bits 0-7 (bit 8 dans MSIGX)"
+access = "rw"
+
+[[location]]
+addr = 0xD00F
+bank = "io"
+name = "M7Y"
+summary = "Position Y du sprite 7"
+access = "rw"
+
+[[location]]
+addr = 0xD010
+bank = "io"
+name = "MSIGX"
+summary = "Bit 8 de la position X de chaque sprite"
+access = "rw"
+bits = [
+  { bits = "0", summary = "Sprite 0" },
+  { bits = "1", summary = "Sprite 1" },
+  { bits = "2", summary = "Sprite 2" },
+  { bits = "3", summary = "Sprite 3" },
+  { bits = "4", summary = "Sprite 4" },
+  { bits = "5", summary = "Sprite 5" },
+  { bits = "6", summary = "Sprite 6" },
+  { bits = "7", summary = "Sprite 7" },
+]
+
+[[location]]
+addr = 0xD011
+bank = "io"
+name = "SCROLY"
+summary = "Registre de contrôle 1 : défilement vertical, lignes, affichage, modes, bit 8 du balayage"
+access = "rw"
+description = """Valeur par défaut `$1B`. Combinés au bit 4 de `$D016`, les bits 5 et 6 choisissent le mode d’affichage ; ECM associé à BMM ou MCM donne un mode invalide (noir)."""
+bits = [
+  { bits = "0-2", name = "YSCROLL", summary = "Défilement vertical fin en pixels (3 par défaut)" },
+  { bits = "3", name = "RSEL", summary = "1 = 25 lignes, 0 = 24 lignes" },
+  { bits = "4", name = "DEN", summary = "1 = affichage actif, 0 = écran rempli de la couleur du cadre" },
+  { bits = "5", name = "BMM", summary = "1 = mode bitmap" },
+  { bits = "6", name = "ECM", summary = "1 = mode couleur de fond étendue" },
+  { bits = "7", name = "RST8", summary = "Bit 8 de la ligne de balayage (lecture : actuelle, écriture : ligne d’interruption)" },
+]
+
+[[location]]
+addr = 0xD012
+bank = "io"
+name = "RASTER"
+summary = "Ligne de balayage, bits 0-7 (lecture : ligne actuelle, écriture : ligne de l’interruption de balayage)"
+access = "rw"
+description = """Le bit 8 est le bit 7 de `$D011`. Une image PAL compte 312 lignes (0-311), une image NTSC 263 (262 sur les premiers circuits). Avec les réglages par défaut, la zone de texte visible commence à la ligne 51."""
+
+[[location]]
+addr = 0xD013
+bank = "io"
+name = "LPENX"
+summary = "Position X du crayon optique (par pas de 2 pixels)"
+access = "r"
+
+[[location]]
+addr = 0xD014
+bank = "io"
+name = "LPENY"
+summary = "Position Y du crayon optique (ligne de balayage)"
+access = "r"
+
+[[location]]
+addr = 0xD015
+bank = "io"
+name = "SPENA"
+summary = "Activation des sprites : bit n à 1 = sprite n affiché"
+access = "rw"
+bits = [
+  { bits = "0", summary = "Sprite 0 actif" },
+  { bits = "1", summary = "Sprite 1 actif" },
+  { bits = "2", summary = "Sprite 2 actif" },
+  { bits = "3", summary = "Sprite 3 actif" },
+  { bits = "4", summary = "Sprite 4 actif" },
+  { bits = "5", summary = "Sprite 5 actif" },
+  { bits = "6", summary = "Sprite 6 actif" },
+  { bits = "7", summary = "Sprite 7 actif" },
+]
+
+[[location]]
+addr = 0xD016
+bank = "io"
+name = "SCROLX"
+summary = "Registre de contrôle 2 : défilement horizontal, colonnes, mode multicolore"
+access = "rw"
+description = """Valeur par défaut `$C8`. Les bits 6-7 sont inutilisés et se lisent à 1."""
+bits = [
+  { bits = "0-2", name = "XSCROLL", summary = "Défilement horizontal fin en pixels" },
+  { bits = "3", name = "CSEL", summary = "1 = 40 colonnes, 0 = 38 colonnes" },
+  { bits = "4", name = "MCM", summary = "1 = mode multicolore" },
+  { bits = "5", name = "RES", summary = "Sans effet sur les circuits de série ; laisser à 0" },
+]
+
+[[location]]
+addr = 0xD017
+bank = "io"
+name = "YXPAND"
+summary = "Agrandissement vertical des sprites : bit n à 1 = hauteur du sprite n doublée"
+access = "rw"
+
+[[location]]
+addr = 0xD018
+bank = "io"
+name = "VMCSB"
+summary = "Pointeurs mémoire : écran et jeu de caractères (ou bitmap) dans la banque du VIC-II"
+access = "rw"
+description = """Valeur par défaut `$15` : écran en `$0400`, caractères en `$1000` (jeu majuscules de la ROM). `$17` choisit le jeu minuscules."""
+link = "c64-memory#vic-pointers"
+bits = [
+  { bits = "1-3", name = "CB", summary = "Jeu de caractères à valeur × $0800 dans la banque ; en mode bitmap, le bit 3 place le bitmap en $0000 ou $2000" },
+  { bits = "4-7", name = "VM", summary = "Écran à valeur × $0400 dans la banque" },
+]
+
+[[location]]
+addr = 0xD019
+bank = "io"
+name = "VICIRQ"
+summary = "Indicateurs d’interruption : écrire 1 dans un bit pour l’acquitter"
+access = "rw"
+bits = [
+  { bits = "0", name = "IRST", summary = "Ligne de balayage atteinte" },
+  { bits = "1", name = "IMBC", summary = "Collision sprite-décor" },
+  { bits = "2", name = "IMMC", summary = "Collision sprite-sprite" },
+  { bits = "3", name = "ILP", summary = "Crayon optique déclenché" },
+  { bits = "7", name = "IRQ", summary = "À 1 quand une interruption autorisée est en attente" },
+]
+
+[[location]]
+addr = 0xD01A
+bank = "io"
+name = "IRQMSK"
+summary = "Autorisation des interruptions : 1 = l’indicateur correspondant de VICIRQ déclenche une IRQ"
+access = "rw"
+bits = [
+  { bits = "0", summary = "Interruption de balayage" },
+  { bits = "1", summary = "Interruption de collision sprite-décor" },
+  { bits = "2", summary = "Interruption de collision sprite-sprite" },
+  { bits = "3", summary = "Interruption du crayon optique" },
+]
+
+[[location]]
+addr = 0xD01B
+bank = "io"
+name = "SPBGPR"
+summary = "Priorité des sprites : bit n à 1 = sprite n derrière le premier plan"
+access = "rw"
+
+[[location]]
+addr = 0xD01C
+bank = "io"
+name = "SPMC"
+summary = "Mode multicolore des sprites : bit n à 1 = sprite n multicolore"
+access = "rw"
+
+[[location]]
+addr = 0xD01D
+bank = "io"
+name = "XXPAND"
+summary = "Agrandissement horizontal des sprites : bit n à 1 = largeur du sprite n doublée"
+access = "rw"
+
+[[location]]
+addr = 0xD01E
+bank = "io"
+name = "SPSPCL"
+summary = "Collisions sprite-sprite : bit n à 1 si le sprite n en a touché un autre (remis à zéro à la lecture)"
+access = "r"
+
+[[location]]
+addr = 0xD01F
+bank = "io"
+name = "SPBGCL"
+summary = "Collisions sprite-décor : bit n à 1 si le sprite n a touché le premier plan (remis à zéro à la lecture)"
+access = "r"
+
+[[location]]
+addr = 0xD020
+bank = "io"
+name = "EXTCOL"
+summary = "Couleur du cadre"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+values = [
+  { value = 0, summary = "noir" },
+  { value = 1, summary = "blanc" },
+  { value = 2, summary = "rouge" },
+  { value = 3, summary = "cyan" },
+  { value = 4, summary = "violet" },
+  { value = 5, summary = "vert" },
+  { value = 6, summary = "bleu" },
+  { value = 7, summary = "jaune" },
+  { value = 8, summary = "orange" },
+  { value = 9, summary = "marron" },
+  { value = 10, summary = "rouge clair" },
+  { value = 11, summary = "gris foncé" },
+  { value = 12, summary = "gris" },
+  { value = 13, summary = "vert clair" },
+  { value = 14, summary = "bleu clair" },
+  { value = 15, summary = "gris clair" },
+]
+
+[[location]]
+addr = 0xD021
+bank = "io"
+name = "BGCOL0"
+summary = "Couleur de fond 0 (fond de l’écran)"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+values = [
+  { value = 0, summary = "noir" },
+  { value = 1, summary = "blanc" },
+  { value = 2, summary = "rouge" },
+  { value = 3, summary = "cyan" },
+  { value = 4, summary = "violet" },
+  { value = 5, summary = "vert" },
+  { value = 6, summary = "bleu" },
+  { value = 7, summary = "jaune" },
+  { value = 8, summary = "orange" },
+  { value = 9, summary = "marron" },
+  { value = 10, summary = "rouge clair" },
+  { value = 11, summary = "gris foncé" },
+  { value = 12, summary = "gris" },
+  { value = 13, summary = "vert clair" },
+  { value = 14, summary = "bleu clair" },
+  { value = 15, summary = "gris clair" },
+]
+
+[[location]]
+addr = 0xD022
+bank = "io"
+name = "BGCOL1"
+summary = "Couleur de fond 1 (modes multicolore et couleur de fond étendue)"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD023
+bank = "io"
+name = "BGCOL2"
+summary = "Couleur de fond 2 (modes multicolore et couleur de fond étendue)"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD024
+bank = "io"
+name = "BGCOL3"
+summary = "Couleur de fond 3 (mode couleur de fond étendue)"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD025
+bank = "io"
+name = "SPMC0"
+summary = "Multicouleur de sprite 0 (commune à tous les sprites multicolores, paire de bits %01)"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD026
+bank = "io"
+name = "SPMC1"
+summary = "Multicouleur de sprite 1 (commune à tous les sprites multicolores, paire de bits %11)"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD027
+bank = "io"
+name = "SP0COL"
+summary = "Couleur du sprite 0"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD028
+bank = "io"
+name = "SP1COL"
+summary = "Couleur du sprite 1"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD029
+bank = "io"
+name = "SP2COL"
+summary = "Couleur du sprite 2"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD02A
+bank = "io"
+name = "SP3COL"
+summary = "Couleur du sprite 3"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD02B
+bank = "io"
+name = "SP4COL"
+summary = "Couleur du sprite 4"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD02C
+bank = "io"
+name = "SP5COL"
+summary = "Couleur du sprite 5"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD02D
+bank = "io"
+name = "SP6COL"
+summary = "Couleur du sprite 6"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD02E
+bank = "io"
+name = "SP7COL"
+summary = "Couleur du sprite 7"
+access = "rw"
+bits = [
+  { bits = "0-3", name = "color", summary = "Code de couleur 0-15" },
+]
+
+[[location]]
+addr = 0xD400
+bank = "io"
+name = "FRELO1"
+summary = "Fréquence de la voix 1, octet de poids faible"
+access = "w"
+description = """Fréquence en hertz = valeur × horloge / 16777216, soit environ valeur × 0,0587 en PAL (0,0610 en NTSC)."""
+
+[[location]]
+addr = 0xD401
+bank = "io"
+name = "FREHI1"
+summary = "Fréquence de la voix 1, octet de poids fort"
+access = "w"
+
+[[location]]
+addr = 0xD402
+bank = "io"
+name = "PWLO1"
+summary = "Largeur d’impulsion de la voix 1, octet de poids faible"
+access = "w"
+
+[[location]]
+addr = 0xD403
+bank = "io"
+name = "PWHI1"
+summary = "Largeur d’impulsion de la voix 1, bits 8-11"
+access = "w"
+bits = [
+  { bits = "0-3", summary = "Bits 8-11 de la largeur d’impulsion sur 12 bits ($800 = signal carré)" },
+]
+
+[[location]]
+addr = 0xD404
+bank = "io"
+name = "VCREG1"
+summary = "Contrôle de la voix 1 : forme d’onde, gate, synchro, modulation en anneau"
+access = "w"
+bits = [
+  { bits = "0", name = "GATE", summary = "1 = lance attaque-déclin-maintien, 0 = lance l’extinction" },
+  { bits = "1", name = "SYNC", summary = "Synchronisation sur la voix 3" },
+  { bits = "2", name = "RING", summary = "Modulation en anneau par la voix 3 (onde triangle)" },
+  { bits = "3", name = "TEST", summary = "1 = réinitialise et bloque l’oscillateur" },
+  { bits = "4", name = "TRI", summary = "Onde triangle" },
+  { bits = "5", name = "SAW", summary = "Onde en dents de scie" },
+  { bits = "6", name = "PULSE", summary = "Onde rectangulaire" },
+  { bits = "7", name = "NOISE", summary = "Bruit" },
+]
+
+[[location]]
+addr = 0xD405
+bank = "io"
+name = "ATDCY1"
+summary = "Attaque et déclin de la voix 1"
+access = "w"
+bits = [
+  { bits = "0-3", name = "DECAY", summary = "Durée du déclin (6 ms à 24 s)" },
+  { bits = "4-7", name = "ATTACK", summary = "Durée de l’attaque (2 ms à 8 s)" },
+]
+
+[[location]]
+addr = 0xD406
+bank = "io"
+name = "SUREL1"
+summary = "Maintien et extinction de la voix 1"
+access = "w"
+bits = [
+  { bits = "0-3", name = "RELEASE", summary = "Durée de l’extinction (6 ms à 24 s)" },
+  { bits = "4-7", name = "SUSTAIN", summary = "Niveau de maintien (0-15)" },
+]
+
+[[location]]
+addr = 0xD407
+bank = "io"
+name = "FRELO2"
+summary = "Fréquence de la voix 2, octet de poids faible"
+access = "w"
+
+[[location]]
+addr = 0xD408
+bank = "io"
+name = "FREHI2"
+summary = "Fréquence de la voix 2, octet de poids fort"
+access = "w"
+
+[[location]]
+addr = 0xD409
+bank = "io"
+name = "PWLO2"
+summary = "Largeur d’impulsion de la voix 2, octet de poids faible"
+access = "w"
+
+[[location]]
+addr = 0xD40A
+bank = "io"
+name = "PWHI2"
+summary = "Largeur d’impulsion de la voix 2, bits 8-11"
+access = "w"
+bits = [
+  { bits = "0-3", summary = "Bits 8-11 de la largeur d’impulsion sur 12 bits ($800 = signal carré)" },
+]
+
+[[location]]
+addr = 0xD40B
+bank = "io"
+name = "VCREG2"
+summary = "Contrôle de la voix 2 : forme d’onde, gate, synchro, modulation en anneau"
+access = "w"
+bits = [
+  { bits = "0", name = "GATE", summary = "1 = lance attaque-déclin-maintien, 0 = lance l’extinction" },
+  { bits = "1", name = "SYNC", summary = "Synchronisation sur la voix 1" },
+  { bits = "2", name = "RING", summary = "Modulation en anneau par la voix 1 (onde triangle)" },
+  { bits = "3", name = "TEST", summary = "1 = réinitialise et bloque l’oscillateur" },
+  { bits = "4", name = "TRI", summary = "Onde triangle" },
+  { bits = "5", name = "SAW", summary = "Onde en dents de scie" },
+  { bits = "6", name = "PULSE", summary = "Onde rectangulaire" },
+  { bits = "7", name = "NOISE", summary = "Bruit" },
+]
+
+[[location]]
+addr = 0xD40C
+bank = "io"
+name = "ATDCY2"
+summary = "Attaque et déclin de la voix 2"
+access = "w"
+bits = [
+  { bits = "0-3", name = "DECAY", summary = "Durée du déclin (6 ms à 24 s)" },
+  { bits = "4-7", name = "ATTACK", summary = "Durée de l’attaque (2 ms à 8 s)" },
+]
+
+[[location]]
+addr = 0xD40D
+bank = "io"
+name = "SUREL2"
+summary = "Maintien et extinction de la voix 2"
+access = "w"
+bits = [
+  { bits = "0-3", name = "RELEASE", summary = "Durée de l’extinction (6 ms à 24 s)" },
+  { bits = "4-7", name = "SUSTAIN", summary = "Niveau de maintien (0-15)" },
+]
+
+[[location]]
+addr = 0xD40E
+bank = "io"
+name = "FRELO3"
+summary = "Fréquence de la voix 3, octet de poids faible"
+access = "w"
+
+[[location]]
+addr = 0xD40F
+bank = "io"
+name = "FREHI3"
+summary = "Fréquence de la voix 3, octet de poids fort"
+access = "w"
+
+[[location]]
+addr = 0xD410
+bank = "io"
+name = "PWLO3"
+summary = "Largeur d’impulsion de la voix 3, octet de poids faible"
+access = "w"
+
+[[location]]
+addr = 0xD411
+bank = "io"
+name = "PWHI3"
+summary = "Largeur d’impulsion de la voix 3, bits 8-11"
+access = "w"
+bits = [
+  { bits = "0-3", summary = "Bits 8-11 de la largeur d’impulsion sur 12 bits ($800 = signal carré)" },
+]
+
+[[location]]
+addr = 0xD412
+bank = "io"
+name = "VCREG3"
+summary = "Contrôle de la voix 3 : forme d’onde, gate, synchro, modulation en anneau"
+access = "w"
+bits = [
+  { bits = "0", name = "GATE", summary = "1 = lance attaque-déclin-maintien, 0 = lance l’extinction" },
+  { bits = "1", name = "SYNC", summary = "Synchronisation sur la voix 2" },
+  { bits = "2", name = "RING", summary = "Modulation en anneau par la voix 2 (onde triangle)" },
+  { bits = "3", name = "TEST", summary = "1 = réinitialise et bloque l’oscillateur" },
+  { bits = "4", name = "TRI", summary = "Onde triangle" },
+  { bits = "5", name = "SAW", summary = "Onde en dents de scie" },
+  { bits = "6", name = "PULSE", summary = "Onde rectangulaire" },
+  { bits = "7", name = "NOISE", summary = "Bruit" },
+]
+
+[[location]]
+addr = 0xD413
+bank = "io"
+name = "ATDCY3"
+summary = "Attaque et déclin de la voix 3"
+access = "w"
+bits = [
+  { bits = "0-3", name = "DECAY", summary = "Durée du déclin (6 ms à 24 s)" },
+  { bits = "4-7", name = "ATTACK", summary = "Durée de l’attaque (2 ms à 8 s)" },
+]
+
+[[location]]
+addr = 0xD414
+bank = "io"
+name = "SUREL3"
+summary = "Maintien et extinction de la voix 3"
+access = "w"
+bits = [
+  { bits = "0-3", name = "RELEASE", summary = "Durée de l’extinction (6 ms à 24 s)" },
+  { bits = "4-7", name = "SUSTAIN", summary = "Niveau de maintien (0-15)" },
+]
+
+[[location]]
+addr = 0xD415
+bank = "io"
+name = "CUTLO"
+summary = "Fréquence de coupure du filtre, bits 0-2"
+access = "w"
+bits = [
+  { bits = "0-2", summary = "3 bits de poids faible de la coupure sur 11 bits" },
+]
+
+[[location]]
+addr = 0xD416
+bank = "io"
+name = "CUTHI"
+summary = "Fréquence de coupure du filtre, bits 3-10"
+access = "w"
+
+[[location]]
+addr = 0xD417
+bank = "io"
+name = "RESON"
+summary = "Résonance et routage du filtre"
+access = "w"
+bits = [
+  { bits = "0", name = "FILT1", summary = "Voix 1 filtrée" },
+  { bits = "1", name = "FILT2", summary = "Voix 2 filtrée" },
+  { bits = "2", name = "FILT3", summary = "Voix 3 filtrée" },
+  { bits = "3", name = "FILTEX", summary = "Entrée externe filtrée" },
+  { bits = "4-7", name = "RES", summary = "Résonance (0-15)" },
+]
+
+[[location]]
+addr = 0xD418
+bank = "io"
+name = "SIGVOL"
+summary = "Volume général et mode du filtre"
+access = "w"
+bits = [
+  { bits = "0-3", name = "VOL", summary = "Volume général (0-15)" },
+  { bits = "4", name = "LP", summary = "Filtre passe-bas" },
+  { bits = "5", name = "BP", summary = "Filtre passe-bande" },
+  { bits = "6", name = "HP", summary = "Filtre passe-haut" },
+  { bits = "7", name = "3OFF", summary = "1 = voix 3 muette (toujours exploitable via OSC3 et ENV3)" },
+]
+
+[[location]]
+addr = 0xD419
+bank = "io"
+name = "POTX"
+summary = "Valeur du paddle X (0-255) du port choisi par le CIA 1"
+access = "r"
+
+[[location]]
+addr = 0xD41A
+bank = "io"
+name = "POTY"
+summary = "Valeur du paddle Y (0-255) du port choisi par le CIA 1"
+access = "r"
+
+[[location]]
+addr = 0xD41B
+bank = "io"
+name = "RANDOM"
+summary = "Sortie de l’oscillateur de la voix 3 (OSC3), 8 bits de poids fort ; aléatoire avec l’onde de bruit"
+access = "r"
+
+[[location]]
+addr = 0xD41C
+bank = "io"
+name = "ENV3"
+summary = "Sortie de l’enveloppe de la voix 3"
+access = "r"
+
+[[location]]
+addr = 0xDC00
+bank = "io"
+name = "CIAPRA"
+summary = "Port A : sélection dans la matrice du clavier (écriture), manette 2 (lecture)"
+access = "rw"
+description = """Pour lire le clavier, écrire ici un octet avec un seul bit à 0 puis lire `$DC01` : un bit à 0 y indique une touche enfoncée sur la ligne choisie. La manette 2 met aussi les bits 0-4 à 0, ce qui perturbe la lecture du clavier."""
+bits = [
+  { bits = "0", summary = "Manette 2 haut (0 = actif)" },
+  { bits = "1", summary = "Manette 2 bas" },
+  { bits = "2", summary = "Manette 2 gauche" },
+  { bits = "3", summary = "Manette 2 droite" },
+  { bits = "4", summary = "Manette 2 tir" },
+  { bits = "6-7", summary = "Paddles lus par le SID : %01 = port 1, %10 = port 2" },
+  { bits = "0-7", summary = "Lignes de la matrice du clavier à lire (0 = choisie)" },
+]
+
+[[location]]
+addr = 0xDC01
+bank = "io"
+name = "CIAPRB"
+summary = "Port B : lecture de la matrice du clavier, manette 1"
+access = "rw"
+bits = [
+  { bits = "0-7", summary = "Touches enfoncées sur les lignes choisies (0 = enfoncée)" },
+  { bits = "0", summary = "Manette 1 haut (0 = actif)" },
+  { bits = "1", summary = "Manette 1 bas" },
+  { bits = "2", summary = "Manette 1 gauche" },
+  { bits = "3", summary = "Manette 1 droite" },
+  { bits = "4", summary = "Manette 1 tir" },
+  { bits = "6-7", summary = "Sortie du temporisateur A / B si activée dans CRA/CRB" },
+]
+
+[[location]]
+addr = 0xDC02
+bank = "io"
+name = "CIDDRA"
+summary = "Direction du port A (1 = sortie)"
+access = "rw"
+
+[[location]]
+addr = 0xDC03
+bank = "io"
+name = "CIDDRB"
+summary = "Direction du port B (1 = sortie)"
+access = "rw"
+
+[[location]]
+addr = 0xDC04
+bank = "io"
+name = "TIMALO"
+summary = "Temporisateur A, octet de poids faible (lecture : compteur, écriture : valeur de rechargement)"
+access = "rw"
+
+[[location]]
+addr = 0xDC05
+bank = "io"
+name = "TIMAHI"
+summary = "Temporisateur A, octet de poids fort (lecture : compteur, écriture : valeur de rechargement)"
+access = "rw"
+
+[[location]]
+addr = 0xDC06
+bank = "io"
+name = "TIMBLO"
+summary = "Temporisateur B, octet de poids faible (lecture : compteur, écriture : valeur de rechargement)"
+access = "rw"
+
+[[location]]
+addr = 0xDC07
+bank = "io"
+name = "TIMBHI"
+summary = "Temporisateur B, octet de poids fort (lecture : compteur, écriture : valeur de rechargement)"
+access = "rw"
+
+[[location]]
+addr = 0xDC08
+bank = "io"
+name = "TODTEN"
+summary = "Horloge temps réel : dixièmes de seconde (DCB, bits 0-3)"
+access = "rw"
+description = """Lire les heures fige les quatre registres de l’horloge jusqu’à la lecture des dixièmes ; écrire les heures arrête l’horloge jusqu’à l’écriture des dixièmes."""
+
+[[location]]
+addr = 0xDC09
+bank = "io"
+name = "TODSEC"
+summary = "Horloge temps réel : secondes (DCB)"
+access = "rw"
+
+[[location]]
+addr = 0xDC0A
+bank = "io"
+name = "TODMIN"
+summary = "Horloge temps réel : minutes (DCB)"
+access = "rw"
+
+[[location]]
+addr = 0xDC0B
+bank = "io"
+name = "TODHRS"
+summary = "Horloge temps réel : heures (DCB 1-12, bit 7 = après-midi)"
+access = "rw"
+bits = [
+  { bits = "0-4", summary = "Heures, en DCB" },
+  { bits = "7", name = "PM", summary = "1 = après-midi" },
+]
+
+[[location]]
+addr = 0xDC0C
+bank = "io"
+name = "CIASDR"
+summary = "Registre à décalage série (8 bits, par les broches SP et CNT)"
+access = "rw"
+
+[[location]]
+addr = 0xDC0D
+bank = "io"
+name = "CIAICR"
+summary = "Contrôle et état des interruptions (pilote IRQ)"
+access = "rw"
+description = """Lecture : événements survenus ; la lecture efface tous les indicateurs. Écriture : bit 7 à 1 autorise, bit 7 à 0 interdit les sources dont le bit est à 1."""
+bits = [
+  { bits = "0", summary = "Passage à zéro du temporisateur A" },
+  { bits = "1", summary = "Passage à zéro du temporisateur B" },
+  { bits = "2", summary = "Alarme de l’horloge temps réel" },
+  { bits = "3", summary = "Registre série plein ou vide" },
+  { bits = "4", name = "FLAG", summary = "Broche FLAG : lecture cassette et SRQ série" },
+  { bits = "7", summary = "Lecture : une source autorisée a déclenché IRQ ; écriture : positionner (1) ou effacer (0)" },
+]
+
+[[location]]
+addr = 0xDC0E
+bank = "io"
+name = "CIACRA"
+summary = "Registre de contrôle A (temporisateur A)"
+access = "rw"
+bits = [
+  { bits = "0", name = "START", summary = "1 = temporisateur A en marche" },
+  { bits = "1", name = "PBON", summary = "1 = sortie du temporisateur A sur PB6" },
+  { bits = "2", name = "OUTMODE", summary = "Sortie PB6 : 0 = impulsion, 1 = bascule" },
+  { bits = "3", name = "RUNMODE", summary = "1 = un seul cycle, 0 = continu" },
+  { bits = "4", name = "LOAD", summary = "1 = charge immédiatement la valeur de rechargement (impulsion)" },
+  { bits = "5", name = "INMODE", summary = "Comptage : 0 = cycles d’horloge, 1 = impulsions CNT" },
+  { bits = "6", name = "SPMODE", summary = "Port série : 0 = entrée, 1 = sortie" },
+  { bits = "7", name = "TODIN", summary = "Fréquence secteur de l’horloge : 0 = 60 Hz, 1 = 50 Hz" },
+]
+
+[[location]]
+addr = 0xDC0F
+bank = "io"
+name = "CIACRB"
+summary = "Registre de contrôle B (temporisateur B)"
+access = "rw"
+bits = [
+  { bits = "0", name = "START", summary = "1 = temporisateur B en marche" },
+  { bits = "1", name = "PBON", summary = "1 = sortie du temporisateur B sur PB7" },
+  { bits = "2", name = "OUTMODE", summary = "Sortie PB7 : 0 = impulsion, 1 = bascule" },
+  { bits = "3", name = "RUNMODE", summary = "1 = un seul cycle, 0 = continu" },
+  { bits = "4", name = "LOAD", summary = "1 = charge immédiatement la valeur de rechargement (impulsion)" },
+  { bits = "5-6", name = "INMODE", summary = "Comptage : %00 cycles d’horloge, %01 impulsions CNT, %10 passages à zéro du temporisateur A, %11 passages à zéro du temporisateur A quand CNT est haut" },
+  { bits = "7", name = "ALARM", summary = "L’écriture dans l’horloge règle : 0 = l’heure, 1 = l’alarme" },
+]
+
+[[location]]
+addr = 0xDD00
+bank = "io"
+name = "CI2PRA"
+summary = "Port A : banque du VIC-II, bus série, sortie RS-232"
+access = "rw"
+description = """Changer la banque du VIC-II par lecture-modification-écriture en conservant les bits 2-7."""
+link = "c64-memory#vic-banks"
+bits = [
+  { bits = "0-1", name = "VA14-15", summary = "Banque du VIC-II, inversée (voir les valeurs)" },
+  { bits = "2", summary = "Port utilisateur PA2 / sortie de données RS-232" },
+  { bits = "3", summary = "Bus série : sortie ATN" },
+  { bits = "4", summary = "Bus série : sortie CLOCK" },
+  { bits = "5", summary = "Bus série : sortie DATA" },
+  { bits = "6", summary = "Bus série : entrée CLOCK" },
+  { bits = "7", summary = "Bus série : entrée DATA" },
+]
+values = [
+  { value = 3, summary = "Bits 0-1 = %11 : banque 0, $0000-$3FFF (par défaut)" },
+  { value = 2, summary = "Bits 0-1 = %10 : banque 1, $4000-$7FFF" },
+  { value = 1, summary = "Bits 0-1 = %01 : banque 2, $8000-$BFFF" },
+  { value = 0, summary = "Bits 0-1 = %00 : banque 3, $C000-$FFFF" },
+]
+
+[[location]]
+addr = 0xDD01
+bank = "io"
+name = "CI2PRB"
+summary = "Port B : lignes de données du port utilisateur, lignes RS-232"
+access = "rw"
+bits = [
+  { bits = "0-7", summary = "Port utilisateur PB0-PB7" },
+  { bits = "6-7", summary = "Sortie du temporisateur A / B si activée dans CRA/CRB" },
+]
+
+[[location]]
+addr = 0xDD02
+bank = "io"
+name = "C2DDRA"
+summary = "Direction du port A (1 = sortie)"
+access = "rw"
+
+[[location]]
+addr = 0xDD03
+bank = "io"
+name = "C2DDRB"
+summary = "Direction du port B (1 = sortie)"
+access = "rw"
+
+[[location]]
+addr = 0xDD04
+bank = "io"
+name = "TI2ALO"
+summary = "Temporisateur A, octet de poids faible (lecture : compteur, écriture : valeur de rechargement)"
+access = "rw"
+
+[[location]]
+addr = 0xDD05
+bank = "io"
+name = "TI2AHI"
+summary = "Temporisateur A, octet de poids fort (lecture : compteur, écriture : valeur de rechargement)"
+access = "rw"
+
+[[location]]
+addr = 0xDD06
+bank = "io"
+name = "TI2BLO"
+summary = "Temporisateur B, octet de poids faible (lecture : compteur, écriture : valeur de rechargement)"
+access = "rw"
+
+[[location]]
+addr = 0xDD07
+bank = "io"
+name = "TI2BHI"
+summary = "Temporisateur B, octet de poids fort (lecture : compteur, écriture : valeur de rechargement)"
+access = "rw"
+
+[[location]]
+addr = 0xDD08
+bank = "io"
+name = "TO2TEN"
+summary = "Horloge temps réel : dixièmes de seconde (DCB, bits 0-3)"
+access = "rw"
+
+[[location]]
+addr = 0xDD09
+bank = "io"
+name = "TO2SEC"
+summary = "Horloge temps réel : secondes (DCB)"
+access = "rw"
+
+[[location]]
+addr = 0xDD0A
+bank = "io"
+name = "TO2MIN"
+summary = "Horloge temps réel : minutes (DCB)"
+access = "rw"
+
+[[location]]
+addr = 0xDD0B
+bank = "io"
+name = "TO2HRS"
+summary = "Horloge temps réel : heures (DCB 1-12, bit 7 = après-midi)"
+access = "rw"
+bits = [
+  { bits = "0-4", summary = "Heures, en DCB" },
+  { bits = "7", name = "PM", summary = "1 = après-midi" },
+]
+
+[[location]]
+addr = 0xDD0C
+bank = "io"
+name = "CI2SDR"
+summary = "Registre à décalage série (8 bits, par les broches SP et CNT)"
+access = "rw"
+
+[[location]]
+addr = 0xDD0D
+bank = "io"
+name = "CI2ICR"
+summary = "Contrôle et état des interruptions (pilote NMI)"
+access = "rw"
+description = """Lecture : événements survenus ; la lecture efface tous les indicateurs. Écriture : bit 7 à 1 autorise, bit 7 à 0 interdit les sources dont le bit est à 1."""
+bits = [
+  { bits = "0", summary = "Passage à zéro du temporisateur A" },
+  { bits = "1", summary = "Passage à zéro du temporisateur B" },
+  { bits = "2", summary = "Alarme de l’horloge temps réel" },
+  { bits = "3", summary = "Registre série plein ou vide" },
+  { bits = "4", name = "FLAG", summary = "Broche FLAG : réception de données RS-232" },
+  { bits = "7", summary = "Lecture : une source autorisée a déclenché NMI ; écriture : positionner (1) ou effacer (0)" },
+]
+
+[[location]]
+addr = 0xDD0E
+bank = "io"
+name = "CI2CRA"
+summary = "Registre de contrôle A (temporisateur A)"
+access = "rw"
+bits = [
+  { bits = "0", name = "START", summary = "1 = temporisateur A en marche" },
+  { bits = "1", name = "PBON", summary = "1 = sortie du temporisateur A sur PB6" },
+  { bits = "2", name = "OUTMODE", summary = "Sortie PB6 : 0 = impulsion, 1 = bascule" },
+  { bits = "3", name = "RUNMODE", summary = "1 = un seul cycle, 0 = continu" },
+  { bits = "4", name = "LOAD", summary = "1 = charge immédiatement la valeur de rechargement (impulsion)" },
+  { bits = "5", name = "INMODE", summary = "Comptage : 0 = cycles d’horloge, 1 = impulsions CNT" },
+  { bits = "6", name = "SPMODE", summary = "Port série : 0 = entrée, 1 = sortie" },
+  { bits = "7", name = "TODIN", summary = "Fréquence secteur de l’horloge : 0 = 60 Hz, 1 = 50 Hz" },
+]
+
+[[location]]
+addr = 0xDD0F
+bank = "io"
+name = "CI2CRB"
+summary = "Registre de contrôle B (temporisateur B)"
+access = "rw"
+bits = [
+  { bits = "0", name = "START", summary = "1 = temporisateur B en marche" },
+  { bits = "1", name = "PBON", summary = "1 = sortie du temporisateur B sur PB7" },
+  { bits = "2", name = "OUTMODE", summary = "Sortie PB7 : 0 = impulsion, 1 = bascule" },
+  { bits = "3", name = "RUNMODE", summary = "1 = un seul cycle, 0 = continu" },
+  { bits = "4", name = "LOAD", summary = "1 = charge immédiatement la valeur de rechargement (impulsion)" },
+  { bits = "5-6", name = "INMODE", summary = "Comptage : %00 cycles d’horloge, %01 impulsions CNT, %10 passages à zéro du temporisateur A, %11 passages à zéro du temporisateur A quand CNT est haut" },
+  { bits = "7", name = "ALARM", summary = "L’écriture dans l’horloge règle : 0 = l’heure, 1 = l’alarme" },
+]
+
+[[location]]
+addr = 0xFF81
+size = 3
+bank = "kernal"
+name = "CINT"
+summary = "Initialise l’éditeur d’écran et le VIC-II"
+
+[[location]]
+addr = 0xFF84
+size = 3
+bank = "kernal"
+name = "IOINIT"
+summary = "Initialise les CIA, le SID et le port du processeur"
+
+[[location]]
+addr = 0xFF87
+size = 3
+bank = "kernal"
+name = "RAMTAS"
+summary = "Efface les pages 0, 2 et 3, teste la RAM, règle les pointeurs mémoire et l’écran en $0400"
+
+[[location]]
+addr = 0xFF8A
+size = 3
+bank = "kernal"
+name = "RESTOR"
+summary = "Rétablit les vecteurs en RAM par défaut $0314-$0333"
+
+[[location]]
+addr = 0xFF8D
+size = 3
+bank = "kernal"
+name = "VECTOR"
+summary = "Lit (C=1) ou règle (C=0) les vecteurs en RAM depuis la table en X/Y"
+
+[[location]]
+addr = 0xFF90
+size = 3
+bank = "kernal"
+name = "SETMSG"
+summary = "Règle les indicateurs de messages (A) dans MSGFLG"
+
+[[location]]
+addr = 0xFF93
+size = 3
+bank = "kernal"
+name = "SECOND"
+summary = "Envoie une adresse secondaire (A) après LISTEN"
+
+[[location]]
+addr = 0xFF96
+size = 3
+bank = "kernal"
+name = "TKSA"
+summary = "Envoie une adresse secondaire (A) après TALK"
+
+[[location]]
+addr = 0xFF99
+size = 3
+bank = "kernal"
+name = "MEMTOP"
+summary = "Lit (C=1) ou règle (C=0) le haut de la mémoire en X/Y"
+
+[[location]]
+addr = 0xFF9C
+size = 3
+bank = "kernal"
+name = "MEMBOT"
+summary = "Lit (C=1) ou règle (C=0) le bas de la mémoire en X/Y"
+
+[[location]]
+addr = 0xFF9F
+size = 3
+bank = "kernal"
+name = "SCNKEY"
+summary = "Lit le clavier et place la touche dans le tampon"
+
+[[location]]
+addr = 0xFFA2
+size = 3
+bank = "kernal"
+name = "SETTMO"
+summary = "Règle l’indicateur de délai IEEE (A)"
+
+[[location]]
+addr = 0xFFA5
+size = 3
+bank = "kernal"
+name = "ACPTR"
+summary = "Lit un octet (A) sur le bus série"
+
+[[location]]
+addr = 0xFFA8
+size = 3
+bank = "kernal"
+name = "CIOUT"
+summary = "Envoie un octet (A) sur le bus série"
+
+[[location]]
+addr = 0xFFAB
+size = 3
+bank = "kernal"
+name = "UNTLK"
+summary = "Envoie UNTALK sur le bus série"
+
+[[location]]
+addr = 0xFFAE
+size = 3
+bank = "kernal"
+name = "UNLSN"
+summary = "Envoie UNLISTEN sur le bus série"
+
+[[location]]
+addr = 0xFFB1
+size = 3
+bank = "kernal"
+name = "LISTEN"
+summary = "Ordonne au périphérique A d’écouter"
+
+[[location]]
+addr = 0xFFB4
+size = 3
+bank = "kernal"
+name = "TALK"
+summary = "Ordonne au périphérique A de parler"
+
+[[location]]
+addr = 0xFFB7
+size = 3
+bank = "kernal"
+name = "READST"
+summary = "Lit l’état des entrées-sorties (A)"
+
+[[location]]
+addr = 0xFFBA
+size = 3
+bank = "kernal"
+name = "SETLFS"
+summary = "Règle le fichier logique (A), le périphérique (X) et l’adresse secondaire (Y)"
+
+[[location]]
+addr = 0xFFBD
+size = 3
+bank = "kernal"
+name = "SETNAM"
+summary = "Règle le nom de fichier : longueur A, adresse X (poids faible) / Y (poids fort)"
+
+[[location]]
+addr = 0xFFC0
+size = 3
+bank = "kernal"
+name = "OPEN"
+summary = "Ouvre le fichier logique réglé par SETLFS et SETNAM"
+
+[[location]]
+addr = 0xFFC3
+size = 3
+bank = "kernal"
+name = "CLOSE"
+summary = "Ferme le fichier logique A"
+
+[[location]]
+addr = 0xFFC6
+size = 3
+bank = "kernal"
+name = "CHKIN"
+summary = "Prend le fichier logique X comme entrée"
+
+[[location]]
+addr = 0xFFC9
+size = 3
+bank = "kernal"
+name = "CHKOUT"
+summary = "Prend le fichier logique X comme sortie"
+
+[[location]]
+addr = 0xFFCC
+size = 3
+bank = "kernal"
+name = "CLRCHN"
+summary = "Rétablit l’entrée et la sortie par défaut (clavier, écran)"
+
+[[location]]
+addr = 0xFFCF
+size = 3
+bank = "kernal"
+name = "CHRIN"
+summary = "Lit un caractère (A) sur le canal d’entrée"
+
+[[location]]
+addr = 0xFFD2
+size = 3
+bank = "kernal"
+name = "CHROUT"
+summary = "Écrit le caractère A sur le canal de sortie"
+
+[[location]]
+addr = 0xFFD5
+size = 3
+bank = "kernal"
+name = "LOAD"
+summary = "Charge (A=0) ou vérifie (A=1) un fichier ; adresse X/Y si l’adresse secondaire vaut 0"
+
+[[location]]
+addr = 0xFFD8
+size = 3
+bank = "kernal"
+name = "SAVE"
+summary = "Sauvegarde la mémoire : pointeur de début à l’adresse de page zéro A, fin plus un en X/Y"
+
+[[location]]
+addr = 0xFFDB
+size = 3
+bank = "kernal"
+name = "SETTIM"
+summary = "Règle l’horloge en soixantièmes (A poids faible, X milieu, Y poids fort)"
+
+[[location]]
+addr = 0xFFDE
+size = 3
+bank = "kernal"
+name = "RDTIM"
+summary = "Lit l’horloge en soixantièmes (A poids faible, X milieu, Y poids fort)"
+
+[[location]]
+addr = 0xFFE1
+size = 3
+bank = "kernal"
+name = "STOP"
+summary = "Teste la touche STOP : indicateur Z à 1 si enfoncée"
+
+[[location]]
+addr = 0xFFE4
+size = 3
+bank = "kernal"
+name = "GETIN"
+summary = "Prend un caractère (A) dans le tampon clavier ou le canal d’entrée ; 0 si aucun"
+
+[[location]]
+addr = 0xFFE7
+size = 3
+bank = "kernal"
+name = "CLALL"
+summary = "Ferme tous les fichiers et rétablit les canaux par défaut"
+
+[[location]]
+addr = 0xFFEA
+size = 3
+bank = "kernal"
+name = "UDTIM"
+summary = "Fait avancer l’horloge et lit la touche STOP"
+
+[[location]]
+addr = 0xFFED
+size = 3
+bank = "kernal"
+name = "SCREEN"
+summary = "Renvoie la taille de l’écran : X colonnes, Y lignes"
+
+[[location]]
+addr = 0xFFF0
+size = 3
+bank = "kernal"
+name = "PLOT"
+summary = "Lit (C=1) ou règle (C=0) la position du curseur : X ligne, Y colonne"
+
+[[location]]
+addr = 0xFFF3
+size = 3
+bank = "kernal"
+name = "IOBASE"
+summary = "Renvoie l’adresse des circuits d’entrée-sortie en X/Y ($DC00)"
+
+[[location]]
+addr = 0xFFFA
+size = 2
+bank = "kernal"
+name = "NMIVEC"
+summary = "Vecteur matériel NMI (ROM : $FE43)"
+
+[[location]]
+addr = 0xFFFC
+size = 2
+bank = "kernal"
+name = "RESETVEC"
+summary = "Vecteur matériel RESET (ROM : $FCE2)"
+
+[[location]]
+addr = 0xFFFE
+size = 2
+bank = "kernal"
+name = "IRQVEC"
+summary = "Vecteur matériel IRQ et BRK (ROM : $FF48)"
+description = """Le gestionnaire de la ROM sauve A, X et Y, distingue IRQ et BRK, puis saute par `CINV` (`$0314`) ou `CBINV` (`$0316`). Quand le KERNAL est masqué, il faut placer son propre vecteur à la même adresse en RAM."""

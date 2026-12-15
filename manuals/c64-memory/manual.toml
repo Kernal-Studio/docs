@@ -1,0 +1,7 @@
+id = "c64-memory"
+version = "1.0"
+credit = { en = "Written for Kernal Studio.", fr = "Écrit pour Kernal Studio." }
+
+[title]
+en = "C64 memory map"
+fr = "Carte mémoire du C64"
