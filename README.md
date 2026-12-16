@@ -7,6 +7,7 @@ described in Kernal Studio's decision record `docs/decisions/0030-documentation-
 | Document | Identifier | Languages | Content |
 |----------|------------|-----------|---------|
 | BASIC V2 | `basic-v2` | en, fr | guide and the 76 keywords (tokens, abbreviations, syntax) |
+| KernalKompiler | `kernalkompiler` | en, fr | manual of the built-in assembler: language, directives, recipes, error messages |
 | C64 memory map | `c64-memory` | en, fr | banking, regions, I/O registers, system variables, vectors |
 
 Copyrighted manuals (Programmer's Reference Guide, Kick Assembler manual) are not here:

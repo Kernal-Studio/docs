@@ -35,3 +35,21 @@ title = "Carte mémoire du C64"
 version = "1.0"
 size = 17224
 sha256 = "7f241056852278108e3a9732e33f556869dde24e4f0c79f43ca9ce49f26fab4c"
+
+[[pack]]
+file = "kernalkompiler.en.ksdoc"
+id = "kernalkompiler"
+lang = "en"
+title = "KernalKompiler"
+version = "1.0"
+size = 9980
+sha256 = "0f1b7b125891c91ba0c1d8a3195834c8315896f96548063e0ddd10a1136f67d0"
+
+[[pack]]
+file = "kernalkompiler.fr.ksdoc"
+id = "kernalkompiler"
+lang = "fr"
+title = "KernalKompiler"
+version = "1.0"
+size = 10619
+sha256 = "dbc489720f5f4cd2801f1a2036598dafc730818c13756cf500ecc972fe28c913"

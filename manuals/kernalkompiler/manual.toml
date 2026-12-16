@@ -1,0 +1,7 @@
+id = "kernalkompiler"
+version = "1.0"
+credit = { en = "Written for Kernal Studio.", fr = "Écrit pour Kernal Studio." }
+
+[title]
+en = "KernalKompiler"
+fr = "KernalKompiler"
