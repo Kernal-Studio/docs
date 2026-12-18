@@ -5,7 +5,7 @@
 # by default, or set KERNAL_STUDIO=/path/to/it.
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-studio=${KERNAL_STUDIO:-"$here/../IDE64"}
+studio=${KERNAL_STUDIO:-"$here/../kernal-studio"}
 ksdoc() {
     cargo run --quiet --release --manifest-path "$studio/Cargo.toml" -p c64-docs --bin ksdoc -- "$@"
 }

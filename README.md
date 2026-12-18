@@ -11,8 +11,10 @@ described in Kernal Studio's decision record `docs/decisions/0030-documentation-
 | C64 memory map | `c64-memory` | en, fr | banking, regions, I/O registers, system variables, vectors |
 
 Copyrighted manuals (Programmer's Reference Guide, Kick Assembler manual) are not here:
-each user generates them from their own PDF in Kernal Studio (Settings > Tools >
-Documentation).
+each user converts their own copy into a pack with an AI assistant and the
+`convert-documentation` skill of the Kernal Studio repository
+(`.claude/skills/convert-documentation`), then imports it in the IDE (Settings > Tools >
+Documentation > Import a pack…). The skill works for any other document too.
 
 ## Layout
 
@@ -40,7 +42,7 @@ Studio (repository next to this one, or `KERNAL_STUDIO=/path`).
 it and commit it with every change of `manuals/`. `index.toml` lists each pack with its
 identifier, language, title, version, size and SHA-256, so that the IDE can offer the
 packs it lacks and check what it downloads. Kernal Studio's `packaging/linux/install.sh` installs
-the packs of `../kernal-studio-docs/dist`; a single pack can also be added from the IDE
+the packs of `../docs/dist` (this repository checked out next to it); a single pack can also be added from the IDE
 (Settings > Tools > Documentation > Import a pack…).
 
 ## License
