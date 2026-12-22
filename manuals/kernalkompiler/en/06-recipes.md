@@ -65,6 +65,41 @@ message:
 
 CHROUT prints the character held in A at the cursor position, and also obeys control codes: 147 clears the screen, 13 goes to the next line. The text is in PETSCII this time, and `rts` returns to BASIC.
 
+## One program for PAL and NTSC {#recipe-pal-ntsc}
+
+```asm run
+* = $0801
+        .word next, 10
+        .byte $9e
+        .text "2064"
+        .byte 0
+next:   .word 0
+
+* = $0810
+        .label CHROUT = $ffd2
+
+start:  ldx #0
+print:  lda message,x
+        beq done
+        jsr CHROUT
+        inx
+        bne print
+done:   rts
+
+        .encoding "petscii_upper"
+message:
+#if NTSC
+        .text "BUILT FOR NTSC: 60 FRAMES A SECOND"
+#elif PAL
+        .text "BUILT FOR PAL: 50 FRAMES A SECOND"
+#else
+        .text "BUILT WITHOUT A STANDARD"
+#endif
+        .byte 13, 0
+```
+
+The IDE defines `PAL` or `NTSC` according to the standard of the project ([PAL and NTSC](#pal-ntsc)). A program that counts frames, waits for a raster line or plays music at a fixed speed needs its values for each standard: an NTSC screen has 263 lines and 60 frames a second, a PAL one 312 lines and 50 frames. Built outside the IDE, neither symbol is defined, hence the `#else`.
+
 ## Filling the screen {#recipe-fill}
 
 ```asm run

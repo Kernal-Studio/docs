@@ -41,15 +41,15 @@ file = "kernalkompiler.en.ksdoc"
 id = "kernalkompiler"
 lang = "en"
 title = "KernalKompiler"
-version = "1.0"
-size = 9980
-sha256 = "0f1b7b125891c91ba0c1d8a3195834c8315896f96548063e0ddd10a1136f67d0"
+version = "1.1"
+size = 11530
+sha256 = "b0bfa16f32b9f3d85a5ec89a2576c395adc5ca2e8936134c865e4c14d654381f"
 
 [[pack]]
 file = "kernalkompiler.fr.ksdoc"
 id = "kernalkompiler"
 lang = "fr"
 title = "KernalKompiler"
-version = "1.0"
-size = 10619
-sha256 = "dbc489720f5f4cd2801f1a2036598dafc730818c13756cf500ecc972fe28c913"
+version = "1.1"
+size = 12283
+sha256 = "cdcbbd0feea577472530f38dda23f4a0d3b880398a4b678da793381272ba9984"

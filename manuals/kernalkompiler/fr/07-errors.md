@@ -39,6 +39,19 @@ Chaque erreur donne le fichier, la ligne et la colonne. KernalKompiler signale t
 | Le programme dépasse $FFFF | la fin de la mémoire est atteinte |
 | Le programme est vide | aucune instruction ni donnée dans le fichier principal |
 
+## Préprocesseur {#errors-preprocessor}
+
+| Message | Cause et remède |
+|---|---|
+| #endif sans #if, #else sans #if, #elif sans #if | une directive isolée : il manque un `#if` au-dessus, ou il est dans un autre fichier |
+| #if sans #endif dans ce fichier | il manque le `#endif` ; un `#if` se termine dans son propre fichier |
+| #else après #else, #elif après #else | `#else` est la dernière branche d'un `#if` |
+| Il manque une condition après #if | écrire un symbole : `#if NTSC` |
+| Nom de symbole du préprocesseur attendu | une condition n'est faite que de noms, de `!`, `&&`, `\|\|` et de parenthèses |
+| doit être en début de ligne | une directive ne peut pas suivre un label ou une instruction |
+| Écrire la directive du préprocesseur sans espace après « # » | écrire `#if` au lieu de `# if` |
+| Directive du préprocesseur inconnue | faute de frappe, vérifiée aussi dans les lignes écartées |
+
 ## La compilation réussit, mais rien ne marche {#errors-runtime}
 
 L'assembleur vérifie l'écriture, pas l'intention. Les causes les plus fréquentes :

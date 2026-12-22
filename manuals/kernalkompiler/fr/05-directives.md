@@ -1,6 +1,6 @@
 # Directives {#directives}
 
-Une directive est un ordre donné à l'assembleur, pas au processeur. Elle commence par un point, sauf `* =` et `#import`.
+Une directive est un ordre donné à l'assembleur, pas au processeur. Elle commence par un point, sauf `* =` et les lignes qui commencent par `#`.
 
 | Directive | Effet |
 |---|---|
@@ -14,6 +14,8 @@ Une directive est un ordre donné à l'assembleur, pas au processeur. Elle comme
 | [`.fill`](#fill) | répète un octet |
 | [`.align`](#align) | avance jusqu'à une adresse ronde |
 | [`#import`](#import-source) | insère une source |
+| [`#if`, `#elif`, `#else`, `#endif`](#preprocessor) | garde ou écarte des lignes |
+| [`#define`, `#undef`](#define) | définit un symbole pour `#if` |
 | [`.import binary`](#import-binary) | insère un fichier tel quel |
 
 ## * = {#origin}
@@ -131,6 +133,56 @@ Insère ici une autre source, comme si elle était tapée à la place de la lign
 - `#import` est seul sur sa ligne ; un commentaire peut suivre.
 - Le code va à l'adresse courante : les imports se placent souvent à la fin du fichier principal, pour ne pas être exécutés par accident.
 - Importer deux fois le même fichier l'insère deux fois, et ses labels sont alors définis deux fois, ce qui est une erreur.
+
+## #if, #elif, #else, #endif {#preprocessor}
+
+```asm
+#if NTSC
+        .const LINES = 263
+#else
+        .const LINES = 312
+#endif
+```
+
+Garde ou écarte des lignes avant qu'elles soient assemblées. La condition est faite de symboles, qui sont définis ou non : ils n'ont pas de valeur, et ce ne sont ni des labels ni des constantes.
+
+| Condition | Vraie quand |
+|---|---|
+| `NOM` | le symbole est défini |
+| `!a` | `a` est fausse |
+| `a && b` | les deux sont vraies |
+| `a \|\| b` | au moins une est vraie |
+| `( )` | regroupe : `&&` passe avant `\|\|` |
+
+`#elif` est un `#else` suivi d'un `#if` : la première branche vraie est gardée, les autres sont écartées ; `#else` garde ses lignes quand aucune condition avant lui n'était vraie. Les conditions peuvent s'imbriquer.
+
+```asm
+#if PAL && !DEBUG
+        lda #0
+#elif NTSC || (PAL && DEBUG)
+        lda #1
+#endif
+```
+
+- Une directive commence la ligne, espaces mis à part, et `#` est collé à son nom ; un commentaire peut suivre.
+- Les noms distinguent les majuscules : `ntsc` n'est pas `NTSC`.
+- Les lignes écartées ne sont pas assemblées, mais elles doivent rester lisibles : un texte ou un commentaire doit être fermé, et une ligne qui commence par `#` doit être une directive connue.
+- Un `#if` se termine par son `#endif` dans le même fichier.
+
+### PAL et NTSC {#pal-ntsc}
+
+L'IDE définit `PAL` ou `NTSC` à chaque build, selon le standard du projet (Projet ▸ Paramètres du projet ▸ Machine, ou le standard par défaut dans Fichier ▸ Paramètres ▸ Émulateur ▸ Machine). Le bouton de la barre d'outils ne change que le C64 émulé : un programme construit pour PAL et lancé en NTSC montre comment il se comporte sur une machine américaine. Voir la recette [Un programme pour PAL et NTSC](#recipe-pal-ntsc).
+
+KickAss reçoit le même symbole (`-define PAL` ou `-define NTSC`) : une source donne le même programme avec les deux assembleurs.
+
+## #define, #undef {#define}
+
+```asm
+#define DEBUG
+#undef DEBUG
+```
+
+`#define` définit un symbole à partir de cette ligne, `#undef` le retire. Un symbole défini dans un fichier importé reste défini après le `#import`. Ils ne servent qu'aux conditions : `DEBUG` ne peut pas s'utiliser dans une instruction.
 
 ## .import binary {#import-binary}
 

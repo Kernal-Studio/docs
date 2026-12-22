@@ -9,7 +9,8 @@ KernalKompiler refuse ce qu'il ne connaît pas, avec un message qui le nomme. Le
 | `BasicUpstart2(start)` | la ligne BASIC du [premier programme](#first-program) |
 | `.macro`, `.pseudocommand` | une routine appelée par `jsr`, ou le code réécrit |
 | `.for`, `.while`, `.var`, `.eval` | des lignes écrites une à une, des valeurs énumérées dans `.byte` |
-| `.if`, `#if` | rien : garder une seule version du code |
+| `.if` | [`#if`](#preprocessor), avec des symboles au lieu de valeurs |
+| `#importif`, `#importonce` | un `#import` dans un `#if` ; un fichier importé une seule fois |
 | `!loop:` et `!loop-` | un label nommé : `loop:` |
 | `{ }`, `.namespace` | des noms plus longs : `screen_clear` |
 | `.fill 256, i` | une table de valeurs dans `.byte` |
@@ -25,7 +26,8 @@ Certains programmes acceptés par KickAss sont refusés ici, parce que le résul
 
 - les valeurs trop grandes : KickAss garde l'octet bas de `lda #300`, KernalKompiler le signale ;
 - la division par zéro ;
-- les lettres accentuées dans un texte.
+- les lettres accentuées dans un texte ;
+- un `#if` fermé dans un autre fichier, une condition vide, et `==` ou `!=` dans une condition.
 
 Cela ne change jamais rien dans l'autre sens : ce que KernalKompiler accepte, KickAss l'accepte avec le même résultat.
 

@@ -39,6 +39,19 @@ Every error gives the file, the line and the column. KernalKompiler reports all 
 | The program goes beyond $FFFF | the end of the memory is reached |
 | The program is empty | no instruction or data in the main file |
 
+## Preprocessor {#errors-preprocessor}
+
+| Message | Cause and remedy |
+|---|---|
+| #endif without #if, #else without #if, #elif without #if | a directive left alone: an `#if` is missing above, or it is in another file |
+| #if without #endif in this file | the `#endif` is missing; an `#if` ends in its own file |
+| #else after #else, #elif after #else | `#else` is the last branch of an `#if` |
+| A condition is missing after #if | write a symbol: `#if NTSC` |
+| Name of a preprocessor symbol expected | a condition is made of names, `!`, `&&`, `\|\|` and parentheses only |
+| must be at the start of its line | a directive cannot follow a label or an instruction |
+| Write the preprocessor directive without a space after '#' | write `#if` instead of `# if` |
+| Unknown preprocessor directive | typing error, also checked in the lines left out |
+
 ## It builds, but it does not work {#errors-runtime}
 
 The assembler checks the writing, not the intention. The most common causes:
