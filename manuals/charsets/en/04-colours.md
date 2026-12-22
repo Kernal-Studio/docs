@@ -29,7 +29,7 @@ The order of the 16 PETSCII codes in the KERNAL (table at `$E8DA`) is the order 
 
 At reset the KERNAL sets the border ([`$D020`](c64-memory#extcol)) to 14, light blue, the background ([`$D021`](c64-memory#bgcol0)) to 6, blue, and the text colour to 14.
 
-```
+```basic
 10 POKE 53280,0:POKE 53281,0:REM BLACK BORDER AND BACKGROUND
 20 PRINT CHR$(5);"WHITE TEXT"
 ```
@@ -44,7 +44,7 @@ The colour RAM gives each screen position its own colour. It is a separate chip 
 
 The screen editor writes the current colour into the colour RAM for every character it prints, and when it clears the screen. A program that writes into the screen memory itself must also write the colour, or the character takes whatever colour the cell held:
 
-```
+```asm
         lda #$01            // screen code of A
         sta $0400 + 12 * 40 + 20
         lda #7              // yellow

@@ -64,10 +64,10 @@ The VIC-II has 14 address lines: it sees 16 KB. The two missing high bits come f
 
 In banks 0 and 2, the VIC-II sees the character ROM instead of the RAM at offset `$1000-$1FFF`; the processor still sees RAM there. Bank 0 is the default. The other bits of `$DD00` drive the serial bus and RS-232: change only bits 0-1, and make sure they are outputs in `$DD02`.
 
-```
+```asm
 lda $dd00
 and #%11111100
-ora #%00000010   ; bank 1, $4000-$7FFF
+ora #%00000010   // bank 1, $4000-$7FFF
 sta $dd00
 ```
 

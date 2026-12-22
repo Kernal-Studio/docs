@@ -17,7 +17,7 @@ A compare line that the counter never reaches (above 311 on PAL, above 262 on NT
 
 Waiting for a line without interrupts is a simple loop, often used to synchronise with the bottom of the screen:
 
-```
+```asm
 wait:
 lda $d012
 cmp #$fb            // first line of the bottom border (25 rows)
@@ -46,7 +46,7 @@ A flag stays set, and the IRQ line stays low, until the program **writes a 1** t
 
 Usual ways, all at the start or at the end of the handler:
 
-```
+```asm
 lda #$01            // acknowledge the raster flag only
 sta $d019
 

@@ -38,7 +38,7 @@ Remarques :
 
 Pour tester une seule touche, sélectionner sa colonne et tester le bit de sa ligne. Pour SPACE (colonne 7, ligne 4) :
 
-```
+```asm
 lda #%01111111   // colonne 7
 sta $dc00
 lda $dc01

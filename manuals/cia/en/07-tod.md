@@ -48,7 +48,7 @@ Each clock has an alarm with the same four registers, at the same addresses. Bit
 
 Reads always return the time: the alarm cannot be read back. When the time becomes equal to the alarm, bit 2 of the interrupt register is set, and the interrupt fires if enabled (`$84` written into the ICR).
 
-```
+```asm
 lda $dc0f
 ora #%10000000   // writes set the alarm
 sta $dc0f

@@ -17,7 +17,7 @@ Sur le C64, la plupart des lignes sont actives à l’état bas : une touche enf
 
 Les autres lignes d’un port appartiennent souvent à autre chose (le KERNAL, le bus série, la banque du VIC-II). Pour modifier une ligne, faire une lecture-modification-écriture qui conserve les autres bits :
 
-```
+```asm
 lda $dd00
 and #%11111100   // efface les bits à changer
 ora #%00000010   // place la nouvelle valeur

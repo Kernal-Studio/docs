@@ -29,7 +29,7 @@ L’ordre des 16 codes PETSCII dans le KERNAL (table en `$E8DA`) est celui des n
 
 À la réinitialisation, le KERNAL met la bordure ([`$D020`](c64-memory#extcol)) à 14, bleu clair, le fond ([`$D021`](c64-memory#bgcol0)) à 6, bleu, et la couleur du texte à 14.
 
-```
+```basic
 10 POKE 53280,0:POKE 53281,0:REM BLACK BORDER AND BACKGROUND
 20 PRINT CHR$(5);"WHITE TEXT"
 ```
@@ -44,7 +44,7 @@ La RAM couleur donne à chaque position de l’écran sa propre couleur. C’est
 
 L’éditeur d’écran écrit la couleur courante dans la RAM couleur pour chaque caractère affiché, et quand il efface l’écran. Un programme qui écrit lui-même dans la mémoire d’écran doit aussi écrire la couleur, sinon le caractère prend la couleur que contenait la case :
 
-```
+```asm
         lda #$01            // screen code of A
         sta $0400 + 12 * 40 + 20
         lda #7              // yellow

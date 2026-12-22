@@ -17,7 +17,7 @@ Une ligne de comparaison que le compteur n’atteint jamais (au-delà de 311 en 
 
 Attendre une ligne sans interruption se fait par une simple boucle, souvent utilisée pour se synchroniser sur le bas de l’écran :
 
-```
+```asm
 wait:
 lda $d012
 cmp #$fb            // première ligne de la bordure du bas (25 rangées)
@@ -46,7 +46,7 @@ Un indicateur reste à 1, et la ligne IRQ reste à 0, jusqu’à ce que le progr
 
 Méthodes habituelles, toutes au début ou à la fin du gestionnaire :
 
-```
+```asm
 lda #$01            // acquitter l’indicateur raster seul
 sta $d019
 

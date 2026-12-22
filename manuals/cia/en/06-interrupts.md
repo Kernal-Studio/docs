@@ -38,7 +38,7 @@ If a source is enabled while its flag is already set, the interrupt line goes lo
 
 An interrupt handler must read the ICR of the CIA that caused it; otherwise the line stays low:
 
-```
+```asm
 lda $dc0d        // acknowledge CIA 1 (and learn the cause)
 ```
 

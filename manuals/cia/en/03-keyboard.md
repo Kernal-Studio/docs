@@ -38,7 +38,7 @@ Notes:
 
 To test a single key, select its column and test its row bit. For SPACE (column 7, row 4):
 
-```
+```asm
 lda #%01111111   // column 7
 sta $dc00
 lda $dc01

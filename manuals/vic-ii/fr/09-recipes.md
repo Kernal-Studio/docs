@@ -6,7 +6,7 @@ De courts programmes pour les tâches les plus courantes, dans la syntaxe de Kic
 
 Le KERNAL reste visible et continue de lire le clavier. Deux interruptions se succèdent : l’une à la ligne `$80` passe la bordure en rouge, l’autre à la ligne `$F8` lui rend son bleu clair et appelle le travail normal du KERNAL.
 
-```
+```asm
 * = $c000
         sei
         lda #$7f
@@ -62,7 +62,7 @@ Points à noter :
 
 Pour placer l’écran texte en `$0C00`, toujours dans la banque 0 avec les caractères de la ROM, mettre à 3 les bits d’écran de `$D018` (`$0C00` / `$0400`) en gardant les bits de caractères, puis prévenir le KERNAL :
 
-```
+```asm
 * = $c000
         lda $d018
         and #%00001111      // garder le jeu de caractères
@@ -76,7 +76,7 @@ Pour placer l’écran texte en `$0C00`, toujours dans la banque 0 avec les cara
 
 Pour utiliser plutôt la banque 2 (écran en `$8400`, caractères de la ROM vus en `$9000`), choisir la banque dans `$DD00`, puis faire désigner par `$D018` le décalage `$0400` pour l’écran et `$1000` pour les caractères :
 
-```
+```asm
 * = $c000
         lda $dd00
         and #%11111100
@@ -96,7 +96,7 @@ La RAM couleur reste en `$D800`. `$0C00` se trouve dans la zone du programme BAS
 
 Un carré jaune plein au milieu de l’écran, avec sa forme dans le tampon cassette en `$0340` (pointeur 13 = `$0340` / 64) :
 
-```
+```asm
 * = $c000
         ldx #62
         lda #$ff

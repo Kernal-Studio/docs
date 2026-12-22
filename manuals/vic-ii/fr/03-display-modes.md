@@ -60,7 +60,7 @@ Mettre BMM à 1 (bit 5 de `$D011`). Le VIC-II ne lit plus de jeu de caractères 
 
 Le bitmap est rangé par cases, comme un écran de caractères dont les 1000 caractères seraient tous différents : les 8 octets de la première case (en haut à gauche), puis les 8 octets de la case à sa droite, et ainsi de suite. L’octet qui contient le pixel (x, y) se trouve en :
 
-```
+```text
 bitmap + (y / 8) * 320 + (x / 8) * 8 + (y AND 7)
 ```
 
@@ -68,7 +68,7 @@ et le pixel est le bit 7 - (x AND 7) de cet octet. Les couleurs viennent de l’
 
 Une mise en place courante dans la banque 0, écran en `$0400` et bitmap en `$2000` :
 
-```
+```asm
 lda $d011
 ora #%00100000      // BMM actif
 sta $d011

@@ -2,7 +2,7 @@
 
 Commands go to the drive's command channel, secondary address 15. From BASIC:
 
-```
+```basic
 OPEN 15,8,15,"I0":CLOSE 15
 OPEN 15,8,15:PRINT#15,"S0:OLDFILE":CLOSE 15
 ```
@@ -39,7 +39,7 @@ After `M-R`, `M-W` and `M-E`, the address and the count are bytes, not text: in 
 
 The device number lives in the drive's RAM: its value plus `$20` at `$77` (listen address) and plus `$40` at `$78` (talk address). Writing both changes the number until the next reset:
 
-```
+```basic
 OPEN 15,8,15:PRINT#15,"M-W"CHR$(119)CHR$(0)CHR$(2)CHR$(9+32)CHR$(9+64):CLOSE 15
 ```
 

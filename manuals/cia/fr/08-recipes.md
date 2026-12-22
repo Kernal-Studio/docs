@@ -6,7 +6,7 @@ Des routines courtes pour les tâches courantes, en syntaxe Kick Assembler. Elle
 
 Avec le KERNAL masqué (`$01` = `$35`), rien ne lit le clavier : le programme lit lui-même la matrice. Cette routine range un octet par colonne dans `matrix`, avec un bit à 0 pour chaque touche maintenue (voir la [table des touches](#keyboard-matrix)).
 
-```
+```asm
 scan_keys:
         lda #$ff
         sta $dc02        // port A : sorties (colonnes)
@@ -37,7 +37,7 @@ Le joystick 1 apparaît dans les lignes comme des touches (voir [joysticks et cl
 
 Les contacts se lisent à 0 quand ils sont fermés ; les inverser donne 1 pour chaque direction active, plus simple à tester :
 
-```
+```asm
 read_joy2:
         lda $dc00        // joystick 2 (joystick 1 : $dc01)
         and #%00011111
@@ -54,7 +54,7 @@ Ensuite, `lsr` fait passer les bits dans la retenue l’un après l’autre : ha
 
 Ce code remplace l’interruption du KERNAL par un gestionnaire appelé 50 fois par seconde par le temporisateur A du CIA 1, avec le KERNAL masqué :
 
-```
+```asm
         sei
         lda #$35         // RAM, E/S, RAM
         sta $01
@@ -101,7 +101,7 @@ Pour garder le KERNAL, il suffit de changer son temporisateur : écrire la valeu
 
 ## Arrêter l’interruption du KERNAL {#recipe-stop-kernal-irq}
 
-```
+```asm
         sei
         lda #$7f
         sta $dc0d        // interdit toutes les interruptions du CIA 1
@@ -115,7 +115,7 @@ Le temporisateur A continue de tourner, mais ne déclenche plus d’interruption
 
 Pour des durées d’un dixième de seconde à presque une heure, l’horloge temps réel n’a besoin d’aucune interruption :
 
-```
+```asm
 start:  lda $dc0e
         ora #%10000000   // secteur à 50 Hz ; and #%01111111 pour 60 Hz
         sta $dc0e
@@ -144,7 +144,7 @@ Les valeurs sont en BCD : `minutes` = `$02`, `seconds` = `$35`, `tenths` = `$07`
 
 ## Changer de banque du VIC-II {#recipe-vic-bank}
 
-```
+```asm
         lda $dd02
         ora #%00000011   // bits 0-1 : sorties
         sta $dd02

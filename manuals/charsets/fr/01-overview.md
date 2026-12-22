@@ -44,7 +44,7 @@ Deux circuits voient cette ROM à des adresses différentes :
 
 Le processeur voit normalement les circuits d’entrées-sorties en `$D000` : pour lire les dessins (les copier en RAM avant d’en modifier quelques-uns), il faut faire apparaître la ROM un instant, interruptions coupées puisque les registres d’entrées-sorties disparaissent pendant ce temps :
 
-```
+```asm
         sei
         lda $01
         and #%11111011      // CHAREN = 0: character ROM at $D000
@@ -91,6 +91,6 @@ Les programmes contrôlent ce changement avec des codes PETSCII, envoyés par `P
 
 Le verrou est le bit 7 de `$0291` (`MODE`) : `$80` verrouillé, `$00` libre. Les codes 14 et 142 changent le jeu même verrouillé ; seules les touches sont bloquées. L’initialisation de l’écran par le KERNAL, à la réinitialisation et par RUN/STOP+RESTORE, déverrouille le changement et choisit de nouveau le jeu des majuscules.
 
-```
+```basic
 10 PRINT CHR$(14);CHR$(8);"Mixed Case, Locked"
 ```

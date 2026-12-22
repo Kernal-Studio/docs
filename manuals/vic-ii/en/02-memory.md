@@ -21,7 +21,7 @@ Bits 0 and 1 of CIA 2 port A (`$DD00`, [`CI2PRA`](c64-memory#ci2pra)) give the t
 
 Bank 0 is the default. The other bits of `$DD00` belong to the serial bus and RS-232, so change only bits 0-1, with a read-modify-write:
 
-```
+```asm
 lda $dd00
 and #%11111100
 ora #%00000010      // bank 1: $4000-$7FFF

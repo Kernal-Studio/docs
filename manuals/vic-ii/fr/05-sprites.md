@@ -34,7 +34,7 @@ Un sprite en X = 24, Y = 50 se trouve exactement au coin supérieur gauche de la
 
 Placer un sprite au-delà de X = 255 demande le bit 8 de `$D010`. Une position sur 16 bits s’écrit ainsi :
 
-```
+```asm
 lda xpos            // octet de poids faible
 sta $d000
 lda $d010

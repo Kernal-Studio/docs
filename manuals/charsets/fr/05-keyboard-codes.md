@@ -20,7 +20,7 @@ Remarques :
 
 Les jeux lisent souvent `$CB` plutôt que le tampon : il indique si une touche est tenue maintenant, sans délai de répétition ni tampon à vider. La valeur reste valable entre deux lectures de l’interruption du KERNAL.
 
-```
+```asm
 wait:   lda $cb
         cmp #60             // SPACE
         bne wait

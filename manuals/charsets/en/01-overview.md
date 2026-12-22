@@ -44,7 +44,7 @@ Two chips see this ROM at different addresses:
 
 The processor normally sees the I/O chips at `$D000`, so reading the glyphs (to copy them into RAM before changing a few) means switching the ROM in for a moment, with interrupts disabled because the I/O registers are gone meanwhile:
 
-```
+```asm
         sei
         lda $01
         and #%11111011      // CHAREN = 0: character ROM at $D000
@@ -91,6 +91,6 @@ Programs control the switch with PETSCII codes, sent with `PRINT CHR$(…)` or `
 
 The lock is bit 7 of `$0291` (`MODE`): `$80` locked, `$00` free. Codes 14 and 142 change the set even while it is locked; only the keys are blocked. The screen initialisation of the KERNAL, at reset and on RUN/STOP+RESTORE, unlocks the switch and selects the upper case set again.
 
-```
+```basic
 10 PRINT CHR$(14);CHR$(8);"Mixed Case, Locked"
 ```

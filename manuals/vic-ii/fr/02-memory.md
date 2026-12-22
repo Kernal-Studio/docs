@@ -21,7 +21,7 @@ Les bits 0 et 1 du port A du CIA 2 (`$DD00`, [`CI2PRA`](c64-memory#ci2pra)) donn
 
 La banque 0 est celle par défaut. Les autres bits de `$DD00` appartiennent au bus série et au RS-232 : ne modifier que les bits 0-1, par une lecture-modification-écriture :
 
-```
+```asm
 lda $dd00
 and #%11111100
 ora #%00000010      // banque 1 : $4000-$7FFF

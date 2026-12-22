@@ -6,7 +6,7 @@ Short routines for common tasks, in Kick Assembler syntax. They use CIA 1 unless
 
 With the KERNAL banked out (`$01` = `$35`), nothing scans the keyboard: the program reads the matrix itself. This routine stores one byte per column in `matrix`, a bit at 0 for each key held (see the [key table](#keyboard-matrix)).
 
-```
+```asm
 scan_keys:
         lda #$ff
         sta $dc02        // port A: outputs (columns)
@@ -37,7 +37,7 @@ Joystick 1 shows up in the rows as keys (see [joysticks and the keyboard](#joyst
 
 The switches read 0 when closed; inverting them gives 1 for each active direction, easier to test:
 
-```
+```asm
 read_joy2:
         lda $dc00        // joystick 2 (joystick 1: $dc01)
         and #%00011111
@@ -54,7 +54,7 @@ Then `lsr` moves the bits into the carry one after the other: up, down, left, ri
 
 This replaces the KERNAL interrupt with a handler called 50 times per second by timer A of CIA 1, with the KERNAL banked out:
 
-```
+```asm
         sei
         lda #$35         // RAM, I/O, RAM
         sta $01
@@ -101,7 +101,7 @@ To keep the KERNAL, it is enough to change its timer: write the latch into `$DC0
 
 ## Stopping the KERNAL interrupt {#recipe-stop-kernal-irq}
 
-```
+```asm
         sei
         lda #$7f
         sta $dc0d        // disable all CIA 1 interrupts
@@ -115,7 +115,7 @@ Timer A keeps running, but no longer raises interrupts. The keyboard is no longe
 
 For durations from a tenth of second to almost an hour, the time of day clock needs no interrupt:
 
-```
+```asm
 start:  lda $dc0e
         ora #%10000000   // 50 Hz mains; and #%01111111 for 60 Hz
         sta $dc0e
@@ -144,7 +144,7 @@ The values are in BCD: `minutes` = `$02`, `seconds` = `$35`, `tenths` = `$07` me
 
 ## Switching the VIC-II bank {#recipe-vic-bank}
 
-```
+```asm
         lda $dd02
         ora #%00000011   // bits 0-1: outputs
         sta $dd02

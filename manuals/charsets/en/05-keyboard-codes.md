@@ -20,7 +20,7 @@ Notes:
 
 Games often read `$CB` rather than the buffer: it tells whether a key is held now, with no repeat delay and no buffer to empty. The value stays valid between two scans of the KERNAL interrupt.
 
-```
+```asm
 wait:   lda $cb
         cmp #60             // SPACE
         bne wait

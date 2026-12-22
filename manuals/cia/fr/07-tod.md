@@ -48,7 +48,7 @@ Chaque horloge a une alarme faite des mêmes quatre registres, aux mêmes adress
 
 Les lectures renvoient toujours l’heure : l’alarme ne peut pas être relue. Quand l’heure devient égale à l’alarme, le bit 2 du registre d’interruptions passe à 1, et l’interruption se déclenche si elle est autorisée (`$84` écrit dans l’ICR).
 
-```
+```asm
 lda $dc0f
 ora #%10000000   // les écritures règlent l’alarme
 sta $dc0f

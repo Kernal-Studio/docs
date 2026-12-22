@@ -2,7 +2,7 @@
 
 Les commandes passent par le canal de commande du lecteur, adresse secondaire 15. Depuis le BASIC :
 
-```
+```basic
 OPEN 15,8,15,"I0":CLOSE 15
 OPEN 15,8,15:PRINT#15,"S0:OLDFILE":CLOSE 15
 ```
@@ -39,7 +39,7 @@ Après `M-R`, `M-W` et `M-E`, l’adresse et le nombre sont des octets, pas du t
 
 Le numéro de périphérique est en RAM du lecteur : sa valeur plus `$20` en `$77` (adresse d’écoute) et plus `$40` en `$78` (adresse d’émission). Écrire les deux change le numéro jusqu’à la prochaine réinitialisation :
 
-```
+```basic
 OPEN 15,8,15:PRINT#15,"M-W"CHR$(119)CHR$(0)CHR$(2)CHR$(9+32)CHR$(9+64):CLOSE 15
 ```
 

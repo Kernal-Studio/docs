@@ -6,7 +6,7 @@ Des routines courtes en syntaxe Kick Assembler (l’assembleur intégré KernalK
 
 Ouvre le canal de commande du lecteur 8, envoie une commande et affiche la réponse du lecteur, par exemple `00, OK,00,00`. Sans rien entre `cmd` et `cmd_end`, la routine lit seulement l’état actuel.
 
-```
+```asm
 read_status:
         lda #15          // fichier logique 15
         ldx #8           // périphérique 8
@@ -43,7 +43,7 @@ Les deux premiers caractères sont le code d’erreur : un premier caractère `"
 
 Déplace deux coordonnées avec le joystick 2 et indique si le tir est enfoncé. La valeur lue est inversée pour que 1 signifie « actif ».
 
-```
+```asm
 joystick:
         lda $dc00        // joystick 2 (joystick 1 : $dc01)
         eor #$ff         // 1 = actif
@@ -78,7 +78,7 @@ L’appeler une fois par image. Les bits 0-4 de `$DC00` doivent avoir été écr
 
 Lit les deux paddles du port de manettes 1 et leurs boutons. Les interruptions sont masquées pour que le balayage du clavier par le KERNAL ne change pas le port choisi.
 
-```
+```asm
 paddles:
         sei
         lda #%01111111   // bits 7-6 = %01 : mesurer le port 1
@@ -108,7 +108,7 @@ Pour le port 2, écrire `%10111111` et lire les boutons dans `$DC00`. La boucle 
 
 Indique si ESPACE est enfoncée, sans passer par le tampon du KERNAL. ESPACE est dans la colonne 7 (PA7) et la ligne 4 (PB4) de la [matrice](#keyboard-matrix).
 
-```
+```asm
 space_held:
         sei              // le balayage du KERNAL ne doit pas changer $dc00 entre-temps
         lda #%01111111   // choisir la colonne 7 seule
@@ -127,7 +127,7 @@ Le joystick 1 tire les mêmes lignes : son bouton de tir se lit aussi comme ESPA
 
 Une cartouche de 8 Ko en `$8000` qui démarre seule, prépare la machine avec les routines qu’appelle une réinitialisation normale, affiche un message et fait clignoter le bord. Quand le KERNAL saute en `cold`, il a déjà masqué les interruptions, placé la pile et coupé le mode décimal.
 
-```
+```asm
         * = $8000
         .word cold       // $8000 : démarrage à froid, après une réinitialisation
         .word warm       // $8002 : démarrage à chaud, après RESTORE
@@ -164,7 +164,7 @@ message:
 
 L’assembler en binaire brut de 8 192 octets, sans les deux octets d’adresse de chargement d’un PRG (option `-binfile` de KickAss). Pour en faire un [fichier CRT](#crt), placer devant ces 80 octets : l’en-tête d’une cartouche générique 8K (type 0, EXROM 0, GAME 1), puis un paquet CHIP pour une ROM de `$2000` octets en `$8000`.
 
-```
+```text
 43 36 34 20 43 41 52 54 52 49 44 47 45 20 20 20   "C64 CARTRIDGE   "
 00 00 00 40 01 00 00 00 00 01 00 00 00 00 00 00   longueur de l’en-tête, version, type 0, EXROM, GAME
 44 45 4D 4F 00 00 00 00 00 00 00 00 00 00 00 00   nom "DEMO"

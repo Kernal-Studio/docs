@@ -1,4 +1,4 @@
-format = 1
+format = 3
 
 [[pack]]
 file = "6510.en.ksdoc"
@@ -24,8 +24,8 @@ id = "65c02"
 lang = "en"
 title = "65C02 instructions"
 version = "1.0.0"
-size = 7286
-sha256 = "6d070ea961c042afb79a30964b03239674a08e8ffcd9d6e5d2a864a871c64652"
+size = 7297
+sha256 = "85f3e534a7fccf2456c86b0f1330e24a4ea71432eb2b41c9fef3a9eaf64daa56"
 
 [[pack]]
 file = "65c02.fr.ksdoc"
@@ -33,8 +33,8 @@ id = "65c02"
 lang = "fr"
 title = "Instructions du 65C02"
 version = "1.0.0"
-size = 7777
-sha256 = "a96572ef3a17bbfbfe25c5f75a261c6f628453d4727ba01757da11b9ce68f736"
+size = 7789
+sha256 = "2f771764db83f3e2b332190d845dbb3613354c6a8b255a2dbd1d059c58e0bb01"
 
 [[pack]]
 file = "basic-v2.en.ksdoc"
@@ -42,8 +42,8 @@ id = "basic-v2"
 lang = "en"
 title = "BASIC V2"
 version = "1.0.0"
-size = 22668
-sha256 = "0cb2b29113ff1b9d44a5cc01d72811c751ddf71ec55551cc413f0e2149887585"
+size = 22694
+sha256 = "08a73e1a92e7669792970609f85c46853342299de645705ef9cd29954be2cdc6"
 
 [[pack]]
 file = "basic-v2.fr.ksdoc"
@@ -51,8 +51,8 @@ id = "basic-v2"
 lang = "fr"
 title = "BASIC V2"
 version = "1.0.0"
-size = 24593
-sha256 = "714fcd6940b6a17d45042b58e525f964672551fe24adb7e403ed8df9f8150afe"
+size = 24628
+sha256 = "002ee1f79174e14106d246c4cc7f4b528d332f60fb42934ba068fdcd28123a20"
 
 [[pack]]
 file = "c64-memory.en.ksdoc"
@@ -60,8 +60,8 @@ id = "c64-memory"
 lang = "en"
 title = "C64 memory map"
 version = "1.0.0"
-size = 25699
-sha256 = "d95d474ee2de810d0b2ad1453512c33556df6289e043dc42b8d0efc9a0d8165e"
+size = 25710
+sha256 = "4b4c565659da08a058ec07a4ad6ceb93869776f58e3d39dd3c2e818d45866835"
 
 [[pack]]
 file = "c64-memory.fr.ksdoc"
@@ -69,8 +69,8 @@ id = "c64-memory"
 lang = "fr"
 title = "Carte mémoire du C64"
 version = "1.0.0"
-size = 27953
-sha256 = "48a22ae159180eb32fe68fee8d328a5337e18ae9094e3c5da9d73e99a86cde92"
+size = 27967
+sha256 = "2a7dbfe0ff9ef688476f7c04c2697965f9d2eab125a7d5919862180347f4b91f"
 
 [[pack]]
 file = "charsets.en.ksdoc"
@@ -78,8 +78,8 @@ id = "charsets"
 lang = "en"
 title = "Character sets and codes"
 version = "1.0.0"
-size = 18739
-sha256 = "25b4d30e4565c8507a2df33153b349fae3df8f302ca894c291b15c43dcbad970"
+size = 18790
+sha256 = "46191840281df33ca83273d3f1f2d961adcec9d53c60a2efd9d64e824d08cb91"
 
 [[pack]]
 file = "charsets.fr.ksdoc"
@@ -87,8 +87,8 @@ id = "charsets"
 lang = "fr"
 title = "Jeux de caractères et codes"
 version = "1.0.0"
-size = 19649
-sha256 = "fde303af775083c941e1b8877ce1af9597d3da75ec9ccaa1fafbd7cab32bc7fd"
+size = 19697
+sha256 = "893dd07f98960b2f062c1865ea6f3ff5d15a15f361da15a75f7b81ec1611cd53"
 
 [[pack]]
 file = "cia.en.ksdoc"
@@ -96,8 +96,8 @@ id = "cia"
 lang = "en"
 title = "CIA 6526 interface chips"
 version = "1.0.0"
-size = 16989
-sha256 = "08f61555a3285eda9c0b5860a1194c2099b17635db97ad9515bc034ad814c495"
+size = 17013
+sha256 = "54b125bb689c32eb25b1c38b6836ed9a8943514615f6f54f2b2c28fb899abfbc"
 
 [[pack]]
 file = "cia.fr.ksdoc"
@@ -105,8 +105,8 @@ id = "cia"
 lang = "fr"
 title = "Circuits d’interface CIA 6526"
 version = "1.0.0"
-size = 18441
-sha256 = "705bf5b7a0dc6d0e3c60c83d4f6dd6d39d01ad3534108ac5eda51f7abc00bbe6"
+size = 18472
+sha256 = "d62fc0a4c43edacf77a6d0bdf806ca44cf58fe0d60157940c81a14dead72cf25"
 
 [[pack]]
 file = "dtv.en.ksdoc"
@@ -114,8 +114,8 @@ id = "dtv"
 lang = "en"
 title = "DTV instructions"
 version = "1.0.0"
-size = 4404
-sha256 = "3f47a5a3c238f038659a5a40b4a7c437f33ba25610d125e9d080e4a924f47603"
+size = 4418
+sha256 = "0583ad6b3a17c7faa87d867504096e0a08fee7691f1c67e51c32be29d3520978"
 
 [[pack]]
 file = "dtv.fr.ksdoc"
@@ -123,8 +123,8 @@ id = "dtv"
 lang = "fr"
 title = "Instructions du DTV"
 version = "1.0.0"
-size = 4724
-sha256 = "f08ebb5e16f73453d55a1a01214294b35c97830cf316271a1b4a4fd20c919dc0"
+size = 4738
+sha256 = "d802242dab7179188c5920ef31da31cced36f198b0a2c7c9e064bbfd34f25a11"
 
 [[pack]]
 file = "kernal.en.ksdoc"
@@ -132,8 +132,8 @@ id = "kernal"
 lang = "en"
 title = "KERNAL routines"
 version = "1.0.0"
-size = 23526
-sha256 = "1e62599eb1449c8ddd52fef591d4935334e150c52da30b8779b6199549e0e1ba"
+size = 23577
+sha256 = "62c0f803a3bfef7ddd4d6f7f9392388c545e2ff2668f3e103773098db1b3a89b"
 
 [[pack]]
 file = "kernal.fr.ksdoc"
@@ -141,8 +141,8 @@ id = "kernal"
 lang = "fr"
 title = "Routines du KERNAL"
 version = "1.0.0"
-size = 25208
-sha256 = "971987b02a495d91fb7a19292604f3792d100fe33287fc9786711c962040a39e"
+size = 25280
+sha256 = "2e066016bd34fd53e5e871a0ab943d7a30f47183aa1b5c78e6aba25097eeb44f"
 
 [[pack]]
 file = "kernalkompiler.en.ksdoc"
@@ -150,8 +150,8 @@ id = "kernalkompiler"
 lang = "en"
 title = "KernalKompiler"
 version = "1.0.0"
-size = 11530
-sha256 = "31d5d00b619606b197e63ee509e36da37e98f93fdbaddf2daf73366d51567aa5"
+size = 11566
+sha256 = "4b86618e9fc36d2257bb2a8ff985a2994315d3d70da1f684380aba628c6f980d"
 
 [[pack]]
 file = "kernalkompiler.fr.ksdoc"
@@ -159,8 +159,8 @@ id = "kernalkompiler"
 lang = "fr"
 title = "KernalKompiler"
 version = "1.0.0"
-size = 12283
-sha256 = "d30a98a6cde2d0823df458bde3ed2ed553ef7204e9aebc62a41fd1ab28ea22f4"
+size = 12319
+sha256 = "86d58464cff192971e183308c41463d1431d0541c4b63ba4488555b1061e3791"
 
 [[pack]]
 file = "kickass-directives.en.ksdoc"
@@ -186,8 +186,8 @@ id = "peripherals"
 lang = "en"
 title = "C64 peripherals and file formats"
 version = "1.0.0"
-size = 27506
-sha256 = "f23f55dcf9d52c10e2e374d144bb2ba7e4b8b2989a8d25e53e85eb6f043aa974"
+size = 27544
+sha256 = "383a2b8c1c951ee27fa48e2663ea823661c73b5493676b205d4df2f1f3c9cd67"
 
 [[pack]]
 file = "peripherals.fr.ksdoc"
@@ -195,8 +195,8 @@ id = "peripherals"
 lang = "fr"
 title = "Périphériques et formats de fichiers du C64"
 version = "1.0.0"
-size = 29687
-sha256 = "ca1ebfcfdddae917ece937db163682a7b3b2a542c146b150ea3881f86113120b"
+size = 29712
+sha256 = "a5ea34e3ab6ee4f7bc5a7d1ee473a41482bd56c5e6d2d2c3287208167a0d19b4"
 
 [[pack]]
 file = "sid.en.ksdoc"
@@ -222,8 +222,8 @@ id = "vic-ii"
 lang = "en"
 title = "VIC-II video chip"
 version = "1.0.0"
-size = 20147
-sha256 = "090e5fcdced68eb958f3b11d4abd02b638934412b623b379e9b9e08e2edc2a3c"
+size = 20174
+sha256 = "ecc27e6eef3c7e0942ce477d5c66caec41c3445e8f3a33eaa14ad6d545b6f268"
 
 [[pack]]
 file = "vic-ii.fr.ksdoc"
@@ -231,5 +231,5 @@ id = "vic-ii"
 lang = "fr"
 title = "Circuit vidéo VIC-II"
 version = "1.0.0"
-size = 21916
-sha256 = "26234759642a85818f6b7f9fae7ac8a85cf612a6a5673379380a6ee72d9238b9"
+size = 21943
+sha256 = "32283b2c3d70f1bdbe761d302fd38c566caf62a826d004217d1e03250b3883b2"

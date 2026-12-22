@@ -34,7 +34,7 @@ A sprite at X = 24, Y = 50 sits exactly at the top left corner of the 25-row, 40
 
 Moving a sprite past X = 255 needs bit 8 in `$D010`. A 16-bit position is written as:
 
-```
+```asm
 lda xpos            // low byte
 sta $d000
 lda $d010

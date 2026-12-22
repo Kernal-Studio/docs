@@ -111,7 +111,7 @@ Les touches de fonction ne font que renvoyer des codes ; ni le BASIC ni le KERNA
 | F5 | 135 | F6 | 139 |
 | F7 | 136 | F8 | 140 |
 
-```
+```basic
 10 GET K$:IF K$="" THEN 10
 20 IF K$=CHR$(133) THEN PRINT "F1"
 30 GOTO 10

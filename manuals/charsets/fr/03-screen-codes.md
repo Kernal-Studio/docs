@@ -168,7 +168,7 @@ Ajouter 128 à un code écran donne le même caractère en vidéo inverse : les 
 
 L’éditeur d’écran ajoute lui-même 128 entre les codes `{RVS ON}` (18) et `{RVS OFF}` (146), ou jusqu’au RETURN suivant ; l’indicateur est `RVS` (`$C7`).
 
-```
+```asm
         lda #$01 + $80      // reversed A
         sta $0400           // top left corner
 ```
@@ -192,7 +192,7 @@ La conversion ne dépend que du code, pas du jeu choisi :
 
 L’éditeur d’écran procède ainsi, puis ajoute 128 en vidéo inverse. Une routine qui fait de même, pour un programme qui écrit lui-même dans la mémoire d’écran :
 
-```
+```asm
 // In: A = PETSCII code.
 // Out: C = 0 and A = screen code, or C = 1 for a control code.
 petscii_to_screen:
@@ -268,7 +268,7 @@ Le même mot dans chaque encodage :
 | `petscii_upper` | $48 $65 $6C $6C $6F |
 | `ascii` | $48 $65 $6C $6C $6F |
 
-```
+```asm
         .encoding "screencode_upper"
 msg:    .text "HELLO"               // 8 5 12 12 15
         ldx #4

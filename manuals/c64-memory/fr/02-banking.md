@@ -64,10 +64,10 @@ Le VIC-II dispose de 14 lignes d’adresse : il voit 16 Ko. Les deux bits de poi
 
 Dans les banques 0 et 2, le VIC-II voit la ROM de caractères à la place de la RAM à l’intervalle `$1000-$1FFF` de la banque ; le processeur, lui, y voit toujours la RAM. La banque 0 est celle par défaut. Les autres bits de `$DD00` pilotent le bus série et le RS-232 : seuls les bits 0-1 doivent être modifiés, et ils doivent être des sorties dans `$DD02`.
 
-```
+```asm
 lda $dd00
 and #%11111100
-ora #%00000010   ; banque 1, $4000-$7FFF
+ora #%00000010   // banque 1, $4000-$7FFF
 sta $dd00
 ```
 

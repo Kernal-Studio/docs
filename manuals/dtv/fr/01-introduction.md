@@ -21,7 +21,7 @@ Le DTV garde les particularités du 6502 NMOS et la plupart de ses opcodes illé
 
 #### Choisir le DTV dans KickAss
 
-```
+```asm
 .cpu dtv
 
         sac #$21        // A est lu dans R1 (Y) et écrit dans R2 (X)
@@ -59,7 +59,7 @@ Le processeur du DTV a 16 registres de 8 bits, R0 à R15. L'accumulateur et les 
 
 Associer A à un registre est le moyen de le lire ou de l'écrire. Par exemple, cette séquence déplace la page zéro en `$2000-$20FF` :
 
-```
+```asm
         sac #$a0        // A est écrit dans R10
         lda #$20
         sac #$00        // accumulateur habituel

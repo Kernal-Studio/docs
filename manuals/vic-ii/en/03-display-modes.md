@@ -60,7 +60,7 @@ Set BMM (`$D011` bit 5). The VIC-II no longer reads a character set: it reads an
 
 The bitmap is laid out by cells, like a character screen whose 1000 characters are all different: the 8 bytes of the first cell (top left), then the 8 bytes of the cell to its right, and so on. The byte holding pixel (x, y) is at:
 
-```
+```text
 bitmap + (y / 8) * 320 + (x / 8) * 8 + (y AND 7)
 ```
 
@@ -68,7 +68,7 @@ and bit 7 - (x AND 7) of that byte is the pixel. The colours come from the **scr
 
 A typical setup in bank 0, screen at `$0400` and bitmap at `$2000`:
 
-```
+```asm
 lda $d011
 ora #%00100000      // BMM on
 sta $d011

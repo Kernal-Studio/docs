@@ -17,7 +17,7 @@ On the C64, most lines are active low: a pressed key, a joystick switch or an as
 
 The other lines of a port often belong to something else (the KERNAL, the serial bus, the VIC-II bank). Change one line with a read-modify-write that keeps the other bits:
 
-```
+```asm
 lda $dd00
 and #%11111100   // clear the bits to change
 ora #%00000010   // set the new value

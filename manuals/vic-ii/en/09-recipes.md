@@ -6,7 +6,7 @@ Short programs for the most common tasks, in the syntax of KickAss and KernalKom
 
 The KERNAL stays visible and keeps scanning the keyboard. Two interrupts follow each other: one at line `$80` turns the border red, one at line `$F8` gives it back its light blue and calls the KERNAL's normal work.
 
-```
+```asm
 * = $c000
         sei
         lda #$7f
@@ -62,7 +62,7 @@ Points to note:
 
 To put the text screen at `$0C00`, still in bank 0 with the ROM characters, set the screen bits of `$D018` to 3 (`$0C00` / `$0400`) and keep the character bits, then tell the KERNAL:
 
-```
+```asm
 * = $c000
         lda $d018
         and #%00001111      // keep the character set
@@ -76,7 +76,7 @@ To put the text screen at `$0C00`, still in bank 0 with the ROM characters, set 
 
 To use bank 2 instead (screen at `$8400`, characters from the ROM seen at `$9000`), select the bank in `$DD00`, then point `$D018` to offset `$0400` for the screen and `$1000` for the characters:
 
-```
+```asm
 * = $c000
         lda $dd00
         and #%11111100
@@ -96,7 +96,7 @@ The colour RAM stays at `$D800`. `$0C00` lies in the BASIC program area: a BASIC
 
 A filled yellow square in the middle of the screen, with its shape in the cassette buffer at `$0340` (pointer 13 = `$0340` / 64):
 
-```
+```asm
 * = $c000
         ldx #62
         lda #$ff

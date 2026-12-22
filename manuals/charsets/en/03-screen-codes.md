@@ -168,7 +168,7 @@ Adding 128 to a screen code gives the same character in reverse video: pixels th
 
 The screen editor adds 128 itself between the codes `{RVS ON}` (18) and `{RVS OFF}` (146), or up to the next RETURN; the flag is `RVS` (`$C7`).
 
-```
+```asm
         lda #$01 + $80      // reversed A
         sta $0400           // top left corner
 ```
@@ -192,7 +192,7 @@ The conversion depends only on the code, not on the selected set:
 
 The screen editor works this way, then adds 128 in reverse mode. A routine that does the same, for a program writing to the screen memory itself:
 
-```
+```asm
 // In: A = PETSCII code.
 // Out: C = 0 and A = screen code, or C = 1 for a control code.
 petscii_to_screen:
@@ -268,7 +268,7 @@ The same word in each encoding:
 | `petscii_upper` | $48 $65 $6C $6C $6F |
 | `ascii` | $48 $65 $6C $6C $6F |
 
-```
+```asm
         .encoding "screencode_upper"
 msg:    .text "HELLO"               // 8 5 12 12 15
         ldx #4

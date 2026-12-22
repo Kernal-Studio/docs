@@ -59,7 +59,7 @@ Counting does not begin on the very cycle of the write that starts the timer: th
 
 With `INMODE` = `%10` in CRB, timer B counts down once per underflow of timer A instead of once per cycle. The two timers then form a 32-bit counter: timer A sets the base period, timer B counts the periods. With both latches at `$FFFF`, the pair overflows after about 72 minutes on a PAL machine.
 
-```
+```asm
 lda #$ff
 sta $dc04        // timer A latch = $FFFF
 sta $dc05
@@ -88,7 +88,7 @@ On CIA 1, these lines are rows 6 and 7 of the keyboard: enabling them disturbs t
 
 The two bytes of a running counter are read one after the other, and the counter is not latched: the low byte can wrap around between the two reads. A common safe read takes the high byte, then the low byte, then the high byte again, and starts over if the two high bytes differ:
 
-```
+```asm
 retry:  ldx $dc05        // high byte
         lda $dc04        // low byte
         cpx $dc05        // high byte unchanged?

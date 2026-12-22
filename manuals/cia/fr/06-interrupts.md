@@ -38,7 +38,7 @@ Si une source est autorisée alors que son indicateur est déjà à 1, la ligne 
 
 Un gestionnaire d’interruption doit lire l’ICR du CIA qui l’a provoquée ; sinon la ligne reste basse :
 
-```
+```asm
 lda $dc0d        // acquitte le CIA 1 (et donne la cause)
 ```
 

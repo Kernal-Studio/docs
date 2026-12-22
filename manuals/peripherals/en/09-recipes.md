@@ -6,7 +6,7 @@ Short routines in Kick Assembler syntax (the built-in KernalKompiler accepts the
 
 Opens the command channel of drive 8, sends a command, and prints the drive's answer, for example `00, OK,00,00`. With nothing between `cmd` and `cmd_end`, it only reads the current status.
 
-```
+```asm
 read_status:
         lda #15          // logical file 15
         ldx #8           // device 8
@@ -43,7 +43,7 @@ The first two characters are the error code: a first character `"0"` means succe
 
 Moves two coordinates with joystick 2 and tells whether fire is pressed. The value read is inverted so that 1 means "active".
 
-```
+```asm
 joystick:
         lda $dc00        // joystick 2 (joystick 1: $dc01)
         eor #$ff         // 1 = active
@@ -78,7 +78,7 @@ Call it once per frame. Bits 0-4 of `$DC00` must have been written at 1, as the 
 
 Reads both paddles of control port 1 and their fire buttons. Interrupts are disabled so that the KERNAL's keyboard scan does not change the port selection.
 
-```
+```asm
 paddles:
         sei
         lda #%01111111   // bits 7-6 = %01: measure port 1
@@ -108,7 +108,7 @@ For port 2, write `%10111111` and read the buttons in `$DC00`. The loop lasts ab
 
 Tells whether SPACE is held, without the KERNAL's buffer. SPACE is in column 7 (PA7) and row 4 (PB4) of the [matrix](#keyboard-matrix).
 
-```
+```asm
 space_held:
         sei              // the KERNAL scan must not change $dc00 meanwhile
         lda #%01111111   // select column 7 only
@@ -127,7 +127,7 @@ Joystick 1 pulls the same rows: its fire button also reads as SPACE here. To tel
 
 An 8 KB cartridge at `$8000` that starts by itself, sets up the machine with the routines a normal reset calls, prints a message and flashes the border. The KERNAL has already disabled interrupts, set the stack and cleared decimal mode when it jumps to `cold`.
 
-```
+```asm
         * = $8000
         .word cold       // $8000: cold start, after a reset
         .word warm       // $8002: warm start, after RESTORE
@@ -164,7 +164,7 @@ message:
 
 Assemble it as a raw binary of 8,192 bytes, without the two bytes of load address of a PRG (option `-binfile` of KickAss). To make a [CRT file](#crt), put these 80 bytes in front of it: the header for a generic 8K cartridge (type 0, EXROM 0, GAME 1), then a CHIP packet for one ROM of `$2000` bytes at `$8000`.
 
-```
+```text
 43 36 34 20 43 41 52 54 52 49 44 47 45 20 20 20   "C64 CARTRIDGE   "
 00 00 00 40 01 00 00 00 00 01 00 00 00 00 00 00   header length, version, type 0, EXROM, GAME
 44 45 4D 4F 00 00 00 00 00 00 00 00 00 00 00 00   name "DEMO"

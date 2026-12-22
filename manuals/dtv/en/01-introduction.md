@@ -21,7 +21,7 @@ The DTV keeps the quirks of the NMOS 6502 and most of its illegal opcodes, with 
 
 #### Selecting the DTV in KickAss
 
-```
+```asm
 .cpu dtv
 
         sac #$21        // A is read from R1 (Y) and written to R2 (X)
@@ -59,7 +59,7 @@ The DTV processor has 16 registers of 8 bits, R0 to R15. The accumulator and the
 
 Mapping A onto a register is the way to read or write it. For example, this sequence moves the zero page to `$2000-$20FF`:
 
-```
+```asm
         sac #$a0        // A is written to R10
         lda #$20
         sac #$00        // usual accumulator again

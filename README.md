@@ -42,6 +42,10 @@ manuals/<id>/
 Anchors, keyword names and location names are the same in every language: links and the
 IDE rely on them. Only the texts are translated.
 
+Name the language of a code block after its fence so that the IDE colours it like its
+editor: ` ```asm ` (KickAss syntax, `//` comments), ` ```asm-classic ` (other assemblers and
+monitors, `;` comments), ` ```basic `, or ` ```text ` for output, tables and diagrams.
+
 ## Build
 
 ```bash

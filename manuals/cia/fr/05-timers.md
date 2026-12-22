@@ -59,7 +59,7 @@ Le décompte ne commence pas au cycle même de l’écriture qui met le temporis
 
 Avec `INMODE` = `%10` dans CRB, le temporisateur B décompte une fois par passage sous zéro du temporisateur A au lieu d’une fois par cycle. Les deux temporisateurs forment alors un compteur de 32 bits : le temporisateur A fixe la période de base, le temporisateur B compte les périodes. Avec les deux valeurs de rechargement à `$FFFF`, la paire déborde après environ 72 minutes sur une machine PAL.
 
-```
+```asm
 lda #$ff
 sta $dc04        // rechargement du temporisateur A = $FFFF
 sta $dc05
@@ -88,7 +88,7 @@ Sur le CIA 1, ces lignes sont les lignes 6 et 7 du clavier : les activer perturb
 
 Les deux octets d’un compteur en marche se lisent l’un après l’autre, et le compteur n’est pas figé pendant la lecture : l’octet de poids faible peut repasser par zéro entre les deux lectures. Une lecture sûre courante prend l’octet de poids fort, puis celui de poids faible, puis de nouveau celui de poids fort, et recommence si les deux octets de poids fort diffèrent :
 
-```
+```asm
 retry:  ldx $dc05        // poids fort
         lda $dc04        // poids faible
         cpx $dc05        // poids fort inchangé ?

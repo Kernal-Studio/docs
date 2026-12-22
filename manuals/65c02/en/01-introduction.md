@@ -4,7 +4,7 @@ The 65C02 is the CMOS version of the 6502, made by WDC, Rockwell and others. It 
 
 The C64 does not have one: its 6510 is an NMOS 6502. This reference is useful when writing code for another machine, or for a 65C02 target, with Kick Assembler. Select the processor at the top of the source:
 
-```
+```asm
 .cpu _65c02
 ```
 
