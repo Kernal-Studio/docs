@@ -1,0 +1,6 @@
+id = "vic-ii"
+credit = { en = "Written for Kernal Studio.", fr = "Écrit pour Kernal Studio." }
+
+[title]
+en = "VIC-II video chip"
+fr = "Circuit vidéo VIC-II"

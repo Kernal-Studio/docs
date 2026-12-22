@@ -1,0 +1,365 @@
+language = "kickass"
+
+[[keyword]]
+name = ".align"
+syntax = ".align $100"
+summary = "Avance l'adresse courante jusqu'au prochain multiple de la valeur donnée."
+link = "kickass#"
+section = "Memory Directives"
+
+[[keyword]]
+name = ".assert"
+syntax = ".assert \"Test\", 2+2, 4"
+summary = "Vérifie à l'assemblage que deux expressions ou deux blocs de code sont égaux."
+link = "kickass#"
+section = "Asserting expressions"
+
+[[keyword]]
+name = ".asserterror"
+syntax = ".asserterror \"Test\", List().get(27)"
+summary = "Vérifie qu'une expression ou un bloc de code provoque une erreur."
+link = "kickass#"
+section = "Asserting errors in expressions"
+
+[[keyword]]
+name = ".break"
+syntax = ".break"
+summary = "Pose un point d'arrêt sur les octets générés ensuite (exporté pour le débogueur)."
+link = "kickass#"
+section = "Breakpoints and watches"
+
+[[keyword]]
+name = ".by"
+syntax = ".by $01,$02"
+summary = "Alias de .byte."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".byte"
+syntax = ".byte 1, 2, $ff"
+summary = "Génère des octets."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".const"
+syntax = ".const DELAY = 7"
+summary = "Définit une constante."
+link = "kickass#"
+section = "Variables, Constants and User Defined Labels"
+
+[[keyword]]
+name = ".cpu"
+syntax = ".cpu _6502NoIllegals"
+summary = "Change le jeu d'instructions : _6502NoIllegals, _6502 (défaut, avec illégaux), dtv, _65c02."
+link = "kickass#"
+section = "Mnemonics"
+
+[[keyword]]
+name = ".define"
+syntax = ".define list { … }"
+summary = "Exécute un bloc en mode fonction (plus rapide) pour définir des valeurs, rendues immuables ensuite."
+link = "kickass#"
+section = "Working with Mutable Values"
+
+[[keyword]]
+name = ".disk"
+syntax = ".disk [filename=\"demo.d64\"] { … }"
+summary = "Crée une image de disquette D64."
+link = "kickass#"
+section = "The Disk Directive"
+
+[[keyword]]
+name = ".dw"
+syntax = ".dw $12345678"
+summary = "Alias de .dword."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".dword"
+syntax = ".dword $12345678"
+summary = "Génère des mots doubles (4 octets, poids faible d'abord)."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".encoding"
+syntax = ".encoding \"screencode_upper\""
+summary = "Choisit le codage des caractères pour .text et les chaînes."
+link = "kickass#"
+section = "Encoding"
+
+[[keyword]]
+name = ".enum"
+syntax = ".enum { up, down, left, right }"
+summary = "Définit une suite de constantes numérotées."
+link = "kickass#"
+section = "Variables, Constants and User Defined Labels"
+
+[[keyword]]
+name = ".error"
+syntax = ".error \"too big\""
+summary = "Arrête l'assemblage avec un message d'erreur."
+link = "kickass#"
+section = "Console Output"
+
+[[keyword]]
+name = ".errorif"
+syntax = ".errorif x > 40, \"too big\""
+summary = "Arrête l'assemblage avec un message si la condition est vraie."
+link = "kickass#"
+section = "Console Output"
+
+[[keyword]]
+name = ".eval"
+syntax = ".eval x = x + 1"
+summary = "Évalue une expression du langage de script (affectation, appel…)."
+link = "kickass#"
+section = "Variables, Constants and User Defined Labels"
+
+[[keyword]]
+name = ".file"
+syntax = ".file [name=\"demo.prg\", segments=\"Code\"]"
+summary = "Crée un fichier PRG ou binaire à partir de segments."
+link = "kickass#"
+section = "The File Directive"
+
+[[keyword]]
+name = ".filemodify"
+syntax = ".filemodify Encrypt(33)"
+summary = "Transforme la sortie du fichier source courant avec un modificateur."
+link = "kickass#"
+section = "Modify Directives"
+
+[[keyword]]
+name = ".filenamespace"
+syntax = ".filenamespace myspace"
+summary = "Place la suite du fichier source dans un espace de noms."
+link = "kickass#"
+section = "The Namespace Directives"
+
+[[keyword]]
+name = ".fill"
+syntax = ".fill 256, sin(toRadians(i*360/256))*127"
+summary = "Remplit des octets avec une expression ; i vaut le numéro de l'octet."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".fillword"
+syntax = ".fillword 10, i*$102"
+summary = "Comme .fill, avec des mots de deux octets."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".for"
+syntax = ".for (var i=0; i<8; i++) { … }"
+summary = "Boucle for du langage de script."
+link = "kickass#"
+section = "The .for directive"
+
+[[keyword]]
+name = ".function"
+syntax = ".function area(h, w) { .return h*w }"
+summary = "Définit une fonction du langage de script."
+link = "kickass#"
+section = "Functions"
+
+[[keyword]]
+name = ".if"
+syntax = ".if (x > 10) { … } else { … }"
+summary = "Assemble un bloc si la condition est vraie (avec else possible)."
+link = "kickass#"
+section = "The .if directive"
+
+[[keyword]]
+name = ".import"
+syntax = ".import binary \"music.bin\""
+summary = "Importe un fichier : binary, c64 (sans les deux octets d'adresse), text, ou source (obsolète, préférer #import)."
+link = "kickass#"
+section = "Importing data"
+
+[[keyword]]
+name = ".importonce"
+syntax = ".importonce"
+summary = "Ignore le fichier s'il a déjà été importé (obsolète, préférer #importonce)."
+link = "kickass#"
+section = "Importing files"
+
+[[keyword]]
+name = ".label"
+syntax = ".label border = $d020"
+summary = "Donne une valeur à une étiquette."
+link = "kickass#"
+section = "Variables, Constants and User Defined Labels"
+
+[[keyword]]
+name = ".lohifill"
+syntax = ".lohifill 25, i*40"
+summary = "Génère deux tables, octets faibles et octets forts d'une expression ; accès par table.lo et table.hi."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".macro"
+syntax = ".macro Color(c) { lda #c; sta $d020 }"
+summary = "Définit une macro."
+link = "kickass#"
+section = "Macros"
+
+[[keyword]]
+name = ".memblock"
+syntax = ".memblock \"Code\""
+summary = "Commence un bloc de mémoire nommé à l'adresse courante."
+link = "kickass#"
+section = "Memory Directives"
+
+[[keyword]]
+name = ".modify"
+syntax = ".modify Encrypt(27) { … }"
+summary = "Transforme la sortie d'un bloc de code avec un modificateur."
+link = "kickass#"
+section = "Modify Directives"
+
+[[keyword]]
+name = ".namespace"
+syntax = ".namespace myspace { … }"
+summary = "Crée un espace de noms local."
+link = "kickass#"
+section = "The Namespace Directives"
+
+[[keyword]]
+name = ".pc"
+syntax = ".pc = $1000 \"Code\""
+summary = "Fixe l'adresse courante (comme *=)."
+link = "kickass#"
+section = "Memory Directives"
+
+[[keyword]]
+name = ".plugin"
+syntax = ".plugin \"plugins.macros.MyMacro\""
+summary = "Charge un greffon Java."
+link = "kickass#"
+section = "Registering your Plugins"
+
+[[keyword]]
+name = ".print"
+syntax = ".print \"x=\" + x"
+summary = "Affiche un message dans la console au dernier passage."
+link = "kickass#"
+section = "Console Output"
+
+[[keyword]]
+name = ".printnow"
+syntax = ".printnow \"pass\""
+summary = "Affiche un message dans la console tout de suite, à chaque passage."
+link = "kickass#"
+section = "Console Output"
+
+[[keyword]]
+name = ".pseudocommand"
+syntax = ".pseudocommand mov src:dst { … }"
+summary = "Définit une pseudo-instruction qui reçoit des arguments avec leur mode d'adressage."
+link = "kickass#"
+section = "Pseudo Commands"
+
+[[keyword]]
+name = ".pseudopc"
+syntax = ".pseudopc $c000 { … }"
+summary = "Assemble un bloc pour une autre adresse que celle où il est rangé (code copié ailleurs)."
+link = "kickass#"
+section = "Memory Directives"
+
+[[keyword]]
+name = ".return"
+syntax = ".return 27"
+summary = "Renvoie une valeur depuis une fonction."
+link = "kickass#"
+section = "Functions"
+
+[[keyword]]
+name = ".segment"
+syntax = ".segment Data \"Data\""
+summary = "Passe à un autre segment."
+link = "kickass#"
+section = "Segments"
+
+[[keyword]]
+name = ".segmentdef"
+syntax = ".segmentdef Data [start=$2000]"
+summary = "Définit un segment."
+link = "kickass#"
+section = "Segments"
+
+[[keyword]]
+name = ".segmentout"
+syntax = ".segmentout [segments=\"DRIVE\"]"
+summary = "Range dans le bloc courant les octets d'un segment intermédiaire."
+link = "kickass#"
+section = "The .segmentout directive"
+
+[[keyword]]
+name = ".struct"
+syntax = ".struct Point { x, y }"
+summary = "Définit une structure du langage de script."
+link = "kickass#"
+section = "User Defined Structures"
+
+[[keyword]]
+name = ".te"
+syntax = ".te \"hello\""
+summary = "Alias de .text."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".text"
+syntax = ".text \"HELLO\""
+summary = "Génère les octets d'un texte, selon le codage choisi par .encoding."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".var"
+syntax = ".var x = 27"
+summary = "Définit une variable du langage de script."
+link = "kickass#"
+section = "Variables, Constants and User Defined Labels"
+
+[[keyword]]
+name = ".watch"
+syntax = ".watch $d020"
+summary = "Surveille une adresse ou une plage dans le débogueur (exporté avec les symboles)."
+link = "kickass#"
+section = "Breakpoints and watches"
+
+[[keyword]]
+name = ".while"
+syntax = ".while (i < 10) { … }"
+summary = "Boucle while du langage de script."
+link = "kickass#"
+section = "The .while directive"
+
+[[keyword]]
+name = ".wo"
+syntax = ".wo $1000"
+summary = "Alias de .word."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".word"
+syntax = ".word $1000, start"
+summary = "Génère des mots de deux octets, poids faible d'abord."
+link = "kickass#"
+section = "Data Directives"
+
+[[keyword]]
+name = ".zp"
+syntax = ".zp { ptr: .byte 0 }"
+summary = "Indique que les étiquettes du bloc, pas encore connues, sont en page zéro."
+link = "kickass#"
+section = "Labels, Arguments Labels and Multi Labels"

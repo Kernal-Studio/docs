@@ -1,0 +1,6 @@
+id = "kernal"
+credit = { en = "Written for Kernal Studio.", fr = "Écrit pour Kernal Studio." }
+
+[title]
+en = "KERNAL routines"
+fr = "Routines du KERNAL"

@@ -1,0 +1,997 @@
+cpu = "65c02"
+
+[[group]]
+id = "new-instructions"
+title = "New instructions"
+text = "Instructions that the NMOS 6502 and the C64's 6510 do not have. STP and WAI only exist on the WDC W65C02S."
+
+[[group]]
+id = "bit-instructions"
+title = "Bit instructions"
+text = "Set, clear or test one bit of a zero page byte. They come from Rockwell and are also on the WDC W65C02S, but some other 65C02 (65SC02, early CMOS versions) lack them: the opcodes then act as NOPs."
+
+[[group]]
+id = "extended-instructions"
+title = "Extended instructions"
+text = "6502 instructions that gain an addressing mode or whose timing changes on the 65C02. All their opcodes are listed, with the cycles of the 65C02. The other instructions are the same as on the [6510](6510#instructions)."
+
+[[instruction]]
+name = "bra"
+group = "new-instructions"
+title = "Branch always"
+summary = "Branches without condition."
+operation = "PC ← PC + d"
+flags = "-------"
+notes = [
+  "Shorter than JMP (2 bytes instead of 3) and relocatable, but the target must be between 128 bytes before and 127 bytes after the next instruction.",
+  "Always 3 cycles, 4 if the target is in another page.",
+]
+opcodes = [
+  { code = 0x80, mode = "rel", cycles = 3, extra = "page" },
+]
+
+[[instruction]]
+name = "phx"
+group = "new-instructions"
+title = "Push X"
+summary = "Writes X to the stack."
+operation = "($0100+S) ← X ; S ← S−1"
+flags = "-------"
+notes = [
+  "Replaces TXA / PHA, without changing A.",
+]
+opcodes = [
+  { code = 0xDA, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "phy"
+group = "new-instructions"
+title = "Push Y"
+summary = "Writes Y to the stack."
+operation = "($0100+S) ← Y ; S ← S−1"
+flags = "-------"
+notes = [
+  "Replaces TYA / PHA, without changing A.",
+]
+opcodes = [
+  { code = 0x5A, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "plx"
+group = "new-instructions"
+title = "Pull X"
+summary = "Reads X from the stack."
+operation = "S ← S+1 ; X ← ($0100+S)"
+flags = "*----*-"
+notes = [
+  "Replaces PLA / TAX, without changing A.",
+]
+opcodes = [
+  { code = 0xFA, mode = "imp", cycles = 4 },
+]
+
+[[instruction]]
+name = "ply"
+group = "new-instructions"
+title = "Pull Y"
+summary = "Reads Y from the stack."
+operation = "S ← S+1 ; Y ← ($0100+S)"
+flags = "*----*-"
+notes = [
+  "Replaces PLA / TAY, without changing A.",
+]
+opcodes = [
+  { code = 0x7A, mode = "imp", cycles = 4 },
+]
+
+[[instruction]]
+name = "stz"
+group = "new-instructions"
+title = "Store zero"
+summary = "Writes 0 to memory."
+operation = "M ← 0"
+flags = "-------"
+notes = [
+  "Clears a byte without using a register: no need for LDA #0 first.",
+  "Beware of the opcodes: $9C is STZ absolute and $9E STZ absolute,X, whereas on the 6510 they are the illegal SHY and SHX.",
+]
+opcodes = [
+  { code = 0x64, mode = "zp", cycles = 3 },
+  { code = 0x74, mode = "zpx", cycles = 4 },
+  { code = 0x9C, mode = "abs", cycles = 4 },
+  { code = 0x9E, mode = "abx", cycles = 5 },
+]
+
+[[instruction]]
+name = "tsb"
+group = "new-instructions"
+title = "Test and set bits"
+summary = "Sets in M the bits that are 1 in A; Z tells whether A & M was 0."
+operation = "Z ← (A & M = 0) ; M ← M | A"
+flags = "-----*-"
+notes = [
+  "Z is computed from the value before the change. N and V are not changed, unlike BIT.",
+  "Read-modify-write: handy to set bits of a register without going through A.",
+]
+opcodes = [
+  { code = 0x04, mode = "zp", cycles = 5 },
+  { code = 0x0C, mode = "abs", cycles = 6 },
+]
+
+[[instruction]]
+name = "trb"
+group = "new-instructions"
+title = "Test and reset bits"
+summary = "Clears in M the bits that are 1 in A; Z tells whether A & M was 0."
+operation = "Z ← (A & M = 0) ; M ← M & ~A"
+flags = "-----*-"
+notes = [
+  "Z is computed from the value before the change. N and V are not changed, unlike BIT.",
+  "A gives the mask of the bits to clear: LDA #%00000100 / TRB $nn clears bit 2.",
+]
+opcodes = [
+  { code = 0x14, mode = "zp", cycles = 5 },
+  { code = 0x1C, mode = "abs", cycles = 6 },
+]
+
+[[instruction]]
+name = "stp"
+group = "new-instructions"
+title = "Stop the processor"
+summary = "Stops the clock until a reset."
+operation = "stop until RESET"
+flags = "-------"
+notes = [
+  "Only a reset restarts the processor; IRQ and NMI have no effect.",
+  "WDC W65C02S only: on other 65C02, $DB is a NOP.",
+]
+opcodes = [
+  { code = 0xDB, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "wai"
+group = "new-instructions"
+title = "Wait for interrupt"
+summary = "Waits for an IRQ, an NMI or a reset."
+operation = "wait for IRQ, NMI or RESET"
+flags = "-------"
+notes = [
+  "The interrupt is taken as soon as it arrives, without finishing a longer instruction first: the response time is fixed.",
+  "If I=1, an IRQ does not call the handler: execution goes on after WAI. This gives a quick wait loop for a signal.",
+  "WDC W65C02S only: on other 65C02, $CB is a NOP.",
+]
+opcodes = [
+  { code = 0xCB, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "rmb0"
+group = "bit-instructions"
+title = "Reset memory bit 0"
+summary = "Clears bit 0 of a zero page byte."
+operation = "M0 ← 0"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #~(1<<0) / AND $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x07, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb1"
+group = "bit-instructions"
+title = "Reset memory bit 1"
+summary = "Clears bit 1 of a zero page byte."
+operation = "M1 ← 0"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #~(1<<1) / AND $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x17, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb2"
+group = "bit-instructions"
+title = "Reset memory bit 2"
+summary = "Clears bit 2 of a zero page byte."
+operation = "M2 ← 0"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #~(1<<2) / AND $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x27, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb3"
+group = "bit-instructions"
+title = "Reset memory bit 3"
+summary = "Clears bit 3 of a zero page byte."
+operation = "M3 ← 0"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #~(1<<3) / AND $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x37, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb4"
+group = "bit-instructions"
+title = "Reset memory bit 4"
+summary = "Clears bit 4 of a zero page byte."
+operation = "M4 ← 0"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #~(1<<4) / AND $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x47, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb5"
+group = "bit-instructions"
+title = "Reset memory bit 5"
+summary = "Clears bit 5 of a zero page byte."
+operation = "M5 ← 0"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #~(1<<5) / AND $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x57, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb6"
+group = "bit-instructions"
+title = "Reset memory bit 6"
+summary = "Clears bit 6 of a zero page byte."
+operation = "M6 ← 0"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #~(1<<6) / AND $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x67, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb7"
+group = "bit-instructions"
+title = "Reset memory bit 7"
+summary = "Clears bit 7 of a zero page byte."
+operation = "M7 ← 0"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #~(1<<7) / AND $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x77, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb0"
+group = "bit-instructions"
+title = "Set memory bit 0"
+summary = "Sets bit 0 of a zero page byte."
+operation = "M0 ← 1"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #(1<<0) / ORA $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x87, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb1"
+group = "bit-instructions"
+title = "Set memory bit 1"
+summary = "Sets bit 1 of a zero page byte."
+operation = "M1 ← 1"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #(1<<1) / ORA $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0x97, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb2"
+group = "bit-instructions"
+title = "Set memory bit 2"
+summary = "Sets bit 2 of a zero page byte."
+operation = "M2 ← 1"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #(1<<2) / ORA $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0xA7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb3"
+group = "bit-instructions"
+title = "Set memory bit 3"
+summary = "Sets bit 3 of a zero page byte."
+operation = "M3 ← 1"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #(1<<3) / ORA $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0xB7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb4"
+group = "bit-instructions"
+title = "Set memory bit 4"
+summary = "Sets bit 4 of a zero page byte."
+operation = "M4 ← 1"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #(1<<4) / ORA $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0xC7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb5"
+group = "bit-instructions"
+title = "Set memory bit 5"
+summary = "Sets bit 5 of a zero page byte."
+operation = "M5 ← 1"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #(1<<5) / ORA $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0xD7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb6"
+group = "bit-instructions"
+title = "Set memory bit 6"
+summary = "Sets bit 6 of a zero page byte."
+operation = "M6 ← 1"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #(1<<6) / ORA $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0xE7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb7"
+group = "bit-instructions"
+title = "Set memory bit 7"
+summary = "Sets bit 7 of a zero page byte."
+operation = "M7 ← 1"
+flags = "-------"
+notes = [
+  "Read-modify-write on a zero page address only; no flag changes.",
+  "Same as LDA #(1<<7) / ORA $nn / STA $nn, without touching A.",
+]
+opcodes = [
+  { code = 0xF7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "bbr0"
+group = "bit-instructions"
+title = "Branch on bit 0 reset"
+summary = "Branches if bit 0 of a zero page byte is 0."
+operation = "if M0 = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbr0 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x0F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr1"
+group = "bit-instructions"
+title = "Branch on bit 1 reset"
+summary = "Branches if bit 1 of a zero page byte is 0."
+operation = "if M1 = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbr1 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x1F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr2"
+group = "bit-instructions"
+title = "Branch on bit 2 reset"
+summary = "Branches if bit 2 of a zero page byte is 0."
+operation = "if M2 = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbr2 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x2F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr3"
+group = "bit-instructions"
+title = "Branch on bit 3 reset"
+summary = "Branches if bit 3 of a zero page byte is 0."
+operation = "if M3 = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbr3 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x3F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr4"
+group = "bit-instructions"
+title = "Branch on bit 4 reset"
+summary = "Branches if bit 4 of a zero page byte is 0."
+operation = "if M4 = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbr4 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x4F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr5"
+group = "bit-instructions"
+title = "Branch on bit 5 reset"
+summary = "Branches if bit 5 of a zero page byte is 0."
+operation = "if M5 = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbr5 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x5F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr6"
+group = "bit-instructions"
+title = "Branch on bit 6 reset"
+summary = "Branches if bit 6 of a zero page byte is 0."
+operation = "if M6 = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbr6 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x6F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr7"
+group = "bit-instructions"
+title = "Branch on bit 7 reset"
+summary = "Branches if bit 7 of a zero page byte is 0."
+operation = "if M7 = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbr7 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x7F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs0"
+group = "bit-instructions"
+title = "Branch on bit 0 set"
+summary = "Branches if bit 0 of a zero page byte is 1."
+operation = "if M0 = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbs0 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x8F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs1"
+group = "bit-instructions"
+title = "Branch on bit 1 set"
+summary = "Branches if bit 1 of a zero page byte is 1."
+operation = "if M1 = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbs1 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0x9F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs2"
+group = "bit-instructions"
+title = "Branch on bit 2 set"
+summary = "Branches if bit 2 of a zero page byte is 1."
+operation = "if M2 = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbs2 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0xAF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs3"
+group = "bit-instructions"
+title = "Branch on bit 3 set"
+summary = "Branches if bit 3 of a zero page byte is 1."
+operation = "if M3 = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbs3 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0xBF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs4"
+group = "bit-instructions"
+title = "Branch on bit 4 set"
+summary = "Branches if bit 4 of a zero page byte is 1."
+operation = "if M4 = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbs4 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0xCF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs5"
+group = "bit-instructions"
+title = "Branch on bit 5 set"
+summary = "Branches if bit 5 of a zero page byte is 1."
+operation = "if M5 = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbs5 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0xDF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs6"
+group = "bit-instructions"
+title = "Branch on bit 6 set"
+summary = "Branches if bit 6 of a zero page byte is 1."
+operation = "if M6 = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbs6 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0xEF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs7"
+group = "bit-instructions"
+title = "Branch on bit 7 set"
+summary = "Branches if bit 7 of a zero page byte is 1."
+operation = "if M7 = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "Written `bbs7 $nn,label`: the zero page address first, then the target. The three bytes are the opcode, the address and the offset.",
+  "The offset counts from the end of the instruction (3 bytes): the target must be between 128 bytes before and 127 bytes after.",
+  "No flag changes.",
+]
+opcodes = [
+  { code = 0xFF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "adc"
+group = "extended-instructions"
+title = "Add with carry"
+summary = "Adds M and the carry C to A."
+operation = "A ← A + M + C"
+flags = "**---**"
+notes = [
+  "New on the 65C02: the zero page indirect mode `($nn)`, a pointer without index (5 cycles).",
+  "There is no add without carry: clear C with CLC before the first addition.",
+  "If D=1, the result is in binary-coded decimal (BCD) and, unlike on the 6510, N and Z follow the decimal result (V still has no useful meaning). This costs one more cycle in every mode.",
+]
+opcodes = [
+  { code = 0x69, mode = "imm", cycles = 2 },
+  { code = 0x65, mode = "zp", cycles = 3 },
+  { code = 0x75, mode = "zpx", cycles = 4 },
+  { code = 0x6D, mode = "abs", cycles = 4 },
+  { code = 0x7D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x79, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x61, mode = "izx", cycles = 6 },
+  { code = 0x71, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0x72, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "sbc"
+group = "extended-instructions"
+title = "Subtract with carry"
+summary = "Subtracts M and the inverse of C from A."
+operation = "A ← A − M − (1 − C)"
+flags = "**---**"
+notes = [
+  "New on the 65C02: the zero page indirect mode `($nn)`, a pointer without index (5 cycles).",
+  "Set C with SEC before the first subtraction. After it, C=0 means a borrow occurred.",
+  "If D=1, the result is in binary-coded decimal (BCD) and, unlike on the 6510, N and Z follow the decimal result (V still has no useful meaning). This costs one more cycle in every mode.",
+]
+opcodes = [
+  { code = 0xE9, mode = "imm", cycles = 2 },
+  { code = 0xE5, mode = "zp", cycles = 3 },
+  { code = 0xF5, mode = "zpx", cycles = 4 },
+  { code = 0xED, mode = "abs", cycles = 4 },
+  { code = 0xFD, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0xF9, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xE1, mode = "izx", cycles = 6 },
+  { code = 0xF1, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0xF2, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "and"
+group = "extended-instructions"
+title = "Logical AND"
+summary = "Keeps in A the bits that are 1 in both A and M."
+operation = "A ← A & M"
+flags = "*----*-"
+notes = [
+  "New on the 65C02: the zero page indirect mode `($nn)`, a pointer without index (5 cycles).",
+]
+opcodes = [
+  { code = 0x29, mode = "imm", cycles = 2 },
+  { code = 0x25, mode = "zp", cycles = 3 },
+  { code = 0x35, mode = "zpx", cycles = 4 },
+  { code = 0x2D, mode = "abs", cycles = 4 },
+  { code = 0x3D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x39, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x21, mode = "izx", cycles = 6 },
+  { code = 0x31, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0x32, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "ora"
+group = "extended-instructions"
+title = "Logical OR"
+summary = "Sets in A the bits that are 1 in M."
+operation = "A ← A | M"
+flags = "*----*-"
+notes = [
+  "New on the 65C02: the zero page indirect mode `($nn)`, a pointer without index (5 cycles).",
+]
+opcodes = [
+  { code = 0x09, mode = "imm", cycles = 2 },
+  { code = 0x05, mode = "zp", cycles = 3 },
+  { code = 0x15, mode = "zpx", cycles = 4 },
+  { code = 0x0D, mode = "abs", cycles = 4 },
+  { code = 0x1D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x19, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x01, mode = "izx", cycles = 6 },
+  { code = 0x11, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0x12, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "eor"
+group = "extended-instructions"
+title = "Exclusive OR"
+summary = "Inverts in A the bits that are 1 in M."
+operation = "A ← A ^ M"
+flags = "*----*-"
+notes = [
+  "New on the 65C02: the zero page indirect mode `($nn)`, a pointer without index (5 cycles).",
+]
+opcodes = [
+  { code = 0x49, mode = "imm", cycles = 2 },
+  { code = 0x45, mode = "zp", cycles = 3 },
+  { code = 0x55, mode = "zpx", cycles = 4 },
+  { code = 0x4D, mode = "abs", cycles = 4 },
+  { code = 0x5D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x59, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x41, mode = "izx", cycles = 6 },
+  { code = 0x51, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0x52, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "cmp"
+group = "extended-instructions"
+title = "Compare with accumulator"
+summary = "Computes A − M without keeping the result."
+operation = "A − M"
+flags = "*----**"
+notes = [
+  "New on the 65C02: the zero page indirect mode `($nn)`, a pointer without index (5 cycles).",
+  "C=1 if A ≥ M (unsigned), Z=1 if A = M.",
+]
+opcodes = [
+  { code = 0xC9, mode = "imm", cycles = 2 },
+  { code = 0xC5, mode = "zp", cycles = 3 },
+  { code = 0xD5, mode = "zpx", cycles = 4 },
+  { code = 0xCD, mode = "abs", cycles = 4 },
+  { code = 0xDD, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0xD9, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xC1, mode = "izx", cycles = 6 },
+  { code = 0xD1, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0xD2, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "lda"
+group = "extended-instructions"
+title = "Load accumulator"
+summary = "Copies a byte into A."
+operation = "A ← M"
+flags = "*----*-"
+notes = [
+  "New on the 65C02: the zero page indirect mode `($nn)`, a pointer without index (5 cycles).",
+]
+opcodes = [
+  { code = 0xA9, mode = "imm", cycles = 2 },
+  { code = 0xA5, mode = "zp", cycles = 3 },
+  { code = 0xB5, mode = "zpx", cycles = 4 },
+  { code = 0xAD, mode = "abs", cycles = 4 },
+  { code = 0xBD, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0xB9, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xA1, mode = "izx", cycles = 6 },
+  { code = 0xB1, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0xB2, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "sta"
+group = "extended-instructions"
+title = "Store accumulator"
+summary = "Writes A to memory."
+operation = "M ← A"
+flags = "-------"
+notes = [
+  "New on the 65C02: the zero page indirect mode `($nn)`, a pointer without index (5 cycles).",
+  "Indexed writes always take the extra cycle, whether a page is crossed or not.",
+]
+opcodes = [
+  { code = 0x85, mode = "zp", cycles = 3 },
+  { code = 0x95, mode = "zpx", cycles = 4 },
+  { code = 0x8D, mode = "abs", cycles = 4 },
+  { code = 0x9D, mode = "abx", cycles = 5 },
+  { code = 0x99, mode = "aby", cycles = 5 },
+  { code = 0x81, mode = "izx", cycles = 6 },
+  { code = 0x91, mode = "izy", cycles = 6 },
+  { code = 0x92, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "bit"
+group = "extended-instructions"
+title = "Test bits"
+summary = "Copies bits 7 and 6 of M into N and V; Z tells whether A & M is 0."
+operation = "N ← M7 ; V ← M6 ; Z ← (A & M = 0)"
+flags = "MM---*-"
+notes = [
+  "New on the 65C02: the immediate, zero page,X and absolute,X modes.",
+  "In immediate mode (`bit #$nn`), only Z changes: N and V are kept.",
+  "TSB and TRB test the same way and change memory as well.",
+]
+opcodes = [
+  { code = 0x89, mode = "imm", cycles = 2 },
+  { code = 0x24, mode = "zp", cycles = 3 },
+  { code = 0x34, mode = "zpx", cycles = 4 },
+  { code = 0x2C, mode = "abs", cycles = 4 },
+  { code = 0x3C, mode = "abx", cycles = 4, extra = "page" },
+]
+
+[[instruction]]
+name = "inc"
+group = "extended-instructions"
+title = "Increment"
+summary = "Adds 1 to A or to a byte in memory."
+operation = "M ← M + 1 (or A ← A + 1)"
+flags = "*----*-"
+notes = [
+  "New on the 65C02: the accumulator mode, written `inc` alone.",
+  "Read-modify-write: unlike the 6510, the 65C02 does not write the old value back first; it reads the byte twice, then writes the new value once. A register such as an interrupt acknowledge therefore sees a single write.",
+  "C is not changed: test Z to detect the wrap from $FF to $00.",
+]
+opcodes = [
+  { code = 0x1A, mode = "acc", cycles = 2 },
+  { code = 0xE6, mode = "zp", cycles = 5 },
+  { code = 0xF6, mode = "zpx", cycles = 6 },
+  { code = 0xEE, mode = "abs", cycles = 6 },
+  { code = 0xFE, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "dec"
+group = "extended-instructions"
+title = "Decrement"
+summary = "Subtracts 1 from A or from a byte in memory."
+operation = "M ← M − 1 (or A ← A − 1)"
+flags = "*----*-"
+notes = [
+  "New on the 65C02: the accumulator mode, written `dec` alone.",
+  "Read-modify-write: unlike the 6510, the 65C02 does not write the old value back first; it reads the byte twice, then writes the new value once. A register such as an interrupt acknowledge therefore sees a single write.",
+]
+opcodes = [
+  { code = 0x3A, mode = "acc", cycles = 2 },
+  { code = 0xC6, mode = "zp", cycles = 5 },
+  { code = 0xD6, mode = "zpx", cycles = 6 },
+  { code = 0xCE, mode = "abs", cycles = 6 },
+  { code = 0xDE, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "asl"
+group = "extended-instructions"
+title = "Arithmetic shift left"
+summary = "Shifts left; bit 7 goes out into C, a 0 comes in."
+operation = "C ← [7..0] ← 0"
+flags = "*----**"
+notes = [
+  "On the 65C02, the absolute,X mode takes 6 cycles, 7 only if a page is crossed (always 7 on the 6510).",
+  "Read-modify-write: unlike the 6510, the 65C02 does not write the old value back first; it reads the byte twice, then writes the new value once. A register such as an interrupt acknowledge therefore sees a single write.",
+]
+opcodes = [
+  { code = 0x0A, mode = "acc", cycles = 2 },
+  { code = 0x06, mode = "zp", cycles = 5 },
+  { code = 0x16, mode = "zpx", cycles = 6 },
+  { code = 0x0E, mode = "abs", cycles = 6 },
+  { code = 0x1E, mode = "abx", cycles = 6, extra = "page" },
+]
+
+[[instruction]]
+name = "rol"
+group = "extended-instructions"
+title = "Rotate left"
+summary = "Shifts left through C: the old C comes in at bit 0."
+operation = "C ← [7..0] ← C"
+flags = "*----**"
+notes = [
+  "On the 65C02, the absolute,X mode takes 6 cycles, 7 only if a page is crossed (always 7 on the 6510).",
+  "Read-modify-write: unlike the 6510, the 65C02 does not write the old value back first; it reads the byte twice, then writes the new value once. A register such as an interrupt acknowledge therefore sees a single write.",
+]
+opcodes = [
+  { code = 0x2A, mode = "acc", cycles = 2 },
+  { code = 0x26, mode = "zp", cycles = 5 },
+  { code = 0x36, mode = "zpx", cycles = 6 },
+  { code = 0x2E, mode = "abs", cycles = 6 },
+  { code = 0x3E, mode = "abx", cycles = 6, extra = "page" },
+]
+
+[[instruction]]
+name = "lsr"
+group = "extended-instructions"
+title = "Logical shift right"
+summary = "Shifts right; bit 0 goes out into C, a 0 comes in."
+operation = "0 → [7..0] → C"
+flags = "0----**"
+notes = [
+  "On the 65C02, the absolute,X mode takes 6 cycles, 7 only if a page is crossed (always 7 on the 6510).",
+  "Read-modify-write: unlike the 6510, the 65C02 does not write the old value back first; it reads the byte twice, then writes the new value once. A register such as an interrupt acknowledge therefore sees a single write.",
+]
+opcodes = [
+  { code = 0x4A, mode = "acc", cycles = 2 },
+  { code = 0x46, mode = "zp", cycles = 5 },
+  { code = 0x56, mode = "zpx", cycles = 6 },
+  { code = 0x4E, mode = "abs", cycles = 6 },
+  { code = 0x5E, mode = "abx", cycles = 6, extra = "page" },
+]
+
+[[instruction]]
+name = "ror"
+group = "extended-instructions"
+title = "Rotate right"
+summary = "Shifts right through C: the old C comes in at bit 7."
+operation = "C → [7..0] → C"
+flags = "*----**"
+notes = [
+  "On the 65C02, the absolute,X mode takes 6 cycles, 7 only if a page is crossed (always 7 on the 6510).",
+  "Read-modify-write: unlike the 6510, the 65C02 does not write the old value back first; it reads the byte twice, then writes the new value once. A register such as an interrupt acknowledge therefore sees a single write.",
+]
+opcodes = [
+  { code = 0x6A, mode = "acc", cycles = 2 },
+  { code = 0x66, mode = "zp", cycles = 5 },
+  { code = 0x76, mode = "zpx", cycles = 6 },
+  { code = 0x6E, mode = "abs", cycles = 6 },
+  { code = 0x7E, mode = "abx", cycles = 6, extra = "page" },
+]
+
+[[instruction]]
+name = "jmp"
+group = "extended-instructions"
+title = "Jump"
+summary = "Continues execution at another address."
+operation = "PC ← address"
+flags = "-------"
+notes = [
+  "New on the 65C02: the absolute indirect,X mode `jmp ($nnnn,X)` reads the target in a table of addresses, X being the offset in bytes (2 per entry).",
+  "The bug of the 6510's indirect mode is fixed: JMP ($xxFF) reads the high byte in the next page. This costs one cycle: 6 instead of 5.",
+]
+opcodes = [
+  { code = 0x4C, mode = "abs", cycles = 3 },
+  { code = 0x6C, mode = "ind", cycles = 6 },
+  { code = 0x7C, mode = "iax", cycles = 6 },
+]

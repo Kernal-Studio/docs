@@ -49,7 +49,7 @@ Une cartouche met `EXROM` et/ou `GAME` à l’état bas pour placer sa ROM :
 | 0 | 0 | 16 Ko | ROML en `$8000-$9FFF`, ROMH en `$A000-$BFFF` |
 | 1 | 0 | Ultimax | ROML en `$8000-$9FFF`, ROMH en `$E000-$FFFF`, la plus grande partie de la RAM n’est plus accessible |
 
-Le résultat exact dépend aussi de `LORAM` et de `HIRAM`. Une cartouche en `$8000` démarre automatiquement quand les octets `$8004-$8008` contiennent `CBM80` (`$C3 $C2 $CD $38 $30`, lettres en PETSCII avec le bit 7 à 1) ; le KERNAL saute alors par le vecteur de démarrage à froid en `$8000` lors d’une réinitialisation, et par `$8002` lors d’une NMI (touche RESTORE). Les cartouches peuvent aussi placer des registres dans les zones I/O1 (`$DE00-$DEFF`) et I/O2 (`$DF00-$DFFF`).
+Le résultat exact dépend aussi de `LORAM` et de `HIRAM`. Une cartouche en `$8000` démarre automatiquement quand les octets `$8004-$8008` contiennent `CBM80` (`$C3 $C2 $CD $38 $30`, lettres en PETSCII avec le bit 7 à 1) ; le KERNAL saute alors par le vecteur de démarrage à froid en `$8000` lors d’une réinitialisation, et par `$8002` lors d’une NMI (touche RESTORE). Les cartouches peuvent aussi placer des registres dans les zones I/O1 (`$DE00-$DEFF`) et I/O2 (`$DF00-$DFFF`). En mode Ultimax, le VIC-II voit lui aussi la ROMH de la cartouche au lieu de la RAM dans les 4 derniers Ko de chacune de ses banques.
 
 ## Banques du VIC-II {#vic-banks}
 

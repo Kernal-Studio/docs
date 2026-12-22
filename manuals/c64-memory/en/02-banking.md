@@ -49,7 +49,7 @@ A cartridge pulls `EXROM` and/or `GAME` low to map its ROM:
 | 0 | 0 | 16 KB | ROML at `$8000-$9FFF`, ROMH at `$A000-$BFFF` |
 | 1 | 0 | Ultimax | ROML at `$8000-$9FFF`, ROMH at `$E000-$FFFF`, most of the RAM unmapped |
 
-The exact result also depends on `LORAM` and `HIRAM`. A cartridge at `$8000` starts automatically when the bytes `$8004-$8008` hold `CBM80` (`$C3 $C2 $CD $38 $30`, letters in PETSCII with bit 7 set); the KERNAL then jumps through the cold start vector at `$8000` on reset, and through `$8002` on NMI (RESTORE key). Cartridges can also place registers in the areas I/O1 (`$DE00-$DEFF`) and I/O2 (`$DF00-$DFFF`).
+The exact result also depends on `LORAM` and `HIRAM`. A cartridge at `$8000` starts automatically when the bytes `$8004-$8008` hold `CBM80` (`$C3 $C2 $CD $38 $30`, letters in PETSCII with bit 7 set); the KERNAL then jumps through the cold start vector at `$8000` on reset, and through `$8002` on NMI (RESTORE key). Cartridges can also place registers in the areas I/O1 (`$DE00-$DEFF`) and I/O2 (`$DF00-$DFFF`). In Ultimax mode the VIC-II, too, sees the cartridge ROMH instead of RAM in the last 4 KB of each of its banks.
 
 ## VIC-II banks {#vic-banks}
 

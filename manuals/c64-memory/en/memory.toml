@@ -7,6 +7,13 @@ summary = "Fast-access page used by the processor port, BASIC and the KERNAL."
 link = "c64-memory#system-area"
 
 [[region]]
+start = 0x0002
+end = 0x0002
+name = "Unused zero page byte"
+kind = "free"
+summary = "Not used by BASIC nor the KERNAL."
+
+[[region]]
 start = 0x00FB
 end = 0x00FE
 name = "Free zero page bytes"
@@ -34,6 +41,13 @@ end = 0x02FF
 name = "Unused system bytes"
 kind = "free"
 summary = "Not used by the system; free for small routines."
+
+[[region]]
+start = 0x0313
+end = 0x0313
+name = "Unused byte after USRADD"
+kind = "free"
+summary = "Not used by the system."
 
 [[region]]
 start = 0x0334
@@ -276,6 +290,47 @@ values = [
 ]
 
 [[location]]
+addr = 0x0003
+size = 2
+name = "ADRAY1"
+summary = "Vector: convert FAC1 to a signed 16-bit integer (default $B1AA)"
+description = """Not called by BASIC itself; it is there for machine language programs. The routine leaves the high byte in A and the low byte in Y."""
+
+[[location]]
+addr = 0x0005
+size = 2
+name = "ADRAY2"
+summary = "Vector: convert a signed 16-bit integer to FAC1 (default $B391)"
+description = """For machine language programs: put the high byte in A and the low byte in Y, then call the routine."""
+
+[[location]]
+addr = 0x0007
+name = "CHARAC"
+summary = "BASIC work byte: delimiter searched for in text, or one-byte integer (INTEGR)"
+description = """While scanning text, BASIC keeps here the character that ends the scan (a quote, a colon…). The number routines also use it under the name `INTEGR` for a one-byte integer result."""
+
+[[location]]
+addr = 0x0008
+name = "ENDCHR"
+summary = "BASIC work byte: second delimiter of a text scan (closing quote)"
+
+[[location]]
+addr = 0x0009
+name = "TRMPOS"
+summary = "Cursor column saved by TAB and SPC"
+
+[[location]]
+addr = 0x000B
+name = "COUNT"
+summary = "BASIC counter: index in the input buffer while tokenizing, number of array subscripts"
+
+[[location]]
+addr = 0x000C
+name = "DIMFLG"
+summary = "Flag: the variable is being looked up for DIM"
+description = """Must stay just before `VALTYP` (`$0D`): some routines handle the two bytes together."""
+
+[[location]]
 addr = 0x000D
 name = "VALTYP"
 summary = "Type of the last expression: $FF string, $00 number"
@@ -284,6 +339,34 @@ summary = "Type of the last expression: $FF string, $00 number"
 addr = 0x000E
 name = "INTFLG"
 summary = "Number type of the last expression: $80 integer, $00 float"
+
+[[location]]
+addr = 0x000F
+name = "GARBFL"
+summary = "BASIC flag: garbage collection done, or DATA/quote mode while tokenizing (DORES)"
+description = """The string allocator sets it once garbage collection has run, to know when memory is really full. Under the name `DORES`, the tokenizer sets it inside a `DATA` statement so that unquoted words there are not turned into tokens; `LIST` uses it for quote mode."""
+
+[[location]]
+addr = 0x0010
+name = "SUBFLG"
+summary = "Flag: subscripted (array) and integer variables refused"
+description = """`FOR` and `DEF FN`/`FN` set it before looking up their variable, so that an array or an integer variable gives an error there."""
+
+[[location]]
+addr = 0x0011
+name = "INPFLG"
+summary = "Which statement is reading data: INPUT, GET or READ"
+values = [
+  { value = 0, summary = "INPUT" },
+  { value = 64, summary = "GET" },
+  { value = 152, summary = "READ" },
+]
+
+[[location]]
+addr = 0x0012
+name = "TANSGN"
+summary = "BASIC work byte: sign for TAN/SIN, or result of a comparison (DOMASK)"
+description = """The trigonometric functions keep a sign here. Under the name `DOMASK`, comparisons store their result as a mask: 1 = greater, 2 = equal, 4 = less, added together for `>=`, `<=` and `<>`."""
 
 [[location]]
 addr = 0x0013
@@ -295,6 +378,60 @@ addr = 0x0014
 size = 2
 name = "LINNUM"
 summary = "Integer work value: line number, or address for PEEK, POKE, SYS, WAIT"
+description = """Named `POKER` in the `POKE` code. Some statements also use it as a temporary."""
+
+[[location]]
+addr = 0x0016
+name = "TEMPPT"
+summary = "Index of the first free temporary string descriptor in TEMPST"
+description = """Holds `$19`, `$1C` or `$1F` while descriptors are free, `$22` when the three are in use."""
+
+[[location]]
+addr = 0x0017
+size = 2
+name = "LASTPT"
+summary = "Pointer to the last temporary string descriptor used"
+
+[[location]]
+addr = 0x0019
+size = 9
+name = "TEMPST"
+summary = "Three temporary string descriptors (length, address low, address high)"
+description = """Strings built while an expression is evaluated get a descriptor here. An expression that needs more than three at once stops with `FORMULA TOO COMPLEX`."""
+
+[[location]]
+addr = 0x0022
+size = 2
+name = "INDEX1"
+summary = "BASIC utility pointer 1"
+description = """With `INDEX2` it forms the 4-byte area `INDEX` (`$22-$25`), used by many routines for string copies, memory moves and lookups. A machine language routine called by `SYS` may use it freely."""
+
+[[location]]
+addr = 0x0024
+size = 2
+name = "INDEX2"
+summary = "BASIC utility pointer 2"
+
+[[location]]
+addr = 0x0026
+name = "RESHO"
+summary = "Multiply and divide work area: most significant byte"
+description = """`$26-$2A` hold the mantissa being built by the floating point multiplication and division."""
+
+[[location]]
+addr = 0x0027
+name = "RESMOH"
+summary = "Multiply and divide work area: second byte"
+
+[[location]]
+addr = 0x0028
+name = "RESMO"
+summary = "Multiply and divide work area: third byte (ADDEND for integer multiply)"
+
+[[location]]
+addr = 0x0029
+name = "RESLO"
+summary = "Multiply and divide work area: fourth byte"
 
 [[location]]
 addr = 0x002B
@@ -391,25 +528,108 @@ addr = 0x0047
 size = 2
 name = "VARPNT"
 summary = "Pointer to the value of the current variable"
+description = """`$47` also serves as `FDECPT`, an index into the powers of ten while a number is turned into text."""
+
+[[location]]
+addr = 0x0049
+size = 2
+name = "FORPNT"
+summary = "Pointer to the variable of FOR or LET; masks of WAIT"
+description = """Also used by `LIST` (`LSTPNT`) and by `WAIT`, which keeps its AND mask in `$49` (`ANDMSK`) and its EOR mask in `$4A` (`EORMSK`)."""
+
+[[location]]
+addr = 0x004B
+size = 2
+name = "OPPTR"
+summary = "Pointer to the entry of the current operator in the operator table"
+description = """Also named `VARTXT`: saves the text pointer while `READ`, `INPUT` and `GET` walk through their variable list."""
+
+[[location]]
+addr = 0x004D
+name = "OPMASK"
+summary = "Mask of the comparison operator being evaluated (1 >, 2 =, 4 <)"
+
+[[location]]
+addr = 0x004E
+size = 5
+name = "TEMPF3"
+summary = "Temporary floating point value 3, and pointers of DEF FN and strings"
+description = """Shared by several labels: `DEFPNT` (`$4E-$4F`, pointer used by `DEF FN`), `GRBPNT` (`$4E`, garbage collection) and `DSCPNT` (`$50-$52`, pointer to a string descriptor)."""
+
+[[location]]
+addr = 0x0053
+name = "FOUR6"
+summary = "Garbage collection: step between the string descriptors being scanned"
+
+[[location]]
+addr = 0x0054
+size = 3
+name = "JMPER"
+summary = "JMP instruction ($4C) and address used to call a BASIC function"
+description = """The function dispatcher writes the routine address in `$55-$56` and jumps to `$54`. `$55` (`SIZE`) and `$56` (`OLDOV`) also serve as work bytes."""
+
+[[location]]
+addr = 0x0057
+size = 5
+name = "TEMPF1"
+summary = "Temporary floating point value 1, and pointers of block moves"
+description = """Also `HIGHDS` (`$58-$59`, destination end of a block move, or `ARYPNT` while building an array) and `HIGHTR` (`$5A-$5B`, source end)."""
+
+[[location]]
+addr = 0x005C
+size = 5
+name = "TEMPF2"
+summary = "Temporary floating point value 2, and number input work bytes"
+description = """Also `LOWDS` (`$5D-$5E`) and `LOWTR` (`$5F-$60`, or `GRBTOP` in garbage collection) for block moves. While a number is read from text, `DECCNT` (`$5D`) counts digits after the point, `TENEXP` and `DPTFLG` (`$5E-$5F`) hold the decimal exponent and the point flag, `EXPSGN` (`$60`) the sign of the exponent."""
 
 [[location]]
 addr = 0x0061
 size = 6
 name = "FAC1"
 summary = "Floating point accumulator 1 (exponent, 4 mantissa bytes, sign)"
+description = """Labelled `FAC` in the BASIC source. Bytes: `FACEXP` (`$61`, exponent), `FACHO`, `FACMOH`, `FACMO`, `FACLO` (`$62-$65`, mantissa, most significant first) and `FACSGN` (`$66`, sign, 0 or `$FF`). `$61` is also `DSCTMP` when a string descriptor is built, and `$64` is `INDICE` after a conversion to integer. The extra rounding byte is `FACOV` (`$70`)."""
+
+[[location]]
+addr = 0x0067
+name = "SGNFLG"
+summary = "Sign kept while reading a number; term counter of polynomial evaluation (DEGREE)"
+
+[[location]]
+addr = 0x0068
+name = "BITS"
+summary = "FAC1 overflow byte used when shifting the mantissa"
 
 [[location]]
 addr = 0x0069
 size = 6
 name = "FAC2"
 summary = "Floating point accumulator 2 (argument)"
+description = """Bytes: `ARGEXP` (`$69`, exponent), `ARGHO`, `ARGMOH`, `ARGMO`, `ARGLO` (`$6A-$6D`, mantissa) and `ARGSGN` (`$6E`, sign). Two-operand routines take their second value here."""
+
+[[location]]
+addr = 0x006F
+name = "ARISGN"
+summary = "Sign of FAC1 EOR sign of FAC2 (bit 7 = 1 if they differ)"
+description = """`$6F-$70` also serve as `STRNG1`, a pointer to a string or descriptor."""
+
+[[location]]
+addr = 0x0070
+name = "FACOV"
+summary = "FAC1 rounding byte (low-order bits of the mantissa)"
+
+[[location]]
+addr = 0x0071
+size = 2
+name = "FBUFPT"
+summary = "BASIC utility pointer: number text, tokenizer, polynomials, arrays"
+description = """One pair of bytes with many labels: `FBUFPT` (into the buffer where a number is turned into text), `BUFPTR` (into the input buffer while tokenizing), `STRNG2` (string pointer), `POLYPT` (polynomial coefficients) and `CURTOL` (array element offset)."""
 
 [[location]]
 addr = 0x0073
-size = 7
+size = 24
 name = "CHRGET"
 summary = "Routine: get next character of BASIC text (CHRGOT entry at $79)"
-description = """`CHRGET` increments `TXTPTR` then reads the character; `CHRGOT` (`$79`) reads it again without moving. Both skip spaces and set the carry flag if the character is not a digit. The routine is copied to RAM at startup and can be patched to extend BASIC."""
+description = """`CHRGET` increments `TXTPTR` then reads the character; `CHRGOT` (`$79`) reads it again without moving. Both skip spaces and set the carry flag if the character is not a digit. The routine is copied to RAM at startup and can be patched to extend BASIC. The routine fills `$73-$8A`."""
 
 [[location]]
 addr = 0x007A
@@ -443,6 +663,13 @@ bits = [
 addr = 0x0091
 name = "STKEY"
 summary = "STOP key flag: $7F when STOP was pressed at the last clock update"
+description = "Written by UDTIM from the keyboard row of RUN/STOP at each clock tick; the STOP routine compares it with $7F."
+link = "kernal#stop"
+
+[[location]]
+addr = 0x0092
+name = "SVXT"
+summary = "Cassette: timing adjustment of the read routine"
 
 [[location]]
 addr = 0x0093
@@ -450,19 +677,58 @@ name = "VERCK"
 summary = "LOAD or VERIFY flag: 0 = load, 1 = verify"
 
 [[location]]
+addr = 0x0094
+name = "C3P0"
+summary = "Serial bus: a character is waiting to be sent (bit 7 = 1)"
+description = "CIOUT keeps each byte back until the next call, so the last byte can be sent with the EOI signal; UNLSN sends the byte still waiting (BSOUR)."
+link = "kernal#ciout"
+
+[[location]]
+addr = 0x0095
+name = "BSOUR"
+summary = "Serial bus: character waiting to be sent"
+description = """The KERNAL sends each byte one step late, so that it can mark the last one with EOI when `UNLSN` comes."""
+
+[[location]]
+addr = 0x0096
+name = "SYNO"
+summary = "Cassette: block synchronization found"
+
+[[location]]
+addr = 0x0097
+name = "XSAV"
+summary = "Temporary copy of X in the character input and output routines"
+
+[[location]]
 addr = 0x0098
 name = "LDTND"
 summary = "Number of open files"
+description = "Up to 10 files can be open. CLALL sets it to 0 without telling the devices; CLOSE removes one entry from the three tables."
+link = "kernal#clall"
 
 [[location]]
 addr = 0x0099
 name = "DFLTN"
 summary = "Current input device (0 = keyboard)"
+description = "Set by CHKIN and reset to 0 by CLRCHN; CHRIN and GETIN read from this device."
+link = "kernal#chkin"
 
 [[location]]
 addr = 0x009A
 name = "DFLTO"
 summary = "Current output device (3 = screen)"
+description = "Set by CHKOUT and reset to 3 by CLRCHN; CHROUT writes to this device."
+link = "kernal#chkout"
+
+[[location]]
+addr = 0x009B
+name = "PRTY"
+summary = "Cassette: parity of the byte being read or written"
+
+[[location]]
+addr = 0x009C
+name = "DPSW"
+summary = "Cassette: flag set when a byte has been received"
 
 [[location]]
 addr = 0x009D
@@ -474,6 +740,17 @@ bits = [
 ]
 
 [[location]]
+addr = 0x009E
+name = "PTR1"
+summary = "Cassette: number of read errors in the first pass (T1: temporary byte)"
+description = """Index into the error log `BAD` (`$0100`), at most 61 entries. Other KERNAL routines use the byte as a temporary under the name `T1`."""
+
+[[location]]
+addr = 0x009F
+name = "PTR2"
+summary = "Cassette: number of errors corrected in the second pass (T2: temporary byte)"
+
+[[location]]
 addr = 0x00A0
 size = 3
 name = "TIME"
@@ -481,67 +758,237 @@ summary = "Jiffy clock: 1/60 s ticks since power-on or midnight, high byte first
 description = """Increased by the KERNAL interrupt handler (`UDTIM`) 60 times per second, on PAL and NTSC machines alike; reset after 24 hours. BASIC reads it as `TI` and `TI$`."""
 
 [[location]]
+addr = 0x00A3
+name = "R2D2"
+summary = "Work byte: serial bus routines, or cassette bit counter (PCNTR)"
+
+[[location]]
+addr = 0x00A4
+name = "BSOUR1"
+summary = "Work byte: serial bus routines, or cassette pulse half (FIRT)"
+
+[[location]]
+addr = 0x00A5
+name = "CNTDN"
+summary = "Cassette: countdown of synchronization bytes; serial bus bit counter (COUNT)"
+description = """Named `COUNT` in the serial bus routines, not to be confused with the BASIC counter `COUNT` at `$0B`."""
+
+[[location]]
+addr = 0x00A6
+name = "BUFPT"
+summary = "Cassette: index of the next byte in the tape buffer"
+
+[[location]]
+addr = 0x00A7
+name = "INBIT"
+summary = "RS-232: received bit; cassette work byte (SHCNL)"
+
+[[location]]
+addr = 0x00A8
+name = "BITCI"
+summary = "RS-232: count of received bits; cassette error flag (RER)"
+
+[[location]]
+addr = 0x00A9
+name = "RINONE"
+summary = "RS-232: start bit check flag; cassette zero counter (REZ)"
+
+[[location]]
+addr = 0x00AA
+name = "RIDATA"
+summary = "RS-232: byte being received; cassette read mode (RDFLG)"
+
+[[location]]
+addr = 0x00AB
+name = "RIPRTY"
+summary = "RS-232: parity of the byte being received; cassette work byte (SHCNH)"
+
+[[location]]
+addr = 0x00AC
+size = 2
+name = "SAL"
+summary = "Pointer: current address of a LOAD, SAVE or tape transfer"
+description = """The high byte is labelled `SAH`. The screen editor also borrows these bytes when it scrolls the screen."""
+
+[[location]]
 addr = 0x00AE
 size = 2
 name = "EAL"
 summary = "End address of the last LOAD or SAVE"
+description = """The high byte is labelled `EAH`. After a `LOAD`, BASIC takes it as the new end of program."""
+
+[[location]]
+addr = 0x00B0
+name = "CMP0"
+summary = "Cassette: timing adjustment of the read routine"
+
+[[location]]
+addr = 0x00B1
+name = "TEMP"
+summary = "Cassette: length of the pulse being measured"
+
+[[location]]
+addr = 0x00B2
+size = 2
+name = "TAPE1"
+summary = "Pointer: start of the tape buffer (default $033C)"
+description = """Set by `RAMTAS` at power-on. Tape operations refuse a value below `$0200`."""
+
+[[location]]
+addr = 0x00B4
+name = "BITTS"
+summary = "RS-232: bits left to send; cassette byte sync flag (SNSW1)"
+
+[[location]]
+addr = 0x00B5
+name = "NXTBIT"
+summary = "RS-232: next bit to send; cassette work byte (DIFF)"
+
+[[location]]
+addr = 0x00B6
+name = "RODATA"
+summary = "RS-232: byte being sent; cassette combined errors (PRP)"
 
 [[location]]
 addr = 0x00B7
 name = "FNLEN"
 summary = "Length of the current file name"
+description = "Set by SETNAM; 0 means no name (accepted by tape LOAD)."
+link = "kernal#setnam"
 
 [[location]]
 addr = 0x00B8
 name = "LA"
 summary = "Current logical file number"
+description = "Set by SETLFS; OPEN stores it in LAT."
+link = "kernal#setlfs"
 
 [[location]]
 addr = 0x00B9
 name = "SA"
 summary = "Current secondary address"
+description = "Set by SETLFS. OPEN sends it on the serial bus ORed with $60; LOAD uses the file's own address when it is not 0."
+link = "kernal#setlfs"
 
 [[location]]
 addr = 0x00BA
 name = "FA"
 summary = "Current device number"
+description = "Set by SETLFS and by CHKIN, CHKOUT and CLOSE from the file tables. READST uses it to tell RS-232 (device 2) from the other devices."
+link = "kernal#setlfs"
 
 [[location]]
 addr = 0x00BB
 size = 2
 name = "FNADR"
 summary = "Pointer to the current file name"
+description = "Set by SETNAM with FNLEN; OPEN, LOAD and SAVE read the name from there."
+link = "kernal#setnam"
+
+[[location]]
+addr = 0x00BD
+name = "ROPRTY"
+summary = "RS-232: parity of the byte being sent; cassette byte (OCHAR)"
+
+[[location]]
+addr = 0x00BE
+name = "FSBLK"
+summary = "Cassette: copies of the block left to read or write"
+description = """Each tape block is recorded twice; this byte tells which copy is being handled."""
+
+[[location]]
+addr = 0x00BF
+name = "MYCH"
+summary = "Cassette: byte being assembled while reading"
+
+[[location]]
+addr = 0x00C0
+name = "CAS1"
+summary = "Cassette motor interlock (0 = the interrupt handler drives the motor)"
+description = """The KERNAL interrupt handler switches the motor (bit 5 of `$01`) on while a button of the recorder is down and `CAS1` is 0, and off when the buttons are released. A program that drives the motor itself sets this byte to a non-zero value."""
 
 [[location]]
 addr = 0x00C1
 size = 2
 name = "STAL"
 summary = "Start address of the current LOAD or SAVE"
+description = """Labelled `STAL`/`STAH`, and `TMP0` when used as a temporary pointer by other KERNAL routines."""
+
+[[location]]
+addr = 0x00C3
+size = 2
+name = "MEMUSS"
+summary = "LOAD: work pointer for the load address (TMP2)"
+description = "LOAD keeps here the address where the next byte goes; VECTOR also uses these two bytes as its pointer."
+link = "kernal#load"
 
 [[location]]
 addr = 0x00C5
 name = "LSTX"
 summary = "Matrix code of the last key pressed (64 = none)"
+description = "Compared with SFDX to tell a new key from a held one (key repeat)."
+link = "charsets#key-codes"
 
 [[location]]
 addr = 0x00C6
 name = "NDX"
 summary = "Number of characters in the keyboard buffer"
+description = "Set it to 0 to empty the buffer; GETIN takes the characters from KEYD in order."
+link = "charsets#key-repeat"
 
 [[location]]
 addr = 0x00C7
 name = "RVS"
 summary = "Reverse mode flag (non-zero = reverse characters)"
+description = "Set by CHR$(18), cleared by CHR$(146) and by RETURN; characters are printed with screen code + 128."
+link = "charsets#reverse"
+
+[[location]]
+addr = 0x00C8
+name = "INDX"
+summary = "Screen editor: column of the end of the logical line being input"
+
+[[location]]
+addr = 0x00C9
+name = "LSXP"
+summary = "Screen editor: cursor row at the start of input"
+
+[[location]]
+addr = 0x00CA
+name = "LSTP"
+summary = "Screen editor: cursor column at the start of input"
 
 [[location]]
 addr = 0x00CB
 name = "SFDX"
 summary = "Matrix code of the key pressed now (64 = none)"
+description = "Written by the keyboard scan at each interrupt; the code is column × 8 + row of the matrix. See the table of key codes."
+link = "charsets#key-codes"
 
 [[location]]
 addr = 0x00CC
 name = "BLNSW"
 summary = "Cursor blink switch: 0 = cursor flashes"
+
+[[location]]
+addr = 0x00CD
+name = "BLNCT"
+summary = "Countdown to the next cursor blink (reloaded with 20 jiffies)"
+
+[[location]]
+addr = 0x00CE
+name = "GDBLN"
+summary = "Screen code of the character under the cursor"
+
+[[location]]
+addr = 0x00CF
+name = "BLNON"
+summary = "Cursor blink phase: non-zero while the cursor is shown"
+
+[[location]]
+addr = 0x00D0
+name = "CRSW"
+summary = "CHRIN flag: 0 = read a new line from the keyboard, non-zero = take characters from the screen line"
 
 [[location]]
 addr = 0x00D1
@@ -553,11 +1000,15 @@ summary = "Pointer to the start of the current screen line"
 addr = 0x00D3
 name = "PNTR"
 summary = "Cursor column in the current logical line (0-79)"
+description = "PLOT reads and writes it; on a logical line of two screen rows it goes past 39."
+link = "kernal#plot"
 
 [[location]]
 addr = 0x00D4
 name = "QTSW"
 summary = "Quote mode flag (non-zero = control keys are printed as symbols)"
+description = "Toggled by each quote character typed or printed; cleared by RETURN."
+link = "charsets#quote-mode"
 
 [[location]]
 addr = 0x00D5
@@ -568,11 +1019,31 @@ summary = "Length of the current logical line minus one (39 or 79)"
 addr = 0x00D6
 name = "TBLX"
 summary = "Cursor row (0-24)"
+description = "PLOT reads and writes it, with PNTR for the column."
+link = "kernal#plot"
+
+[[location]]
+addr = 0x00D7
+name = "DATA"
+summary = "Last character printed (ASCII); cassette: last bit read"
 
 [[location]]
 addr = 0x00D8
 name = "INSRT"
 summary = "Number of pending inserts (characters typed after INST)"
+description = "While it is not zero, control keys are printed as reversed symbols, as in quote mode."
+link = "charsets#quote-mode"
+
+[[location]]
+addr = 0x00D9
+size = 26
+name = "LDTB1"
+summary = "Screen line link table: one byte per screen row"
+description = """The 25 first bytes describe the rows of the screen; the last one is a spare used by the editor. The high byte of a row address is the page in bits 0-1 combined with `HIBASE` (`$0288`)."""
+bits = [
+  { bits = "0-1", summary = "Page of the row inside the screen" },
+  { bits = "7", summary = "1 = the row starts a logical line, 0 = it continues the row above" },
+]
 
 [[location]]
 addr = 0x00F3
@@ -585,6 +1056,44 @@ addr = 0x00F5
 size = 2
 name = "KEYTAB"
 summary = "Pointer to the current keyboard decoding table"
+description = "Set at each scan by the routine of KEYLOG; the key code indexes this table to give the PETSCII code."
+link = "charsets#decode-tables"
+
+[[location]]
+addr = 0x00F7
+size = 2
+name = "RIBUF"
+summary = "Pointer: RS-232 input buffer (256 bytes)"
+description = """Opening an RS-232 file takes two 256-byte buffers from the top of memory (lowering `MEMEND`, `$0283`) and sets this pointer and `ROBUF`. BASIC then clears its variables, so open the RS-232 file first in a program."""
+
+[[location]]
+addr = 0x00F9
+size = 2
+name = "ROBUF"
+summary = "Pointer: RS-232 output buffer (256 bytes)"
+description = "Set by OPEN on device 2, which takes 256 bytes below the top of memory; CLOSE gives them back."
+link = "kernal#open"
+
+[[location]]
+addr = 0x00FB
+size = 4
+name = "FREKZP"
+summary = "Free bytes: not used by BASIC nor the KERNAL"
+description = """The only zero-page bytes left free for programs, ideal for two pointers used with `($FB),Y` and `($FD),Y`."""
+
+[[location]]
+addr = 0x00FF
+size = 12
+name = "BASZPT"
+summary = "BASIC: buffer where a number is turned into text"
+description = """Used by `PRINT`, `STR$` and the other routines that turn a floating point number into digits; it runs over into the bottom of the stack (`$0100-$010A`)."""
+
+[[location]]
+addr = 0x0100
+size = 63
+name = "BAD"
+summary = "Cassette: log of read errors, at the bottom of the stack"
+description = """During a tape read, the first pass notes here the bytes read wrongly (`PTR1`), and the second pass uses the list to correct them from the second copy of the block. The stack rarely grows down this far."""
 
 [[location]]
 addr = 0x0200
@@ -597,18 +1106,24 @@ addr = 0x0259
 size = 10
 name = "LAT"
 summary = "Table of logical numbers of the open files"
+description = "The KERNAL fills the three tables (logical numbers, devices, secondary addresses) at the same index for each file opened, and LDTND counts the entries."
+link = "kernal#files-channels"
 
 [[location]]
 addr = 0x0263
 size = 10
 name = "FAT"
 summary = "Table of device numbers of the open files"
+description = "The KERNAL fills the three tables (logical numbers, devices, secondary addresses) at the same index for each file opened, and LDTND counts the entries."
+link = "kernal#files-channels"
 
 [[location]]
 addr = 0x026D
 size = 10
 name = "SAT"
 summary = "Table of secondary addresses of the open files"
+description = "The KERNAL fills the three tables (logical numbers, devices, secondary addresses) at the same index for each file opened, and LDTND counts the entries."
+link = "kernal#files-channels"
 
 [[location]]
 addr = 0x0277
@@ -622,12 +1137,21 @@ addr = 0x0281
 size = 2
 name = "MEMSTR"
 summary = "Pointer: bottom of memory for the system (default $0800)"
+description = "Read and written by MEMBOT; RAMTAS sets it to $0800. BASIC takes it as the start of its program area."
+link = "kernal#membot"
 
 [[location]]
 addr = 0x0283
 size = 2
 name = "MEMEND"
 summary = "Pointer: top of memory for the system (default $A000), read and set by MEMTOP"
+description = """Its label in the KERNAL source is `MEMSIZ`, the same as the BASIC pointer at `$37`; it is another variable. Opening an RS-232 file lowers it by 512 bytes."""
+
+[[location]]
+addr = 0x0285
+name = "TIMOUT"
+summary = "Time-out flag of the IEEE-488 routines (set by SETTMO)"
+description = """Only meaningful with an IEEE-488 interface cartridge; the serial bus does not use it."""
 
 [[location]]
 addr = 0x0286
@@ -664,12 +1188,15 @@ summary = "Color under the cursor"
 addr = 0x0288
 name = "HIBASE"
 summary = "High byte of the screen address used by the editor (default $04)"
+description = "The VIC-II does not read it: after moving the screen with $D018, write its new page here so that PRINT and the cursor follow."
 link = "c64-memory#vic-pointers"
 
 [[location]]
 addr = 0x0289
 name = "XMAX"
 summary = "Maximum size of the keyboard buffer (default 10)"
+description = "Keys typed when the buffer is full are lost. The buffer at $0277 holds at most 10 characters."
+link = "charsets#key-repeat"
 
 [[location]]
 addr = 0x028A
@@ -682,6 +1209,19 @@ values = [
 ]
 
 [[location]]
+addr = 0x028B
+name = "KOUNT"
+summary = "Key repeat: countdown between two repeats (reloaded with 4)"
+description = """Counted down every jiffy while the same key is held; with 4, a held key repeats about 15 times per second."""
+
+[[location]]
+addr = 0x028C
+name = "DELAY"
+summary = "Key repeat: countdown before the first repeat (starts at 16)"
+description = "Counts interrupts while a key is held; when it reaches 0 the key starts repeating, then KOUNT sets the pace."
+link = "charsets#key-repeat"
+
+[[location]]
 addr = 0x028D
 name = "SHFLAG"
 summary = "Modifier keys held down"
@@ -692,20 +1232,153 @@ bits = [
 ]
 
 [[location]]
+addr = 0x028E
+name = "LSTSHF"
+summary = "Previous value of SHFLAG, to see a new SHIFT + Commodore press"
+description = "Lets the KERNAL switch the character set once per press of SHIFT + Commodore."
+link = "charsets#switching"
+
+[[location]]
 addr = 0x028F
 size = 2
 name = "KEYLOG"
 summary = "Vector: routine selecting the keyboard table (default $EB48)"
+description = "The routine reads SHFLAG and stores in KEYTAB the table to use (normal, SHIFT, Commodore or CTRL). Point it to a routine of your own to change the keyboard layout."
+link = "charsets#decode-tables"
 
 [[location]]
 addr = 0x0291
 name = "MODE"
 summary = "SHIFT + Commodore charset switch: $80 = disabled, $00 = enabled"
+description = "PRINT CHR$(8) disables the switch and CHR$(9) enables it again."
+link = "charsets#switching"
+
+[[location]]
+addr = 0x0292
+name = "AUTODN"
+summary = "Screen editor: 0 = may scroll the lines below down to lengthen a logical line"
+description = """The editor sets it while keys are waiting in the keyboard buffer, to avoid scrolling for nothing."""
+
+[[location]]
+addr = 0x0293
+name = "M51CTR"
+summary = "RS-232 control register: speed, word length, stop bits"
+description = """Imitates the control register of a 6551 chip. It is the first byte of the file name given to `OPEN` for device 2."""
+bits = [
+  { bits = "0-3", summary = "Speed: 0 = user rate (M51AJB), 1 = 50, 2 = 75, 3 = 110, 4 = 134.5, 5 = 150, 6 = 300, 7 = 600, 8 = 1200, 9 = 1800, 10 = 2400 bauds" },
+  { bits = "5-6", summary = "Word length: %00 = 8, %01 = 7, %10 = 6, %11 = 5 bits" },
+  { bits = "7", summary = "Stop bits: 0 = 1, 1 = 2" },
+]
+
+[[location]]
+addr = 0x0294
+name = "M51CDR"
+summary = "RS-232 command register: parity, duplex, handshake"
+description = """Imitates the command register of a 6551 chip; second byte of the file name given to `OPEN` for device 2."""
+bits = [
+  { bits = "0", summary = "Handshake: 0 = 3 lines, 1 = X lines" },
+  { bits = "4", summary = "Duplex: 0 = full, 1 = half" },
+  { bits = "5-7", summary = "Parity: %xx0 = none, %001 = odd, %011 = even, %101 = mark, %111 = space" },
+]
+
+[[location]]
+addr = 0x0295
+size = 2
+name = "M51AJB"
+summary = "RS-232: bit time for the user speed (speed 0 in M51CTR)"
+description = """Taken from the third and fourth bytes of the file name given to `OPEN`."""
+
+[[location]]
+addr = 0x0297
+name = "RSSTAT"
+summary = "RS-232 status, read by ST after an RS-232 operation"
+description = """Reading it with `READST` clears it."""
+bits = [
+  { bits = "0", summary = "Parity error" },
+  { bits = "1", summary = "Framing error" },
+  { bits = "2", summary = "Receive buffer overrun" },
+  { bits = "3", summary = "Receive buffer empty" },
+  { bits = "4", summary = "CTS signal missing" },
+  { bits = "6", summary = "DSR signal missing" },
+  { bits = "7", summary = "Break detected" },
+]
+
+[[location]]
+addr = 0x0298
+name = "BITNUM"
+summary = "RS-232: number of bits per character (data bits plus stop bits)"
+
+[[location]]
+addr = 0x0299
+size = 2
+name = "BAUDOF"
+summary = "RS-232: duration of one bit in CIA timer cycles, computed by OPEN"
+
+[[location]]
+addr = 0x029B
+name = "RIDBE"
+summary = "RS-232: index of the end of the data in the input buffer"
+description = """The receive routine stores bytes at this index of `RIBUF`; `GETIN` takes them at `RIDBS`. The buffer is empty when both are equal."""
+
+[[location]]
+addr = 0x029C
+name = "RIDBS"
+summary = "RS-232: index of the start of the data in the input buffer"
+
+[[location]]
+addr = 0x029D
+name = "RODBS"
+summary = "RS-232: index of the start of the data in the output buffer"
+
+[[location]]
+addr = 0x029E
+name = "RODBE"
+summary = "RS-232: index of the end of the data in the output buffer"
+
+[[location]]
+addr = 0x029F
+size = 2
+name = "IRQTMP"
+summary = "Saved IRQ vector (CINV) during tape operations"
+description = """The tape routines install their own interrupt handlers in `CINV` and put the saved value back at the end."""
+
+[[location]]
+addr = 0x02A1
+name = "ENABL"
+summary = "RS-232: NMI sources in use (copy of the CIA 2 interrupt mask)"
+description = """Before a disk or tape operation, the KERNAL waits until RS-232 is idle. Programs that read `$DD0D` themselves disturb RS-232."""
+bits = [
+  { bits = "0", summary = "Sending (timer A)" },
+  { bits = "1", summary = "Receiving (timer B)" },
+  { bits = "4", summary = "Waiting for a start bit (FLAG line)" },
+]
+
+[[location]]
+addr = 0x02A2
+name = "CASTON"
+summary = "Cassette: saved CIA 1 control register during tape I/O"
+
+[[location]]
+addr = 0x02A3
+name = "KIKA26"
+summary = "Cassette: saved CIA 1 interrupt flags during a read"
+
+[[location]]
+addr = 0x02A4
+name = "STUPID"
+summary = "Cassette: non-zero while the first timer A interrupt is awaited"
+
+[[location]]
+addr = 0x02A5
+name = "LINTMP"
+summary = "Screen editor: row index used while scrolling or inserting lines"
 
 [[location]]
 addr = 0x02A6
 name = "PALNTS"
 summary = "Video standard detected at startup: 1 = PAL, 0 = NTSC"
+description = "Written by CINT at reset from a raster test, and read by programs that must adapt their timing."
+link = "vic-ii#kernal-init"
 
 [[location]]
 addr = 0x0300
@@ -786,90 +1459,120 @@ addr = 0x0316
 size = 2
 name = "CBINV"
 summary = "Vector: BRK instruction handler (default $FE66)"
+description = "Called by the interrupt entry when the B flag of the pushed status is set. The default handler does a warm start, like RUN/STOP + RESTORE."
+link = "kernal#interrupt-entry"
 
 [[location]]
 addr = 0x0318
 size = 2
 name = "NMINV"
 summary = "Vector: NMI handler (default $FE47)"
+description = "Called on every NMI: the RESTORE key and CIA 2 interrupts (RS-232). The default handler tests RUN/STOP for a warm start."
+link = "peripherals#restore"
 
 [[location]]
 addr = 0x031A
 size = 2
 name = "IOPEN"
 summary = "Vector: KERNAL OPEN (default $F34A)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what OPEN does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x031C
 size = 2
 name = "ICLOSE"
 summary = "Vector: KERNAL CLOSE (default $F291)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what CLOSE does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x031E
 size = 2
 name = "ICHKIN"
 summary = "Vector: KERNAL CHKIN (default $F20E)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what CHKIN does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x0320
 size = 2
 name = "ICKOUT"
 summary = "Vector: KERNAL CHKOUT (default $F250)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what CHKOUT does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x0322
 size = 2
 name = "ICLRCH"
 summary = "Vector: KERNAL CLRCHN (default $F333)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what CLRCHN does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x0324
 size = 2
 name = "IBASIN"
 summary = "Vector: KERNAL CHRIN (default $F157)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what CHRIN does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x0326
 size = 2
 name = "IBSOUT"
 summary = "Vector: KERNAL CHROUT (default $F1CA)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what CHROUT does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x0328
 size = 2
 name = "ISTOP"
 summary = "Vector: KERNAL STOP (default $F6ED)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what STOP does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x032A
 size = 2
 name = "IGETIN"
 summary = "Vector: KERNAL GETIN (default $F13E)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what GETIN does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x032C
 size = 2
 name = "ICLALL"
 summary = "Vector: KERNAL CLALL (default $F32F)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what CLALL does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x032E
 size = 2
 name = "USRCMD"
 summary = "Vector: user-defined command (unused by the system) (default $FE66)"
+description = "The KERNAL never calls it; RESTOR and VECTOR set it like the other vectors."
+link = "kernal#vector-table"
 
 [[location]]
 addr = 0x0330
 size = 2
 name = "ILOAD"
 summary = "Vector: KERNAL LOAD (default $F4A5)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what LOAD does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x0332
 size = 2
 name = "ISAVE"
 summary = "Vector: KERNAL SAVE (default $F5ED)"
+description = "Called through the KERNAL jump table. Point it to a routine of your own to change what SAVE does for every program, then jump to the old address for the cases you do not handle."
+link = "kernal#hooking"
 
 [[location]]
 addr = 0x033C
@@ -883,6 +1586,8 @@ bank = "io"
 name = "M0X"
 summary = "Sprite 0 X position, bits 0-7 (bit 8 in MSIGX)"
 access = "rw"
+description = "The X registers of sprites 0-7 are at $D000, $D002 … $D00E; bit 8 of each X is in $D010. The visible area starts at X = 24."
+link = "vic-ii#sprite-positions"
 
 [[location]]
 addr = 0xD001
@@ -988,6 +1693,8 @@ bank = "io"
 name = "M7Y"
 summary = "Sprite 7 Y position"
 access = "rw"
+description = "The Y registers of sprites 0-7 are at $D001, $D003 … $D00F. The first visible line of the text window is Y = 50."
+link = "vic-ii#sprite-positions"
 
 [[location]]
 addr = 0xD010
@@ -1036,6 +1743,7 @@ bank = "io"
 name = "LPENX"
 summary = "Light pen X position (in 2-pixel steps)"
 access = "r"
+description = """Latched when the light pen line (shared with joystick 1 fire) goes low, at most once per frame."""
 
 [[location]]
 addr = 0xD014
@@ -1043,6 +1751,7 @@ bank = "io"
 name = "LPENY"
 summary = "Light pen Y position (raster line)"
 access = "r"
+description = """Latched together with `LPENX`, at most once per frame."""
 
 [[location]]
 addr = 0xD015
@@ -1081,6 +1790,16 @@ bank = "io"
 name = "YXPAND"
 summary = "Sprite vertical expansion: bit n = 1 doubles the height of sprite n"
 access = "rw"
+bits = [
+  { bits = "0", summary = "Sprite 0: double height" },
+  { bits = "1", summary = "Sprite 1: double height" },
+  { bits = "2", summary = "Sprite 2: double height" },
+  { bits = "3", summary = "Sprite 3: double height" },
+  { bits = "4", summary = "Sprite 4: double height" },
+  { bits = "5", summary = "Sprite 5: double height" },
+  { bits = "6", summary = "Sprite 6: double height" },
+  { bits = "7", summary = "Sprite 7: double height" },
+]
 
 [[location]]
 addr = 0xD018
@@ -1093,6 +1812,7 @@ link = "c64-memory#vic-pointers"
 bits = [
   { bits = "1-3", name = "CB", summary = "Character set at value × $0800 in the bank; in bitmap mode, bit 3 puts the bitmap at $0000 or $2000" },
   { bits = "4-7", name = "VM", summary = "Screen at value × $0400 in the bank" },
+  { bits = "0", summary = "Unused, reads as 1" },
 ]
 
 [[location]]
@@ -1101,6 +1821,7 @@ bank = "io"
 name = "VICIRQ"
 summary = "Interrupt flags: write 1 to a bit to acknowledge it"
 access = "rw"
+description = """An interrupt handler must acknowledge the source it served, or the IRQ fires again at once. Bits 4-6 read as 1."""
 bits = [
   { bits = "0", name = "IRST", summary = "Raster line reached" },
   { bits = "1", name = "IMBC", summary = "Sprite-background collision" },
@@ -1115,6 +1836,7 @@ bank = "io"
 name = "IRQMSK"
 summary = "Interrupt enable: 1 = the matching VICIRQ flag triggers an IRQ"
 access = "rw"
+description = """The KERNAL leaves all VIC-II interrupts off: its 60 Hz interrupt comes from CIA 1. A raster interrupt needs bit 0 here, the line in `RASTER`/`SCROLY` bit 7 and a handler in `CINV`."""
 bits = [
   { bits = "0", summary = "Raster interrupt" },
   { bits = "1", summary = "Sprite-background collision interrupt" },
@@ -1128,6 +1850,16 @@ bank = "io"
 name = "SPBGPR"
 summary = "Sprite priority: bit n = 1 puts sprite n behind the foreground"
 access = "rw"
+bits = [
+  { bits = "0", summary = "Sprite 0: behind the foreground" },
+  { bits = "1", summary = "Sprite 1: behind the foreground" },
+  { bits = "2", summary = "Sprite 2: behind the foreground" },
+  { bits = "3", summary = "Sprite 3: behind the foreground" },
+  { bits = "4", summary = "Sprite 4: behind the foreground" },
+  { bits = "5", summary = "Sprite 5: behind the foreground" },
+  { bits = "6", summary = "Sprite 6: behind the foreground" },
+  { bits = "7", summary = "Sprite 7: behind the foreground" },
+]
 
 [[location]]
 addr = 0xD01C
@@ -1135,6 +1867,16 @@ bank = "io"
 name = "SPMC"
 summary = "Sprite multicolor mode: bit n = 1 makes sprite n multicolor"
 access = "rw"
+bits = [
+  { bits = "0", summary = "Sprite 0: multicolor" },
+  { bits = "1", summary = "Sprite 1: multicolor" },
+  { bits = "2", summary = "Sprite 2: multicolor" },
+  { bits = "3", summary = "Sprite 3: multicolor" },
+  { bits = "4", summary = "Sprite 4: multicolor" },
+  { bits = "5", summary = "Sprite 5: multicolor" },
+  { bits = "6", summary = "Sprite 6: multicolor" },
+  { bits = "7", summary = "Sprite 7: multicolor" },
+]
 
 [[location]]
 addr = 0xD01D
@@ -1142,6 +1884,16 @@ bank = "io"
 name = "XXPAND"
 summary = "Sprite horizontal expansion: bit n = 1 doubles the width of sprite n"
 access = "rw"
+bits = [
+  { bits = "0", summary = "Sprite 0: double width" },
+  { bits = "1", summary = "Sprite 1: double width" },
+  { bits = "2", summary = "Sprite 2: double width" },
+  { bits = "3", summary = "Sprite 3: double width" },
+  { bits = "4", summary = "Sprite 4: double width" },
+  { bits = "5", summary = "Sprite 5: double width" },
+  { bits = "6", summary = "Sprite 6: double width" },
+  { bits = "7", summary = "Sprite 7: double width" },
+]
 
 [[location]]
 addr = 0xD01E
@@ -1149,6 +1901,17 @@ bank = "io"
 name = "SPSPCL"
 summary = "Sprite-sprite collisions: bit n = 1 if sprite n touched another (cleared on read)"
 access = "r"
+description = """Only visible pixels count, even in the border. The first collision since the last read also sets bit 2 of `VICIRQ`."""
+bits = [
+  { bits = "0", summary = "Sprite 0 touched another sprite" },
+  { bits = "1", summary = "Sprite 1 touched another sprite" },
+  { bits = "2", summary = "Sprite 2 touched another sprite" },
+  { bits = "3", summary = "Sprite 3 touched another sprite" },
+  { bits = "4", summary = "Sprite 4 touched another sprite" },
+  { bits = "5", summary = "Sprite 5 touched another sprite" },
+  { bits = "6", summary = "Sprite 6 touched another sprite" },
+  { bits = "7", summary = "Sprite 7 touched another sprite" },
+]
 
 [[location]]
 addr = 0xD01F
@@ -1156,6 +1919,17 @@ bank = "io"
 name = "SPBGCL"
 summary = "Sprite-background collisions: bit n = 1 if sprite n touched the foreground (cleared on read)"
 access = "r"
+description = """Background color pixels (and the `%01` pairs of multicolor text) do not count as foreground. The first collision since the last read also sets bit 1 of `VICIRQ`."""
+bits = [
+  { bits = "0", summary = "Sprite 0 touched the foreground" },
+  { bits = "1", summary = "Sprite 1 touched the foreground" },
+  { bits = "2", summary = "Sprite 2 touched the foreground" },
+  { bits = "3", summary = "Sprite 3 touched the foreground" },
+  { bits = "4", summary = "Sprite 4 touched the foreground" },
+  { bits = "5", summary = "Sprite 5 touched the foreground" },
+  { bits = "6", summary = "Sprite 6 touched the foreground" },
+  { bits = "7", summary = "Sprite 7 touched the foreground" },
+]
 
 [[location]]
 addr = 0xD020
@@ -1364,6 +2138,7 @@ bank = "io"
 name = "PWLO1"
 summary = "Voice 1 pulse width, low byte"
 access = "w"
+description = """The 12-bit pulse width gives the duty cycle: value ÷ 40.95 %. Only used by the pulse waveform."""
 
 [[location]]
 addr = 0xD403
@@ -1398,6 +2173,7 @@ bank = "io"
 name = "ATDCY1"
 summary = "Voice 1 attack and decay"
 access = "w"
+description = """Attack times for values 0-15: 2, 8, 16, 24, 38, 56, 68, 80, 100, 250, 500, 800 ms, 1, 3, 5, 8 s. Decay times are three times longer: 6, 24, 48, 72, 114, 168, 204, 240, 300, 750 ms, 1.5, 2.4, 3, 9, 15, 24 s. Same scale for voices 2 and 3."""
 bits = [
   { bits = "0-3", name = "DECAY", summary = "Decay duration (6 ms to 24 s)" },
   { bits = "4-7", name = "ATTACK", summary = "Attack duration (2 ms to 8 s)" },
@@ -1409,6 +2185,7 @@ bank = "io"
 name = "SUREL1"
 summary = "Voice 1 sustain and release"
 access = "w"
+description = """The release uses the decay times (6 ms to 24 s). The sustain level is held while the gate bit stays at 1."""
 bits = [
   { bits = "0-3", name = "RELEASE", summary = "Release duration (6 ms to 24 s)" },
   { bits = "4-7", name = "SUSTAIN", summary = "Sustain level (0-15)" },
@@ -1605,6 +2382,7 @@ bank = "io"
 name = "POTX"
 summary = "Paddle X value (0-255) of the port selected by CIA 1"
 access = "r"
+description = """Updated every 512 cycles. To read a pair of paddles, select its port with bits 6-7 of `$DC00` (outputs), wait for a new measure, then read."""
 
 [[location]]
 addr = 0xD41A
@@ -1612,6 +2390,8 @@ bank = "io"
 name = "POTY"
 summary = "Paddle Y value (0-255) of the port selected by CIA 1"
 access = "r"
+description = "Same as POTX, for the second paddle of the pair (or the Y axis of a 1351 mouse)."
+link = "peripherals#paddles"
 
 [[location]]
 addr = 0xD41B
@@ -1619,6 +2399,8 @@ bank = "io"
 name = "RANDOM"
 summary = "Voice 3 oscillator output (OSC3), upper 8 bits; random with the noise waveform"
 access = "r"
+description = "With the noise waveform and a high frequency on voice 3, each read gives a new random byte; set bit 7 of $D418 to silence the voice."
+link = "sid#random-numbers"
 
 [[location]]
 addr = 0xD41C
@@ -1626,6 +2408,8 @@ bank = "io"
 name = "ENV3"
 summary = "Voice 3 envelope output"
 access = "r"
+description = "Follows the envelope of voice 3 even when the voice is not heard; useful for driving an effect from an envelope."
+link = "sid#env3"
 
 [[location]]
 addr = 0xDC00
@@ -1666,6 +2450,7 @@ bank = "io"
 name = "CIDDRA"
 summary = "Port A data direction (1 = output)"
 access = "rw"
+description = """The KERNAL sets `$FF`: all lines are outputs for the keyboard scan."""
 
 [[location]]
 addr = 0xDC03
@@ -1673,6 +2458,7 @@ bank = "io"
 name = "CIDDRB"
 summary = "Port B data direction (1 = output)"
 access = "rw"
+description = """The KERNAL sets `$00`: all lines are inputs."""
 
 [[location]]
 addr = 0xDC04
@@ -1680,6 +2466,7 @@ bank = "io"
 name = "TIMALO"
 summary = "Timer A, low byte (read: counter, write: latch)"
 access = "rw"
+description = """The KERNAL runs timer A continuously as the source of its 60 Hz interrupt: latch `$4025` on PAL machines, `$4295` on NTSC ones. Timer B is used by the cassette routines."""
 
 [[location]]
 addr = 0xDC05
@@ -1687,6 +2474,8 @@ bank = "io"
 name = "TIMAHI"
 summary = "Timer A, high byte (read: counter, write: latch)"
 access = "rw"
+description = "Writing it while the timer is stopped also copies the latch into the counter. Read the low byte first, then this one: the counter keeps running between the two reads."
+link = "cia#timer-latch"
 
 [[location]]
 addr = 0xDC06
@@ -1694,6 +2483,8 @@ bank = "io"
 name = "TIMBLO"
 summary = "Timer B, low byte (read: counter, write: latch)"
 access = "rw"
+description = "Writing it only changes the latch; the counter takes the latch when the timer starts, underflows or is forced to load (bit 4 of the control register)."
+link = "cia#timer-latch"
 
 [[location]]
 addr = 0xDC07
@@ -1701,6 +2492,8 @@ bank = "io"
 name = "TIMBHI"
 summary = "Timer B, high byte (read: counter, write: latch)"
 access = "rw"
+description = "Writing it while the timer is stopped also copies the latch into the counter. Read the low byte first, then this one: the counter keeps running between the two reads."
+link = "cia#timer-latch"
 
 [[location]]
 addr = 0xDC08
@@ -1716,6 +2509,8 @@ bank = "io"
 name = "TODSEC"
 summary = "Time of day clock: seconds (BCD)"
 access = "rw"
+description = "Reading the hours register freezes the reading of the other registers until the tenths are read; writing the hours stops the clock until the tenths are written."
+link = "cia#tod-latch"
 
 [[location]]
 addr = 0xDC0A
@@ -1723,6 +2518,8 @@ bank = "io"
 name = "TODMIN"
 summary = "Time of day clock: minutes (BCD)"
 access = "rw"
+description = "Reading the hours register freezes the reading of the other registers until the tenths are read; writing the hours stops the clock until the tenths are written."
+link = "cia#tod-latch"
 
 [[location]]
 addr = 0xDC0B
@@ -1741,6 +2538,8 @@ bank = "io"
 name = "CIASDR"
 summary = "Serial shift register (8 bits, through the SP and CNT pins)"
 access = "rw"
+description = "In output mode, writing a byte shifts it out on SP, bit 7 first, at half the timer A rate; in input mode, the byte is complete after eight CNT pulses and bit 3 of the interrupt register is set."
+link = "cia#shift-register"
 
 [[location]]
 addr = 0xDC0D
@@ -1824,6 +2623,13 @@ access = "rw"
 bits = [
   { bits = "0-7", summary = "User port PB0-PB7" },
   { bits = "6-7", summary = "Timer A / timer B output when enabled in CRA/CRB" },
+  { bits = "0", summary = "RS-232 RXD (received data)" },
+  { bits = "1", summary = "RS-232 RTS (request to send)" },
+  { bits = "2", summary = "RS-232 DTR (data terminal ready)" },
+  { bits = "3", summary = "RS-232 RI (ring indicator)" },
+  { bits = "4", summary = "RS-232 DCD (carrier detect)" },
+  { bits = "6", summary = "RS-232 CTS (clear to send)" },
+  { bits = "7", summary = "RS-232 DSR (data set ready)" },
 ]
 
 [[location]]
@@ -1832,6 +2638,7 @@ bank = "io"
 name = "C2DDRA"
 summary = "Port A data direction (1 = output)"
 access = "rw"
+description = """The KERNAL sets `$3F`: bits 0-5 are outputs, the serial bus inputs 6-7 are inputs."""
 
 [[location]]
 addr = 0xDD03
@@ -1839,6 +2646,7 @@ bank = "io"
 name = "C2DDRB"
 summary = "Port B data direction (1 = output)"
 access = "rw"
+description = """The KERNAL sets `$00`; opening an RS-232 file makes the RTS and DTR lines outputs."""
 
 [[location]]
 addr = 0xDD04
@@ -1846,6 +2654,7 @@ bank = "io"
 name = "TI2ALO"
 summary = "Timer A, low byte (read: counter, write: latch)"
 access = "rw"
+description = """The RS-232 routines use timer A to send bits and timer B to receive them."""
 
 [[location]]
 addr = 0xDD05
@@ -1853,6 +2662,8 @@ bank = "io"
 name = "TI2AHI"
 summary = "Timer A, high byte (read: counter, write: latch)"
 access = "rw"
+description = "Writing it while the timer is stopped also copies the latch into the counter. Read the low byte first, then this one: the counter keeps running between the two reads."
+link = "cia#timer-latch"
 
 [[location]]
 addr = 0xDD06
@@ -1860,6 +2671,8 @@ bank = "io"
 name = "TI2BLO"
 summary = "Timer B, low byte (read: counter, write: latch)"
 access = "rw"
+description = "Writing it only changes the latch; the counter takes the latch when the timer starts, underflows or is forced to load (bit 4 of the control register)."
+link = "cia#timer-latch"
 
 [[location]]
 addr = 0xDD07
@@ -1867,6 +2680,8 @@ bank = "io"
 name = "TI2BHI"
 summary = "Timer B, high byte (read: counter, write: latch)"
 access = "rw"
+description = "Writing it while the timer is stopped also copies the latch into the counter. Read the low byte first, then this one: the counter keeps running between the two reads."
+link = "cia#timer-latch"
 
 [[location]]
 addr = 0xDD08
@@ -1874,6 +2689,8 @@ bank = "io"
 name = "TO2TEN"
 summary = "Time of day clock: tenths of seconds (BCD, bits 0-3)"
 access = "rw"
+description = "Writing the tenths starts the clock again after the hours were written; reading them releases the latch taken by a read of the hours."
+link = "cia#tod-latch"
 
 [[location]]
 addr = 0xDD09
@@ -1881,6 +2698,8 @@ bank = "io"
 name = "TO2SEC"
 summary = "Time of day clock: seconds (BCD)"
 access = "rw"
+description = "Reading the hours register freezes the reading of the other registers until the tenths are read; writing the hours stops the clock until the tenths are written."
+link = "cia#tod-latch"
 
 [[location]]
 addr = 0xDD0A
@@ -1888,6 +2707,8 @@ bank = "io"
 name = "TO2MIN"
 summary = "Time of day clock: minutes (BCD)"
 access = "rw"
+description = "Reading the hours register freezes the reading of the other registers until the tenths are read; writing the hours stops the clock until the tenths are written."
+link = "cia#tod-latch"
 
 [[location]]
 addr = 0xDD0B
@@ -1906,6 +2727,8 @@ bank = "io"
 name = "CI2SDR"
 summary = "Serial shift register (8 bits, through the SP and CNT pins)"
 access = "rw"
+description = "In output mode, writing a byte shifts it out on SP, bit 7 first, at half the timer A rate; in input mode, the byte is complete after eight CNT pulses and bit 3 of the interrupt register is set."
+link = "cia#shift-register"
 
 [[location]]
 addr = 0xDD0D
@@ -2235,6 +3058,8 @@ size = 2
 bank = "kernal"
 name = "NMIVEC"
 summary = "Hardware NMI vector (ROM: $FE43)"
+description = "Read by the CPU on an NMI: RESTORE key or CIA 2. The ROM handler jumps through NMINV at $0318."
+link = "kernal#hardware-vectors"
 
 [[location]]
 addr = 0xFFFC
@@ -2242,6 +3067,8 @@ size = 2
 bank = "kernal"
 name = "RESETVEC"
 summary = "Hardware RESET vector (ROM: $FCE2)"
+description = "Read by the CPU at power-on and reset. The ROM routine checks for a cartridge signature at $8004 before starting BASIC."
+link = "kernal#reset-sequence"
 
 [[location]]
 addr = 0xFFFE

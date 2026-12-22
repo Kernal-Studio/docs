@@ -1,0 +1,6 @@
+id = "peripherals"
+credit = { en = "Written for Kernal Studio.", fr = "Écrit pour Kernal Studio." }
+
+[title]
+en = "C64 peripherals and file formats"
+fr = "Périphériques et formats de fichiers du C64"

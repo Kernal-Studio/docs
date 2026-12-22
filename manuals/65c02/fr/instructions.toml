@@ -1,0 +1,997 @@
+cpu = "65c02"
+
+[[group]]
+id = "new-instructions"
+title = "Nouvelles instructions"
+text = "Instructions que le 6502 NMOS et le 6510 du C64 n'ont pas. STP et WAI n'existent que sur le W65C02S de WDC."
+
+[[group]]
+id = "bit-instructions"
+title = "Instructions sur les bits"
+text = "Mettre à 1, mettre à 0 ou tester un bit d'un octet de la page zéro. Elles viennent de Rockwell et existent aussi sur le W65C02S de WDC, mais d'autres 65C02 (65SC02, premières versions CMOS) ne les ont pas : les opcodes agissent alors comme des NOP."
+
+[[group]]
+id = "extended-instructions"
+title = "Instructions étendues"
+text = "Instructions du 6502 qui gagnent un mode d'adressage ou dont la durée change sur le 65C02. Tous leurs opcodes sont donnés, avec les cycles du 65C02. Les autres instructions sont les mêmes que sur le [6510](6510#instructions)."
+
+[[instruction]]
+name = "bra"
+group = "new-instructions"
+title = "Brancher toujours"
+summary = "Branche sans condition."
+operation = "PC ← PC + d"
+flags = "-------"
+notes = [
+  "Plus court que JMP (2 octets au lieu de 3) et relogeable, mais la cible doit être entre 128 octets avant et 127 octets après l'instruction suivante.",
+  "Toujours 3 cycles, 4 si la cible est dans une autre page.",
+]
+opcodes = [
+  { code = 0x80, mode = "rel", cycles = 3, extra = "page" },
+]
+
+[[instruction]]
+name = "phx"
+group = "new-instructions"
+title = "Empiler X"
+summary = "Écrit X sur la pile."
+operation = "($0100+S) ← X ; S ← S−1"
+flags = "-------"
+notes = [
+  "Remplace TXA / PHA, sans modifier A.",
+]
+opcodes = [
+  { code = 0xDA, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "phy"
+group = "new-instructions"
+title = "Empiler Y"
+summary = "Écrit Y sur la pile."
+operation = "($0100+S) ← Y ; S ← S−1"
+flags = "-------"
+notes = [
+  "Remplace TYA / PHA, sans modifier A.",
+]
+opcodes = [
+  { code = 0x5A, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "plx"
+group = "new-instructions"
+title = "Dépiler dans X"
+summary = "Lit X sur la pile."
+operation = "S ← S+1 ; X ← ($0100+S)"
+flags = "*----*-"
+notes = [
+  "Remplace PLA / TAX, sans modifier A.",
+]
+opcodes = [
+  { code = 0xFA, mode = "imp", cycles = 4 },
+]
+
+[[instruction]]
+name = "ply"
+group = "new-instructions"
+title = "Dépiler dans Y"
+summary = "Lit Y sur la pile."
+operation = "S ← S+1 ; Y ← ($0100+S)"
+flags = "*----*-"
+notes = [
+  "Remplace PLA / TAY, sans modifier A.",
+]
+opcodes = [
+  { code = 0x7A, mode = "imp", cycles = 4 },
+]
+
+[[instruction]]
+name = "stz"
+group = "new-instructions"
+title = "Ranger zéro"
+summary = "Écrit 0 en mémoire."
+operation = "M ← 0"
+flags = "-------"
+notes = [
+  "Efface un octet sans passer par un registre : plus besoin de LDA #0 avant.",
+  "Attention aux opcodes : $9C est STZ absolu et $9E STZ absolu,X, alors que sur le 6510 ce sont les illégaux SHY et SHX.",
+]
+opcodes = [
+  { code = 0x64, mode = "zp", cycles = 3 },
+  { code = 0x74, mode = "zpx", cycles = 4 },
+  { code = 0x9C, mode = "abs", cycles = 4 },
+  { code = 0x9E, mode = "abx", cycles = 5 },
+]
+
+[[instruction]]
+name = "tsb"
+group = "new-instructions"
+title = "Tester et mettre des bits à 1"
+summary = "Met à 1 dans M les bits à 1 dans A ; Z indique si A & M valait 0."
+operation = "Z ← (A & M = 0) ; M ← M | A"
+flags = "-----*-"
+notes = [
+  "Z est calculé sur la valeur d'avant la modification. N et V ne changent pas, contrairement à BIT.",
+  "Lecture-modification-écriture : pratique pour mettre des bits d'un registre à 1 sans passer par A.",
+]
+opcodes = [
+  { code = 0x04, mode = "zp", cycles = 5 },
+  { code = 0x0C, mode = "abs", cycles = 6 },
+]
+
+[[instruction]]
+name = "trb"
+group = "new-instructions"
+title = "Tester et mettre des bits à 0"
+summary = "Met à 0 dans M les bits à 1 dans A ; Z indique si A & M valait 0."
+operation = "Z ← (A & M = 0) ; M ← M & ~A"
+flags = "-----*-"
+notes = [
+  "Z est calculé sur la valeur d'avant la modification. N et V ne changent pas, contrairement à BIT.",
+  "A donne le masque des bits à effacer : LDA #%00000100 / TRB $nn met le bit 2 à 0.",
+]
+opcodes = [
+  { code = 0x14, mode = "zp", cycles = 5 },
+  { code = 0x1C, mode = "abs", cycles = 6 },
+]
+
+[[instruction]]
+name = "stp"
+group = "new-instructions"
+title = "Arrêter le processeur"
+summary = "Arrête l'horloge jusqu'à une remise à zéro."
+operation = "arrêt jusqu'à RESET"
+flags = "-------"
+notes = [
+  "Seule une remise à zéro relance le processeur ; IRQ et NMI n'ont pas d'effet.",
+  "W65C02S de WDC seulement : sur les autres 65C02, $DB est un NOP.",
+]
+opcodes = [
+  { code = 0xDB, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "wai"
+group = "new-instructions"
+title = "Attendre une interruption"
+summary = "Attend une IRQ, une NMI ou une remise à zéro."
+operation = "attente d'IRQ, NMI ou RESET"
+flags = "-------"
+notes = [
+  "L'interruption est prise dès son arrivée, sans finir d'abord une instruction plus longue : le temps de réponse est fixe.",
+  "Si I=1, une IRQ n'appelle pas le gestionnaire : l'exécution reprend après WAI. Cela donne une attente rapide d'un signal.",
+  "W65C02S de WDC seulement : sur les autres 65C02, $CB est un NOP.",
+]
+opcodes = [
+  { code = 0xCB, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "rmb0"
+group = "bit-instructions"
+title = "Mettre à 0 le bit 0 de la mémoire"
+summary = "Met à 0 le bit 0 d'un octet de la page zéro."
+operation = "M0 ← 0"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #~(1<<0) / AND $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x07, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb1"
+group = "bit-instructions"
+title = "Mettre à 0 le bit 1 de la mémoire"
+summary = "Met à 0 le bit 1 d'un octet de la page zéro."
+operation = "M1 ← 0"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #~(1<<1) / AND $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x17, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb2"
+group = "bit-instructions"
+title = "Mettre à 0 le bit 2 de la mémoire"
+summary = "Met à 0 le bit 2 d'un octet de la page zéro."
+operation = "M2 ← 0"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #~(1<<2) / AND $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x27, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb3"
+group = "bit-instructions"
+title = "Mettre à 0 le bit 3 de la mémoire"
+summary = "Met à 0 le bit 3 d'un octet de la page zéro."
+operation = "M3 ← 0"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #~(1<<3) / AND $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x37, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb4"
+group = "bit-instructions"
+title = "Mettre à 0 le bit 4 de la mémoire"
+summary = "Met à 0 le bit 4 d'un octet de la page zéro."
+operation = "M4 ← 0"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #~(1<<4) / AND $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x47, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb5"
+group = "bit-instructions"
+title = "Mettre à 0 le bit 5 de la mémoire"
+summary = "Met à 0 le bit 5 d'un octet de la page zéro."
+operation = "M5 ← 0"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #~(1<<5) / AND $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x57, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb6"
+group = "bit-instructions"
+title = "Mettre à 0 le bit 6 de la mémoire"
+summary = "Met à 0 le bit 6 d'un octet de la page zéro."
+operation = "M6 ← 0"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #~(1<<6) / AND $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x67, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "rmb7"
+group = "bit-instructions"
+title = "Mettre à 0 le bit 7 de la mémoire"
+summary = "Met à 0 le bit 7 d'un octet de la page zéro."
+operation = "M7 ← 0"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #~(1<<7) / AND $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x77, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb0"
+group = "bit-instructions"
+title = "Mettre à 1 le bit 0 de la mémoire"
+summary = "Met à 1 le bit 0 d'un octet de la page zéro."
+operation = "M0 ← 1"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #(1<<0) / ORA $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x87, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb1"
+group = "bit-instructions"
+title = "Mettre à 1 le bit 1 de la mémoire"
+summary = "Met à 1 le bit 1 d'un octet de la page zéro."
+operation = "M1 ← 1"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #(1<<1) / ORA $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0x97, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb2"
+group = "bit-instructions"
+title = "Mettre à 1 le bit 2 de la mémoire"
+summary = "Met à 1 le bit 2 d'un octet de la page zéro."
+operation = "M2 ← 1"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #(1<<2) / ORA $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0xA7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb3"
+group = "bit-instructions"
+title = "Mettre à 1 le bit 3 de la mémoire"
+summary = "Met à 1 le bit 3 d'un octet de la page zéro."
+operation = "M3 ← 1"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #(1<<3) / ORA $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0xB7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb4"
+group = "bit-instructions"
+title = "Mettre à 1 le bit 4 de la mémoire"
+summary = "Met à 1 le bit 4 d'un octet de la page zéro."
+operation = "M4 ← 1"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #(1<<4) / ORA $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0xC7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb5"
+group = "bit-instructions"
+title = "Mettre à 1 le bit 5 de la mémoire"
+summary = "Met à 1 le bit 5 d'un octet de la page zéro."
+operation = "M5 ← 1"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #(1<<5) / ORA $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0xD7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb6"
+group = "bit-instructions"
+title = "Mettre à 1 le bit 6 de la mémoire"
+summary = "Met à 1 le bit 6 d'un octet de la page zéro."
+operation = "M6 ← 1"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #(1<<6) / ORA $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0xE7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "smb7"
+group = "bit-instructions"
+title = "Mettre à 1 le bit 7 de la mémoire"
+summary = "Met à 1 le bit 7 d'un octet de la page zéro."
+operation = "M7 ← 1"
+flags = "-------"
+notes = [
+  "Lecture-modification-écriture sur une adresse de la page zéro seulement ; aucun drapeau ne change.",
+  "Équivaut à LDA #(1<<7) / ORA $nn / STA $nn, sans toucher à A.",
+]
+opcodes = [
+  { code = 0xF7, mode = "zp", cycles = 5 },
+]
+
+[[instruction]]
+name = "bbr0"
+group = "bit-instructions"
+title = "Brancher si le bit 0 est à 0"
+summary = "Branche si le bit 0 d'un octet de la page zéro vaut 0."
+operation = "si M0 = 0 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbr0 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x0F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr1"
+group = "bit-instructions"
+title = "Brancher si le bit 1 est à 0"
+summary = "Branche si le bit 1 d'un octet de la page zéro vaut 0."
+operation = "si M1 = 0 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbr1 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x1F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr2"
+group = "bit-instructions"
+title = "Brancher si le bit 2 est à 0"
+summary = "Branche si le bit 2 d'un octet de la page zéro vaut 0."
+operation = "si M2 = 0 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbr2 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x2F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr3"
+group = "bit-instructions"
+title = "Brancher si le bit 3 est à 0"
+summary = "Branche si le bit 3 d'un octet de la page zéro vaut 0."
+operation = "si M3 = 0 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbr3 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x3F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr4"
+group = "bit-instructions"
+title = "Brancher si le bit 4 est à 0"
+summary = "Branche si le bit 4 d'un octet de la page zéro vaut 0."
+operation = "si M4 = 0 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbr4 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x4F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr5"
+group = "bit-instructions"
+title = "Brancher si le bit 5 est à 0"
+summary = "Branche si le bit 5 d'un octet de la page zéro vaut 0."
+operation = "si M5 = 0 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbr5 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x5F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr6"
+group = "bit-instructions"
+title = "Brancher si le bit 6 est à 0"
+summary = "Branche si le bit 6 d'un octet de la page zéro vaut 0."
+operation = "si M6 = 0 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbr6 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x6F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbr7"
+group = "bit-instructions"
+title = "Brancher si le bit 7 est à 0"
+summary = "Branche si le bit 7 d'un octet de la page zéro vaut 0."
+operation = "si M7 = 0 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbr7 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x7F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs0"
+group = "bit-instructions"
+title = "Brancher si le bit 0 est à 1"
+summary = "Branche si le bit 0 d'un octet de la page zéro vaut 1."
+operation = "si M0 = 1 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbs0 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x8F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs1"
+group = "bit-instructions"
+title = "Brancher si le bit 1 est à 1"
+summary = "Branche si le bit 1 d'un octet de la page zéro vaut 1."
+operation = "si M1 = 1 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbs1 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0x9F, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs2"
+group = "bit-instructions"
+title = "Brancher si le bit 2 est à 1"
+summary = "Branche si le bit 2 d'un octet de la page zéro vaut 1."
+operation = "si M2 = 1 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbs2 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0xAF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs3"
+group = "bit-instructions"
+title = "Brancher si le bit 3 est à 1"
+summary = "Branche si le bit 3 d'un octet de la page zéro vaut 1."
+operation = "si M3 = 1 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbs3 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0xBF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs4"
+group = "bit-instructions"
+title = "Brancher si le bit 4 est à 1"
+summary = "Branche si le bit 4 d'un octet de la page zéro vaut 1."
+operation = "si M4 = 1 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbs4 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0xCF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs5"
+group = "bit-instructions"
+title = "Brancher si le bit 5 est à 1"
+summary = "Branche si le bit 5 d'un octet de la page zéro vaut 1."
+operation = "si M5 = 1 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbs5 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0xDF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs6"
+group = "bit-instructions"
+title = "Brancher si le bit 6 est à 1"
+summary = "Branche si le bit 6 d'un octet de la page zéro vaut 1."
+operation = "si M6 = 1 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbs6 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0xEF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "bbs7"
+group = "bit-instructions"
+title = "Brancher si le bit 7 est à 1"
+summary = "Branche si le bit 7 d'un octet de la page zéro vaut 1."
+operation = "si M7 = 1 : PC ← PC + d"
+flags = "-------"
+notes = [
+  "S'écrit `bbs7 $nn,étiquette` : l'adresse en page zéro d'abord, puis la cible. Les trois octets sont l'opcode, l'adresse et le déplacement.",
+  "Le déplacement compte depuis la fin de l'instruction (3 octets) : la cible doit être entre 128 octets avant et 127 octets après.",
+  "Aucun drapeau ne change.",
+]
+opcodes = [
+  { code = 0xFF, mode = "zpr", cycles = 5, extra = "branch" },
+]
+
+[[instruction]]
+name = "adc"
+group = "extended-instructions"
+title = "Additionner avec retenue"
+summary = "Ajoute M et la retenue C à A."
+operation = "A ← A + M + C"
+flags = "**---**"
+notes = [
+  "Nouveau sur le 65C02 : le mode indirect page zéro `($nn)`, un pointeur sans index (5 cycles).",
+  "Il n'y a pas d'addition sans retenue : mettre C à 0 avec CLC avant la première addition.",
+  "Si D=1, le résultat est en décimal codé binaire (BCD) et, contrairement au 6510, N et Z suivent le résultat décimal (V n'a toujours pas de sens utile). Cela coûte un cycle de plus dans tous les modes.",
+]
+opcodes = [
+  { code = 0x69, mode = "imm", cycles = 2 },
+  { code = 0x65, mode = "zp", cycles = 3 },
+  { code = 0x75, mode = "zpx", cycles = 4 },
+  { code = 0x6D, mode = "abs", cycles = 4 },
+  { code = 0x7D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x79, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x61, mode = "izx", cycles = 6 },
+  { code = 0x71, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0x72, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "sbc"
+group = "extended-instructions"
+title = "Soustraire avec retenue"
+summary = "Retire M et l'inverse de C à A."
+operation = "A ← A − M − (1 − C)"
+flags = "**---**"
+notes = [
+  "Nouveau sur le 65C02 : le mode indirect page zéro `($nn)`, un pointeur sans index (5 cycles).",
+  "Mettre C à 1 avec SEC avant la première soustraction. Après, C=0 signale un emprunt.",
+  "Si D=1, le résultat est en décimal codé binaire (BCD) et, contrairement au 6510, N et Z suivent le résultat décimal (V n'a toujours pas de sens utile). Cela coûte un cycle de plus dans tous les modes.",
+]
+opcodes = [
+  { code = 0xE9, mode = "imm", cycles = 2 },
+  { code = 0xE5, mode = "zp", cycles = 3 },
+  { code = 0xF5, mode = "zpx", cycles = 4 },
+  { code = 0xED, mode = "abs", cycles = 4 },
+  { code = 0xFD, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0xF9, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xE1, mode = "izx", cycles = 6 },
+  { code = 0xF1, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0xF2, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "and"
+group = "extended-instructions"
+title = "ET logique"
+summary = "Garde dans A les bits à 1 dans A et dans M."
+operation = "A ← A & M"
+flags = "*----*-"
+notes = [
+  "Nouveau sur le 65C02 : le mode indirect page zéro `($nn)`, un pointeur sans index (5 cycles).",
+]
+opcodes = [
+  { code = 0x29, mode = "imm", cycles = 2 },
+  { code = 0x25, mode = "zp", cycles = 3 },
+  { code = 0x35, mode = "zpx", cycles = 4 },
+  { code = 0x2D, mode = "abs", cycles = 4 },
+  { code = 0x3D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x39, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x21, mode = "izx", cycles = 6 },
+  { code = 0x31, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0x32, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "ora"
+group = "extended-instructions"
+title = "OU logique"
+summary = "Met à 1 dans A les bits à 1 dans M."
+operation = "A ← A | M"
+flags = "*----*-"
+notes = [
+  "Nouveau sur le 65C02 : le mode indirect page zéro `($nn)`, un pointeur sans index (5 cycles).",
+]
+opcodes = [
+  { code = 0x09, mode = "imm", cycles = 2 },
+  { code = 0x05, mode = "zp", cycles = 3 },
+  { code = 0x15, mode = "zpx", cycles = 4 },
+  { code = 0x0D, mode = "abs", cycles = 4 },
+  { code = 0x1D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x19, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x01, mode = "izx", cycles = 6 },
+  { code = 0x11, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0x12, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "eor"
+group = "extended-instructions"
+title = "OU exclusif"
+summary = "Inverse dans A les bits à 1 dans M."
+operation = "A ← A ^ M"
+flags = "*----*-"
+notes = [
+  "Nouveau sur le 65C02 : le mode indirect page zéro `($nn)`, un pointeur sans index (5 cycles).",
+]
+opcodes = [
+  { code = 0x49, mode = "imm", cycles = 2 },
+  { code = 0x45, mode = "zp", cycles = 3 },
+  { code = 0x55, mode = "zpx", cycles = 4 },
+  { code = 0x4D, mode = "abs", cycles = 4 },
+  { code = 0x5D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x59, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x41, mode = "izx", cycles = 6 },
+  { code = 0x51, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0x52, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "cmp"
+group = "extended-instructions"
+title = "Comparer avec l'accumulateur"
+summary = "Calcule A − M sans garder le résultat."
+operation = "A − M"
+flags = "*----**"
+notes = [
+  "Nouveau sur le 65C02 : le mode indirect page zéro `($nn)`, un pointeur sans index (5 cycles).",
+  "C=1 si A ≥ M (non signé), Z=1 si A = M.",
+]
+opcodes = [
+  { code = 0xC9, mode = "imm", cycles = 2 },
+  { code = 0xC5, mode = "zp", cycles = 3 },
+  { code = 0xD5, mode = "zpx", cycles = 4 },
+  { code = 0xCD, mode = "abs", cycles = 4 },
+  { code = 0xDD, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0xD9, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xC1, mode = "izx", cycles = 6 },
+  { code = 0xD1, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0xD2, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "lda"
+group = "extended-instructions"
+title = "Charger l'accumulateur"
+summary = "Copie un octet dans A."
+operation = "A ← M"
+flags = "*----*-"
+notes = [
+  "Nouveau sur le 65C02 : le mode indirect page zéro `($nn)`, un pointeur sans index (5 cycles).",
+]
+opcodes = [
+  { code = 0xA9, mode = "imm", cycles = 2 },
+  { code = 0xA5, mode = "zp", cycles = 3 },
+  { code = 0xB5, mode = "zpx", cycles = 4 },
+  { code = 0xAD, mode = "abs", cycles = 4 },
+  { code = 0xBD, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0xB9, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xA1, mode = "izx", cycles = 6 },
+  { code = 0xB1, mode = "izy", cycles = 5, extra = "page" },
+  { code = 0xB2, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "sta"
+group = "extended-instructions"
+title = "Ranger l'accumulateur"
+summary = "Écrit A en mémoire."
+operation = "M ← A"
+flags = "-------"
+notes = [
+  "Nouveau sur le 65C02 : le mode indirect page zéro `($nn)`, un pointeur sans index (5 cycles).",
+  "Les écritures indexées prennent toujours le cycle en plus, qu'une page soit franchie ou non.",
+]
+opcodes = [
+  { code = 0x85, mode = "zp", cycles = 3 },
+  { code = 0x95, mode = "zpx", cycles = 4 },
+  { code = 0x8D, mode = "abs", cycles = 4 },
+  { code = 0x9D, mode = "abx", cycles = 5 },
+  { code = 0x99, mode = "aby", cycles = 5 },
+  { code = 0x81, mode = "izx", cycles = 6 },
+  { code = 0x91, mode = "izy", cycles = 6 },
+  { code = 0x92, mode = "zpi", cycles = 5 },
+]
+
+[[instruction]]
+name = "bit"
+group = "extended-instructions"
+title = "Tester des bits"
+summary = "Copie les bits 7 et 6 de M dans N et V ; Z indique si A & M vaut 0."
+operation = "N ← M7 ; V ← M6 ; Z ← (A & M = 0)"
+flags = "MM---*-"
+notes = [
+  "Nouveaux sur le 65C02 : les modes immédiat, page zéro,X et absolu,X.",
+  "En mode immédiat (`bit #$nn`), seul Z change : N et V sont conservés.",
+  "TSB et TRB testent de la même façon et modifient aussi la mémoire.",
+]
+opcodes = [
+  { code = 0x89, mode = "imm", cycles = 2 },
+  { code = 0x24, mode = "zp", cycles = 3 },
+  { code = 0x34, mode = "zpx", cycles = 4 },
+  { code = 0x2C, mode = "abs", cycles = 4 },
+  { code = 0x3C, mode = "abx", cycles = 4, extra = "page" },
+]
+
+[[instruction]]
+name = "inc"
+group = "extended-instructions"
+title = "Incrémenter"
+summary = "Ajoute 1 à A ou à un octet en mémoire."
+operation = "M ← M + 1 (ou A ← A + 1)"
+flags = "*----*-"
+notes = [
+  "Nouveau sur le 65C02 : le mode accumulateur, écrit `inc` seul.",
+  "Lecture-modification-écriture : contrairement au 6510, le 65C02 ne réécrit pas d'abord l'ancienne valeur ; il lit l'octet deux fois, puis écrit une seule fois la nouvelle. Un registre comme un acquittement d'interruption ne voit donc qu'une écriture.",
+  "C n'est pas modifié : tester Z pour détecter le passage de $FF à $00.",
+]
+opcodes = [
+  { code = 0x1A, mode = "acc", cycles = 2 },
+  { code = 0xE6, mode = "zp", cycles = 5 },
+  { code = 0xF6, mode = "zpx", cycles = 6 },
+  { code = 0xEE, mode = "abs", cycles = 6 },
+  { code = 0xFE, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "dec"
+group = "extended-instructions"
+title = "Décrémenter"
+summary = "Retire 1 à A ou à un octet en mémoire."
+operation = "M ← M − 1 (ou A ← A − 1)"
+flags = "*----*-"
+notes = [
+  "Nouveau sur le 65C02 : le mode accumulateur, écrit `dec` seul.",
+  "Lecture-modification-écriture : contrairement au 6510, le 65C02 ne réécrit pas d'abord l'ancienne valeur ; il lit l'octet deux fois, puis écrit une seule fois la nouvelle. Un registre comme un acquittement d'interruption ne voit donc qu'une écriture.",
+]
+opcodes = [
+  { code = 0x3A, mode = "acc", cycles = 2 },
+  { code = 0xC6, mode = "zp", cycles = 5 },
+  { code = 0xD6, mode = "zpx", cycles = 6 },
+  { code = 0xCE, mode = "abs", cycles = 6 },
+  { code = 0xDE, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "asl"
+group = "extended-instructions"
+title = "Décalage arithmétique à gauche"
+summary = "Décale vers la gauche ; le bit 7 sort dans C, un 0 entre."
+operation = "C ← [7..0] ← 0"
+flags = "*----**"
+notes = [
+  "Sur le 65C02, le mode absolu,X prend 6 cycles, 7 seulement si une page est franchie (toujours 7 sur le 6510).",
+  "Lecture-modification-écriture : contrairement au 6510, le 65C02 ne réécrit pas d'abord l'ancienne valeur ; il lit l'octet deux fois, puis écrit une seule fois la nouvelle. Un registre comme un acquittement d'interruption ne voit donc qu'une écriture.",
+]
+opcodes = [
+  { code = 0x0A, mode = "acc", cycles = 2 },
+  { code = 0x06, mode = "zp", cycles = 5 },
+  { code = 0x16, mode = "zpx", cycles = 6 },
+  { code = 0x0E, mode = "abs", cycles = 6 },
+  { code = 0x1E, mode = "abx", cycles = 6, extra = "page" },
+]
+
+[[instruction]]
+name = "rol"
+group = "extended-instructions"
+title = "Rotation à gauche"
+summary = "Décale vers la gauche à travers C : l'ancien C entre au bit 0."
+operation = "C ← [7..0] ← C"
+flags = "*----**"
+notes = [
+  "Sur le 65C02, le mode absolu,X prend 6 cycles, 7 seulement si une page est franchie (toujours 7 sur le 6510).",
+  "Lecture-modification-écriture : contrairement au 6510, le 65C02 ne réécrit pas d'abord l'ancienne valeur ; il lit l'octet deux fois, puis écrit une seule fois la nouvelle. Un registre comme un acquittement d'interruption ne voit donc qu'une écriture.",
+]
+opcodes = [
+  { code = 0x2A, mode = "acc", cycles = 2 },
+  { code = 0x26, mode = "zp", cycles = 5 },
+  { code = 0x36, mode = "zpx", cycles = 6 },
+  { code = 0x2E, mode = "abs", cycles = 6 },
+  { code = 0x3E, mode = "abx", cycles = 6, extra = "page" },
+]
+
+[[instruction]]
+name = "lsr"
+group = "extended-instructions"
+title = "Décalage logique à droite"
+summary = "Décale vers la droite ; le bit 0 sort dans C, un 0 entre."
+operation = "0 → [7..0] → C"
+flags = "0----**"
+notes = [
+  "Sur le 65C02, le mode absolu,X prend 6 cycles, 7 seulement si une page est franchie (toujours 7 sur le 6510).",
+  "Lecture-modification-écriture : contrairement au 6510, le 65C02 ne réécrit pas d'abord l'ancienne valeur ; il lit l'octet deux fois, puis écrit une seule fois la nouvelle. Un registre comme un acquittement d'interruption ne voit donc qu'une écriture.",
+]
+opcodes = [
+  { code = 0x4A, mode = "acc", cycles = 2 },
+  { code = 0x46, mode = "zp", cycles = 5 },
+  { code = 0x56, mode = "zpx", cycles = 6 },
+  { code = 0x4E, mode = "abs", cycles = 6 },
+  { code = 0x5E, mode = "abx", cycles = 6, extra = "page" },
+]
+
+[[instruction]]
+name = "ror"
+group = "extended-instructions"
+title = "Rotation à droite"
+summary = "Décale vers la droite à travers C : l'ancien C entre au bit 7."
+operation = "C → [7..0] → C"
+flags = "*----**"
+notes = [
+  "Sur le 65C02, le mode absolu,X prend 6 cycles, 7 seulement si une page est franchie (toujours 7 sur le 6510).",
+  "Lecture-modification-écriture : contrairement au 6510, le 65C02 ne réécrit pas d'abord l'ancienne valeur ; il lit l'octet deux fois, puis écrit une seule fois la nouvelle. Un registre comme un acquittement d'interruption ne voit donc qu'une écriture.",
+]
+opcodes = [
+  { code = 0x6A, mode = "acc", cycles = 2 },
+  { code = 0x66, mode = "zp", cycles = 5 },
+  { code = 0x76, mode = "zpx", cycles = 6 },
+  { code = 0x6E, mode = "abs", cycles = 6 },
+  { code = 0x7E, mode = "abx", cycles = 6, extra = "page" },
+]
+
+[[instruction]]
+name = "jmp"
+group = "extended-instructions"
+title = "Sauter"
+summary = "Continue l'exécution à une autre adresse."
+operation = "PC ← adresse"
+flags = "-------"
+notes = [
+  "Nouveau sur le 65C02 : le mode indirect absolu,X `jmp ($nnnn,X)` lit la cible dans une table d'adresses, X étant le décalage en octets (2 par entrée).",
+  "Le bogue du mode indirect du 6510 est corrigé : JMP ($xxFF) lit l'octet fort dans la page suivante. Cela coûte un cycle : 6 au lieu de 5.",
+]
+opcodes = [
+  { code = 0x4C, mode = "abs", cycles = 3 },
+  { code = 0x6C, mode = "ind", cycles = 6 },
+  { code = 0x7C, mode = "iax", cycles = 6 },
+]

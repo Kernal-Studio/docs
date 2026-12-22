@@ -1,0 +1,54 @@
+cpu = "dtv"
+
+[[group]]
+id = "dtv-additions"
+title = "Ajouts du DTV"
+text = "Instructions que le DTV ajoute sur des opcodes qui bloquent un 6510 (JAM). KickAss les accepte avec .cpu dtv. Toutes les autres instructions fonctionnent comme sur le 6510 : voir la [référence du 6510](6510#instructions). Les cycles indiqués sont ceux du mode normal, sans les modes de saut de cycles ou rafale du [contrôle du processeur](#cpu-control)."
+
+[[instruction]]
+name = "bra"
+group = "dtv-additions"
+title = "Brancher toujours"
+summary = "Branche sans condition."
+operation = "PC ← PC + d"
+flags = "-------"
+notes = [
+  "Le déplacement est signé sur un octet, comme pour les autres branches : la cible doit être entre 128 octets avant et 127 octets après l'instruction suivante. KickAss le calcule à partir de l'étiquette.",
+  "Plus court que JMP (2 octets au lieu de 3) et relogeable, mais de portée limitée.",
+]
+opcodes = [
+  { code = 0x12, mode = "rel", cycles = 3, extra = "page" },
+]
+
+[[instruction]]
+name = "sac"
+group = "dtv-additions"
+title = "Choisir l'accumulateur"
+summary = "Choisit les registres internes qui servent de A."
+operation = "destination de A ← R(n >> 4), source de A ← R(n & $0F)"
+flags = "-------"
+notes = [
+  "Le quartet haut de l'opérande est le registre écrit comme A, le quartet bas le registre lu comme A. Après `SAC #$21`, `CLC` et `ADC #$01` : R2 ← R1 + 1, soit X ← Y + 1.",
+  "`SAC #$00` rétablit l'accumulateur habituel (R0).",
+  "Associer A à R8 à R15 permet d'écrire les registres de contrôle du processeur et de la mémoire : voir [Registres internes](#registers).",
+  "Les interruptions ne sauvegardent pas l'association : les garder masquées tant qu'elle diffère de celle par défaut.",
+]
+opcodes = [
+  { code = 0x32, mode = "imm", cycles = 2 },
+]
+
+[[instruction]]
+name = "sir"
+group = "dtv-additions"
+title = "Choisir les registres d'index"
+summary = "Choisit les registres internes qui servent de Y et de X."
+operation = "Y ← R(n >> 4), X ← R(n & $0F)"
+flags = "-------"
+notes = [
+  "Le quartet haut de l'opérande est le registre utilisé comme Y, le quartet bas celui utilisé comme X, en lecture comme en écriture. Après `SIR #$21`, X et Y sont échangés : `LDX` agit sur R1 et `LDY` sur R2.",
+  "`SIR #$12` rétablit les registres habituels (Y = R1, X = R2).",
+  "Les interruptions ne sauvegardent pas l'association : les garder masquées tant qu'elle diffère de celle par défaut.",
+]
+opcodes = [
+  { code = 0x42, mode = "imm", cycles = 2 },
+]

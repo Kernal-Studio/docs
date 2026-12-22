@@ -1,0 +1,54 @@
+cpu = "dtv"
+
+[[group]]
+id = "dtv-additions"
+title = "DTV additions"
+text = "Instructions that the DTV adds on opcodes that stop a 6510 (JAM). KickAss accepts them with .cpu dtv. Every other instruction works as on the 6510: see the [6510 reference](6510#instructions). The cycles given are those of the normal mode, without the skip or burst modes of [CPU control](#cpu-control)."
+
+[[instruction]]
+name = "bra"
+group = "dtv-additions"
+title = "Branch always"
+summary = "Branches unconditionally."
+operation = "PC ← PC + d"
+flags = "-------"
+notes = [
+  "The offset is a signed byte, as for the other branches: the target must be between 128 bytes before and 127 bytes after the next instruction. KickAss computes it from the label.",
+  "Shorter than JMP (2 bytes instead of 3) and relocatable, but limited in range.",
+]
+opcodes = [
+  { code = 0x12, mode = "rel", cycles = 3, extra = "page" },
+]
+
+[[instruction]]
+name = "sac"
+group = "dtv-additions"
+title = "Set accumulator mapping"
+summary = "Chooses which internal registers act as A."
+operation = "A destination ← R(n >> 4), A source ← R(n & $0F)"
+flags = "-------"
+notes = [
+  "The high nibble of the operand is the register written as A, the low nibble the register read as A. After `SAC #$21`, `CLC` and `ADC #$01`: R2 ← R1 + 1, that is X ← Y + 1.",
+  "`SAC #$00` restores the usual accumulator (R0).",
+  "Mapping A onto R8 to R15 is how the CPU control and memory registers are written: see [Internal registers](#registers).",
+  "The mapping is not saved by interrupts: keep them disabled while it differs from the default.",
+]
+opcodes = [
+  { code = 0x32, mode = "imm", cycles = 2 },
+]
+
+[[instruction]]
+name = "sir"
+group = "dtv-additions"
+title = "Set index register mapping"
+summary = "Chooses which internal registers act as Y and X."
+operation = "Y ← R(n >> 4), X ← R(n & $0F)"
+flags = "-------"
+notes = [
+  "The high nibble of the operand is the register used as Y, the low nibble the register used as X, for reads and writes alike. After `SIR #$21`, X and Y are swapped: `LDX` acts on R1 and `LDY` on R2.",
+  "`SIR #$12` restores the usual registers (Y = R1, X = R2).",
+  "The mapping is not saved by interrupts: keep them disabled while it differs from the default.",
+]
+opcodes = [
+  { code = 0x42, mode = "imm", cycles = 2 },
+]

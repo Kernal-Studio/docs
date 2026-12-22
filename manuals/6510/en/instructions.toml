@@ -1,0 +1,1271 @@
+cpu = "6510"
+
+[[group]]
+id = "load-and-store"
+title = "Load and store"
+
+[[group]]
+id = "register-transfers"
+title = "Register transfers"
+
+[[group]]
+id = "stack"
+title = "Stack"
+
+[[group]]
+id = "arithmetic"
+title = "Arithmetic"
+
+[[group]]
+id = "increments-and-decrements"
+title = "Increments and decrements"
+
+[[group]]
+id = "logical-operations"
+title = "Logical operations"
+
+[[group]]
+id = "shifts-and-rotations"
+title = "Shifts and rotations"
+
+[[group]]
+id = "comparisons-and-tests"
+title = "Comparisons and tests"
+
+[[group]]
+id = "branches"
+title = "Branches"
+
+[[group]]
+id = "jumps-subroutines-and-interrupts"
+title = "Jumps, subroutines and interrupts"
+
+[[group]]
+id = "flags"
+title = "Flags"
+
+[[group]]
+id = "miscellaneous"
+title = "Miscellaneous"
+
+[[group]]
+id = "illegal-opcodes"
+title = "Illegal opcodes"
+text = "Opcodes that MOS did not document. Most are reliable on every C64 and are used in demos and games; those marked unstable depend on the chip. KickAss accepts them by default (.cpu _6502). The twelve JAM opcodes ($02, $12, $22, $32, $42, $52, $62, $72, $92, $B2, $D2, $F2) are not listed: they freeze the processor until a reset."
+
+[[instruction]]
+name = "lda"
+group = "load-and-store"
+title = "Load accumulator"
+summary = "Copies a byte into A."
+operation = "A ← M"
+flags = "*----*-"
+opcodes = [
+  { code = 0xA9, mode = "imm", cycles = 2 },
+  { code = 0xA5, mode = "zp", cycles = 3 },
+  { code = 0xB5, mode = "zpx", cycles = 4 },
+  { code = 0xAD, mode = "abs", cycles = 4 },
+  { code = 0xBD, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0xB9, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xA1, mode = "izx", cycles = 6 },
+  { code = 0xB1, mode = "izy", cycles = 5, extra = "page" },
+]
+
+[[instruction]]
+name = "ldx"
+group = "load-and-store"
+title = "Load X register"
+summary = "Copies a byte into X."
+operation = "X ← M"
+flags = "*----*-"
+opcodes = [
+  { code = 0xA2, mode = "imm", cycles = 2 },
+  { code = 0xA6, mode = "zp", cycles = 3 },
+  { code = 0xB6, mode = "zpy", cycles = 4 },
+  { code = 0xAE, mode = "abs", cycles = 4 },
+  { code = 0xBE, mode = "aby", cycles = 4, extra = "page" },
+]
+
+[[instruction]]
+name = "ldy"
+group = "load-and-store"
+title = "Load Y register"
+summary = "Copies a byte into Y."
+operation = "Y ← M"
+flags = "*----*-"
+opcodes = [
+  { code = 0xA0, mode = "imm", cycles = 2 },
+  { code = 0xA4, mode = "zp", cycles = 3 },
+  { code = 0xB4, mode = "zpx", cycles = 4 },
+  { code = 0xAC, mode = "abs", cycles = 4 },
+  { code = 0xBC, mode = "abx", cycles = 4, extra = "page" },
+]
+
+[[instruction]]
+name = "sta"
+group = "load-and-store"
+title = "Store accumulator"
+summary = "Writes A to memory."
+operation = "M ← A"
+flags = "-------"
+notes = [
+  "Indexed STA (absolute,X, absolute,Y, (zp),Y) always takes the page-crossing cycle: it does a dummy read at the uncorrected address.",
+]
+opcodes = [
+  { code = 0x85, mode = "zp", cycles = 3 },
+  { code = 0x95, mode = "zpx", cycles = 4 },
+  { code = 0x8D, mode = "abs", cycles = 4 },
+  { code = 0x9D, mode = "abx", cycles = 5 },
+  { code = 0x99, mode = "aby", cycles = 5 },
+  { code = 0x81, mode = "izx", cycles = 6 },
+  { code = 0x91, mode = "izy", cycles = 6 },
+]
+
+[[instruction]]
+name = "stx"
+group = "load-and-store"
+title = "Store X register"
+summary = "Writes X to memory."
+operation = "M ← X"
+flags = "-------"
+opcodes = [
+  { code = 0x86, mode = "zp", cycles = 3 },
+  { code = 0x96, mode = "zpy", cycles = 4 },
+  { code = 0x8E, mode = "abs", cycles = 4 },
+]
+
+[[instruction]]
+name = "sty"
+group = "load-and-store"
+title = "Store Y register"
+summary = "Writes Y to memory."
+operation = "M ← Y"
+flags = "-------"
+opcodes = [
+  { code = 0x84, mode = "zp", cycles = 3 },
+  { code = 0x94, mode = "zpx", cycles = 4 },
+  { code = 0x8C, mode = "abs", cycles = 4 },
+]
+
+[[instruction]]
+name = "tax"
+group = "register-transfers"
+title = "Transfer A to X"
+summary = "Copies A into X."
+operation = "X ← A"
+flags = "*----*-"
+opcodes = [
+  { code = 0xAA, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "tay"
+group = "register-transfers"
+title = "Transfer A to Y"
+summary = "Copies A into Y."
+operation = "Y ← A"
+flags = "*----*-"
+opcodes = [
+  { code = 0xA8, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "txa"
+group = "register-transfers"
+title = "Transfer X to A"
+summary = "Copies X into A."
+operation = "A ← X"
+flags = "*----*-"
+opcodes = [
+  { code = 0x8A, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "tya"
+group = "register-transfers"
+title = "Transfer Y to A"
+summary = "Copies Y into A."
+operation = "A ← Y"
+flags = "*----*-"
+opcodes = [
+  { code = 0x98, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "tsx"
+group = "register-transfers"
+title = "Transfer stack pointer to X"
+summary = "Copies S into X."
+operation = "X ← S"
+flags = "*----*-"
+opcodes = [
+  { code = 0xBA, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "txs"
+group = "register-transfers"
+title = "Transfer X to stack pointer"
+summary = "Copies X into S, without touching the flags."
+operation = "S ← X"
+flags = "-------"
+notes = [
+  "The stack is in page 1: S=$FF means $01FF. Programs often start with LDX #$FF / TXS.",
+]
+opcodes = [
+  { code = 0x9A, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "pha"
+group = "stack"
+title = "Push accumulator"
+summary = "Writes A to the stack."
+operation = "($0100+S) ← A ; S ← S−1"
+flags = "-------"
+opcodes = [
+  { code = 0x48, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "php"
+group = "stack"
+title = "Push flags"
+summary = "Writes the status register to the stack."
+operation = "($0100+S) ← P | $30 ; S ← S−1"
+flags = "-------"
+notes = [
+  "Bits 4 (B) and 5 are always 1 in the pushed byte.",
+]
+opcodes = [
+  { code = 0x08, mode = "imp", cycles = 3 },
+]
+
+[[instruction]]
+name = "pla"
+group = "stack"
+title = "Pull accumulator"
+summary = "Reads A from the stack."
+operation = "S ← S+1 ; A ← ($0100+S)"
+flags = "*----*-"
+opcodes = [
+  { code = 0x68, mode = "imp", cycles = 4 },
+]
+
+[[instruction]]
+name = "plp"
+group = "stack"
+title = "Pull flags"
+summary = "Reads the status register from the stack."
+operation = "S ← S+1 ; P ← ($0100+S)"
+flags = "**-****"
+notes = [
+  "Bits 4 and 5 of the pulled byte are ignored.",
+  "A change of I by PLP only takes effect after the next instruction: a pending IRQ can still get through right after.",
+]
+opcodes = [
+  { code = 0x28, mode = "imp", cycles = 4 },
+]
+
+[[instruction]]
+name = "adc"
+group = "arithmetic"
+title = "Add with carry"
+summary = "Adds M and the carry C to A."
+operation = "A ← A + M + C"
+flags = "**---**"
+notes = [
+  "There is no add without carry: clear C with CLC before the first addition.",
+  "V signals an overflow in signed arithmetic (−128 to 127).",
+  "If D=1, the computation is done in binary-coded decimal (BCD). On the 6510, only the result and C are reliable: N, V and Z come from the binary computation or an intermediate step, not from the decimal result.",
+]
+opcodes = [
+  { code = 0x69, mode = "imm", cycles = 2 },
+  { code = 0x65, mode = "zp", cycles = 3 },
+  { code = 0x75, mode = "zpx", cycles = 4 },
+  { code = 0x6D, mode = "abs", cycles = 4 },
+  { code = 0x7D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x79, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x61, mode = "izx", cycles = 6 },
+  { code = 0x71, mode = "izy", cycles = 5, extra = "page" },
+]
+
+[[instruction]]
+name = "sbc"
+group = "arithmetic"
+title = "Subtract with carry"
+summary = "Subtracts M and the inverse of C from A."
+operation = "A ← A − M − (1 − C)"
+flags = "**---**"
+notes = [
+  "C=1 means \"no borrow\": set C with SEC before the first subtraction.",
+  "After SBC, C=0 means the result went below zero.",
+  "If D=1, the computation is done in binary-coded decimal (BCD). On the 6510, only the result and C are reliable: N, V and Z come from the binary computation or an intermediate step, not from the decimal result.",
+]
+opcodes = [
+  { code = 0xE9, mode = "imm", cycles = 2 },
+  { code = 0xE5, mode = "zp", cycles = 3 },
+  { code = 0xF5, mode = "zpx", cycles = 4 },
+  { code = 0xED, mode = "abs", cycles = 4 },
+  { code = 0xFD, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0xF9, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xE1, mode = "izx", cycles = 6 },
+  { code = 0xF1, mode = "izy", cycles = 5, extra = "page" },
+]
+
+[[instruction]]
+name = "inc"
+group = "increments-and-decrements"
+title = "Increment memory"
+summary = "Adds 1 to a byte in memory."
+operation = "M ← M + 1"
+flags = "*----*-"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+  "C is not changed: test Z to detect the wrap from $FF to $00.",
+]
+opcodes = [
+  { code = 0xE6, mode = "zp", cycles = 5 },
+  { code = 0xF6, mode = "zpx", cycles = 6 },
+  { code = 0xEE, mode = "abs", cycles = 6 },
+  { code = 0xFE, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "dec"
+group = "increments-and-decrements"
+title = "Decrement memory"
+summary = "Subtracts 1 from a byte in memory."
+operation = "M ← M − 1"
+flags = "*----*-"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+]
+opcodes = [
+  { code = 0xC6, mode = "zp", cycles = 5 },
+  { code = 0xD6, mode = "zpx", cycles = 6 },
+  { code = 0xCE, mode = "abs", cycles = 6 },
+  { code = 0xDE, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "inx"
+group = "increments-and-decrements"
+title = "Increment X"
+summary = "Adds 1 to X."
+operation = "X ← X + 1"
+flags = "*----*-"
+opcodes = [
+  { code = 0xE8, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "iny"
+group = "increments-and-decrements"
+title = "Increment Y"
+summary = "Adds 1 to Y."
+operation = "Y ← Y + 1"
+flags = "*----*-"
+opcodes = [
+  { code = 0xC8, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "dex"
+group = "increments-and-decrements"
+title = "Decrement X"
+summary = "Subtracts 1 from X."
+operation = "X ← X − 1"
+flags = "*----*-"
+opcodes = [
+  { code = 0xCA, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "dey"
+group = "increments-and-decrements"
+title = "Decrement Y"
+summary = "Subtracts 1 from Y."
+operation = "Y ← Y − 1"
+flags = "*----*-"
+opcodes = [
+  { code = 0x88, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "and"
+group = "logical-operations"
+title = "Logical AND"
+summary = "Keeps in A the bits that are 1 in both A and M."
+operation = "A ← A & M"
+flags = "*----*-"
+opcodes = [
+  { code = 0x29, mode = "imm", cycles = 2 },
+  { code = 0x25, mode = "zp", cycles = 3 },
+  { code = 0x35, mode = "zpx", cycles = 4 },
+  { code = 0x2D, mode = "abs", cycles = 4 },
+  { code = 0x3D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x39, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x21, mode = "izx", cycles = 6 },
+  { code = 0x31, mode = "izy", cycles = 5, extra = "page" },
+]
+
+[[instruction]]
+name = "ora"
+group = "logical-operations"
+title = "Logical OR"
+summary = "Sets in A the bits that are 1 in M."
+operation = "A ← A | M"
+flags = "*----*-"
+opcodes = [
+  { code = 0x09, mode = "imm", cycles = 2 },
+  { code = 0x05, mode = "zp", cycles = 3 },
+  { code = 0x15, mode = "zpx", cycles = 4 },
+  { code = 0x0D, mode = "abs", cycles = 4 },
+  { code = 0x1D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x19, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x01, mode = "izx", cycles = 6 },
+  { code = 0x11, mode = "izy", cycles = 5, extra = "page" },
+]
+
+[[instruction]]
+name = "eor"
+group = "logical-operations"
+title = "Exclusive OR"
+summary = "Inverts in A the bits that are 1 in M."
+operation = "A ← A ^ M"
+flags = "*----*-"
+notes = [
+  "EOR #$FF inverts all the bits of A.",
+]
+opcodes = [
+  { code = 0x49, mode = "imm", cycles = 2 },
+  { code = 0x45, mode = "zp", cycles = 3 },
+  { code = 0x55, mode = "zpx", cycles = 4 },
+  { code = 0x4D, mode = "abs", cycles = 4 },
+  { code = 0x5D, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0x59, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0x41, mode = "izx", cycles = 6 },
+  { code = 0x51, mode = "izy", cycles = 5, extra = "page" },
+]
+
+[[instruction]]
+name = "asl"
+group = "shifts-and-rotations"
+title = "Arithmetic shift left"
+summary = "Shifts left; bit 7 goes out into C, a 0 comes in."
+operation = "C ← [7..0] ← 0"
+flags = "*----**"
+notes = [
+  "Multiplies by 2.",
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+]
+opcodes = [
+  { code = 0x0A, mode = "acc", cycles = 2 },
+  { code = 0x06, mode = "zp", cycles = 5 },
+  { code = 0x16, mode = "zpx", cycles = 6 },
+  { code = 0x0E, mode = "abs", cycles = 6 },
+  { code = 0x1E, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "lsr"
+group = "shifts-and-rotations"
+title = "Logical shift right"
+summary = "Shifts right; bit 0 goes out into C, a 0 comes in."
+operation = "0 → [7..0] → C"
+flags = "0----**"
+notes = [
+  "Divides by 2 (unsigned). N is always cleared.",
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+]
+opcodes = [
+  { code = 0x4A, mode = "acc", cycles = 2 },
+  { code = 0x46, mode = "zp", cycles = 5 },
+  { code = 0x56, mode = "zpx", cycles = 6 },
+  { code = 0x4E, mode = "abs", cycles = 6 },
+  { code = 0x5E, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "rol"
+group = "shifts-and-rotations"
+title = "Rotate left"
+summary = "Shifts left through C: the old C comes in at bit 0."
+operation = "C ← [7..0] ← C"
+flags = "*----**"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+]
+opcodes = [
+  { code = 0x2A, mode = "acc", cycles = 2 },
+  { code = 0x26, mode = "zp", cycles = 5 },
+  { code = 0x36, mode = "zpx", cycles = 6 },
+  { code = 0x2E, mode = "abs", cycles = 6 },
+  { code = 0x3E, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "ror"
+group = "shifts-and-rotations"
+title = "Rotate right"
+summary = "Shifts right through C: the old C comes in at bit 7."
+operation = "C → [7..0] → C"
+flags = "*----**"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+]
+opcodes = [
+  { code = 0x6A, mode = "acc", cycles = 2 },
+  { code = 0x66, mode = "zp", cycles = 5 },
+  { code = 0x76, mode = "zpx", cycles = 6 },
+  { code = 0x6E, mode = "abs", cycles = 6 },
+  { code = 0x7E, mode = "abx", cycles = 7 },
+]
+
+[[instruction]]
+name = "cmp"
+group = "comparisons-and-tests"
+title = "Compare with accumulator"
+summary = "Computes A − M without keeping the result."
+operation = "A − M"
+flags = "*----**"
+notes = [
+  "C=1 if A ≥ M (unsigned), Z=1 if A = M.",
+  "Follow with BCS/BCC (greater or equal / lower) or BEQ/BNE.",
+]
+opcodes = [
+  { code = 0xC9, mode = "imm", cycles = 2 },
+  { code = 0xC5, mode = "zp", cycles = 3 },
+  { code = 0xD5, mode = "zpx", cycles = 4 },
+  { code = 0xCD, mode = "abs", cycles = 4 },
+  { code = 0xDD, mode = "abx", cycles = 4, extra = "page" },
+  { code = 0xD9, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xC1, mode = "izx", cycles = 6 },
+  { code = 0xD1, mode = "izy", cycles = 5, extra = "page" },
+]
+
+[[instruction]]
+name = "cpx"
+group = "comparisons-and-tests"
+title = "Compare with X"
+summary = "Computes X − M without keeping the result."
+operation = "X − M"
+flags = "*----**"
+notes = [
+  "C=1 if X ≥ M (unsigned), Z=1 if X = M.",
+]
+opcodes = [
+  { code = 0xE0, mode = "imm", cycles = 2 },
+  { code = 0xE4, mode = "zp", cycles = 3 },
+  { code = 0xEC, mode = "abs", cycles = 4 },
+]
+
+[[instruction]]
+name = "cpy"
+group = "comparisons-and-tests"
+title = "Compare with Y"
+summary = "Computes Y − M without keeping the result."
+operation = "Y − M"
+flags = "*----**"
+notes = [
+  "C=1 if Y ≥ M (unsigned), Z=1 if Y = M.",
+]
+opcodes = [
+  { code = 0xC0, mode = "imm", cycles = 2 },
+  { code = 0xC4, mode = "zp", cycles = 3 },
+  { code = 0xCC, mode = "abs", cycles = 4 },
+]
+
+[[instruction]]
+name = "bit"
+group = "comparisons-and-tests"
+title = "Test bits"
+summary = "Copies bits 7 and 6 of M into N and V; Z tells whether A & M is 0."
+operation = "N ← M7 ; V ← M6 ; Z ← (A & M = 0)"
+flags = "MM---*-"
+notes = [
+  "Often used to test a register without changing A: BIT $D011 / BMI … tests bit 8 of the raster line.",
+  "Opcode $2C is also used to \"skip\" the next two bytes (a classic trick).",
+]
+opcodes = [
+  { code = 0x24, mode = "zp", cycles = 3 },
+  { code = 0x2C, mode = "abs", cycles = 4 },
+]
+
+[[instruction]]
+name = "bcc"
+group = "branches"
+title = "Branch if carry clear"
+summary = "Branches if C=0."
+operation = "if C = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "After a comparison: branches if lower (unsigned).",
+  "The offset is a signed byte: the target must be between 128 bytes before and 127 bytes after the next instruction. KickAss computes it from the label.",
+]
+opcodes = [
+  { code = 0x90, mode = "rel", cycles = 2, extra = "branch" },
+]
+
+[[instruction]]
+name = "bcs"
+group = "branches"
+title = "Branch if carry set"
+summary = "Branches if C=1."
+operation = "if C = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "After a comparison: branches if greater or equal (unsigned).",
+  "The offset is a signed byte: the target must be between 128 bytes before and 127 bytes after the next instruction. KickAss computes it from the label.",
+]
+opcodes = [
+  { code = 0xB0, mode = "rel", cycles = 2, extra = "branch" },
+]
+
+[[instruction]]
+name = "beq"
+group = "branches"
+title = "Branch if equal"
+summary = "Branches if Z=1."
+operation = "if Z = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "The offset is a signed byte: the target must be between 128 bytes before and 127 bytes after the next instruction. KickAss computes it from the label.",
+]
+opcodes = [
+  { code = 0xF0, mode = "rel", cycles = 2, extra = "branch" },
+]
+
+[[instruction]]
+name = "bne"
+group = "branches"
+title = "Branch if not equal"
+summary = "Branches if Z=0."
+operation = "if Z = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "The offset is a signed byte: the target must be between 128 bytes before and 127 bytes after the next instruction. KickAss computes it from the label.",
+]
+opcodes = [
+  { code = 0xD0, mode = "rel", cycles = 2, extra = "branch" },
+]
+
+[[instruction]]
+name = "bmi"
+group = "branches"
+title = "Branch if minus"
+summary = "Branches if N=1."
+operation = "if N = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "The offset is a signed byte: the target must be between 128 bytes before and 127 bytes after the next instruction. KickAss computes it from the label.",
+]
+opcodes = [
+  { code = 0x30, mode = "rel", cycles = 2, extra = "branch" },
+]
+
+[[instruction]]
+name = "bpl"
+group = "branches"
+title = "Branch if plus"
+summary = "Branches if N=0."
+operation = "if N = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "The offset is a signed byte: the target must be between 128 bytes before and 127 bytes after the next instruction. KickAss computes it from the label.",
+]
+opcodes = [
+  { code = 0x10, mode = "rel", cycles = 2, extra = "branch" },
+]
+
+[[instruction]]
+name = "bvc"
+group = "branches"
+title = "Branch if overflow clear"
+summary = "Branches if V=0."
+operation = "if V = 0: PC ← PC + d"
+flags = "-------"
+notes = [
+  "The offset is a signed byte: the target must be between 128 bytes before and 127 bytes after the next instruction. KickAss computes it from the label.",
+]
+opcodes = [
+  { code = 0x50, mode = "rel", cycles = 2, extra = "branch" },
+]
+
+[[instruction]]
+name = "bvs"
+group = "branches"
+title = "Branch if overflow set"
+summary = "Branches if V=1."
+operation = "if V = 1: PC ← PC + d"
+flags = "-------"
+notes = [
+  "The offset is a signed byte: the target must be between 128 bytes before and 127 bytes after the next instruction. KickAss computes it from the label.",
+]
+opcodes = [
+  { code = 0x70, mode = "rel", cycles = 2, extra = "branch" },
+]
+
+[[instruction]]
+name = "jmp"
+group = "jumps-subroutines-and-interrupts"
+title = "Jump"
+summary = "Continues execution at another address."
+operation = "PC ← address"
+flags = "-------"
+notes = [
+  "Indirect mode bug: JMP ($xxFF) reads the high byte at $xx00 instead of the next page.",
+  "To avoid it, never put a jump vector across a page boundary (low byte at an address $xxFF).",
+]
+opcodes = [
+  { code = 0x4C, mode = "abs", cycles = 3 },
+  { code = 0x6C, mode = "ind", cycles = 5 },
+]
+
+[[instruction]]
+name = "jsr"
+group = "jumps-subroutines-and-interrupts"
+title = "Jump to subroutine"
+summary = "Pushes the return address − 1, then jumps."
+operation = "push PC+2; PC ← address"
+flags = "-------"
+notes = [
+  "The pushed address is that of the last byte of the JSR: RTS adds 1 to it.",
+]
+opcodes = [
+  { code = 0x20, mode = "abs", cycles = 6 },
+]
+
+[[instruction]]
+name = "rts"
+group = "jumps-subroutines-and-interrupts"
+title = "Return from subroutine"
+summary = "Pulls the return address and adds 1 to it."
+operation = "PC ← pull + 1"
+flags = "-------"
+opcodes = [
+  { code = 0x60, mode = "imp", cycles = 6 },
+]
+
+[[instruction]]
+name = "rti"
+group = "jumps-subroutines-and-interrupts"
+title = "Return from interrupt"
+summary = "Pulls the flags, then the return address."
+operation = "P ← pull; PC ← pull"
+flags = "**-****"
+notes = [
+  "Unlike RTS, the pulled address is not increased by 1.",
+  "The new I takes effect at once (no delay as with PLP or CLI).",
+]
+opcodes = [
+  { code = 0x40, mode = "imp", cycles = 6 },
+]
+
+[[instruction]]
+name = "brk"
+group = "jumps-subroutines-and-interrupts"
+title = "Software interrupt"
+summary = "Pushes PC+2 and the flags (B=1), sets I and jumps through the vector at $FFFE."
+operation = "push PC+2, P|$30; I ← 1; PC ← ($FFFE)"
+flags = "----1--"
+notes = [
+  "BRK takes two bytes: the byte after it is skipped on return.",
+  "On the C64, the KERNAL sends BRK through the vector at $0316.",
+  "IRQ and BRK share the vector at $FFFE: the handler tells them apart by bit 4 (B) of the pushed flags. The KERNAL does this at $FF48.",
+  "If an NMI arrives while BRK is starting, it takes over: the processor jumps through $FFFA with B=1 in the pushed flags, and the BRK handler is not called. The 65C02 fixes this.",
+]
+opcodes = [
+  { code = 0x00, mode = "imp", cycles = 7 },
+]
+
+[[instruction]]
+name = "clc"
+group = "flags"
+title = "Clear carry"
+summary = "C ← 0."
+operation = "C ← 0"
+flags = "------0"
+notes = [
+  "Do this before an addition with ADC.",
+]
+opcodes = [
+  { code = 0x18, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "sec"
+group = "flags"
+title = "Set carry"
+summary = "C ← 1."
+operation = "C ← 1"
+flags = "------1"
+notes = [
+  "Do this before a subtraction with SBC.",
+]
+opcodes = [
+  { code = 0x38, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "cli"
+group = "flags"
+title = "Enable interrupts"
+summary = "I ← 0: IRQs are accepted."
+operation = "I ← 0"
+flags = "----0--"
+notes = [
+  "The effect is delayed by one instruction: a pending IRQ is served after the next instruction.",
+]
+opcodes = [
+  { code = 0x58, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "sei"
+group = "flags"
+title = "Disable interrupts"
+summary = "I ← 1: IRQs are ignored (not NMIs)."
+operation = "I ← 1"
+flags = "----1--"
+opcodes = [
+  { code = 0x78, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "cld"
+group = "flags"
+title = "Binary mode"
+summary = "D ← 0: ADC and SBC compute in binary."
+operation = "D ← 0"
+flags = "---0---"
+notes = [
+  "The value of D is undefined after power-on or reset: the KERNAL clears it with CLD in its reset routine.",
+]
+opcodes = [
+  { code = 0xD8, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "sed"
+group = "flags"
+title = "Decimal mode"
+summary = "D ← 1: ADC and SBC compute in BCD."
+operation = "D ← 1"
+flags = "---1---"
+notes = [
+  "The KERNAL does not clear D in its interrupt routines: remember CLD.",
+]
+opcodes = [
+  { code = 0xF8, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "clv"
+group = "flags"
+title = "Clear overflow"
+summary = "V ← 0."
+operation = "V ← 0"
+flags = "-0-----"
+notes = [
+  "There is no instruction to set V (the 6502 has an SO pin, not connected on the C64).",
+]
+opcodes = [
+  { code = 0xB8, mode = "imp", cycles = 2 },
+]
+
+[[instruction]]
+name = "nop"
+group = "miscellaneous"
+title = "No operation"
+summary = "Does nothing for 2 cycles."
+operation = "—"
+flags = "-------"
+notes = [
+  "The variants with an operand are illegal opcodes: they read the operand and do nothing with it (useful to adjust a delay).",
+]
+opcodes = [
+  { code = 0xEA, mode = "imp", cycles = 2 },
+  { code = 0x1A, mode = "imp", cycles = 2, illegal = true },
+  { code = 0x3A, mode = "imp", cycles = 2, illegal = true },
+  { code = 0x5A, mode = "imp", cycles = 2, illegal = true },
+  { code = 0x7A, mode = "imp", cycles = 2, illegal = true },
+  { code = 0xDA, mode = "imp", cycles = 2, illegal = true },
+  { code = 0xFA, mode = "imp", cycles = 2, illegal = true },
+  { code = 0x80, mode = "imm", cycles = 2, illegal = true },
+  { code = 0x82, mode = "imm", cycles = 2, illegal = true },
+  { code = 0x89, mode = "imm", cycles = 2, illegal = true },
+  { code = 0xC2, mode = "imm", cycles = 2, illegal = true },
+  { code = 0xE2, mode = "imm", cycles = 2, illegal = true },
+  { code = 0x04, mode = "zp", cycles = 3, illegal = true },
+  { code = 0x44, mode = "zp", cycles = 3, illegal = true },
+  { code = 0x64, mode = "zp", cycles = 3, illegal = true },
+  { code = 0x14, mode = "zpx", cycles = 4, illegal = true },
+  { code = 0x34, mode = "zpx", cycles = 4, illegal = true },
+  { code = 0x54, mode = "zpx", cycles = 4, illegal = true },
+  { code = 0x74, mode = "zpx", cycles = 4, illegal = true },
+  { code = 0xD4, mode = "zpx", cycles = 4, illegal = true },
+  { code = 0xF4, mode = "zpx", cycles = 4, illegal = true },
+  { code = 0x0C, mode = "abs", cycles = 4, illegal = true },
+  { code = 0x1C, mode = "abx", cycles = 4, extra = "page", illegal = true },
+  { code = 0x3C, mode = "abx", cycles = 4, extra = "page", illegal = true },
+  { code = 0x5C, mode = "abx", cycles = 4, extra = "page", illegal = true },
+  { code = 0x7C, mode = "abx", cycles = 4, extra = "page", illegal = true },
+  { code = 0xDC, mode = "abx", cycles = 4, extra = "page", illegal = true },
+  { code = 0xFC, mode = "abx", cycles = 4, extra = "page", illegal = true },
+]
+
+[[instruction]]
+name = "slo"
+group = "illegal-opcodes"
+title = "Shift left then OR"
+summary = "Does ASL on memory, then ORA with the result."
+operation = "M ← M << 1 ; A ← A | M"
+flags = "*----**"
+kind = "illegal"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+]
+opcodes = [
+  { code = 0x07, mode = "zp", cycles = 5 },
+  { code = 0x17, mode = "zpx", cycles = 6 },
+  { code = 0x0F, mode = "abs", cycles = 6 },
+  { code = 0x1F, mode = "abx", cycles = 7 },
+  { code = 0x1B, mode = "aby", cycles = 7 },
+  { code = 0x03, mode = "izx", cycles = 8 },
+  { code = 0x13, mode = "izy", cycles = 8 },
+]
+
+[[instruction]]
+name = "rla"
+group = "illegal-opcodes"
+title = "Rotate left then AND"
+summary = "Does ROL on memory, then AND with the result."
+operation = "M ← ROL M ; A ← A & M"
+flags = "*----**"
+kind = "illegal"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+]
+opcodes = [
+  { code = 0x27, mode = "zp", cycles = 5 },
+  { code = 0x37, mode = "zpx", cycles = 6 },
+  { code = 0x2F, mode = "abs", cycles = 6 },
+  { code = 0x3F, mode = "abx", cycles = 7 },
+  { code = 0x3B, mode = "aby", cycles = 7 },
+  { code = 0x23, mode = "izx", cycles = 8 },
+  { code = 0x33, mode = "izy", cycles = 8 },
+]
+
+[[instruction]]
+name = "sre"
+group = "illegal-opcodes"
+title = "Shift right then exclusive OR"
+summary = "Does LSR on memory, then EOR with the result."
+operation = "M ← M >> 1 ; A ← A ^ M"
+flags = "*----**"
+kind = "illegal"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+]
+opcodes = [
+  { code = 0x47, mode = "zp", cycles = 5 },
+  { code = 0x57, mode = "zpx", cycles = 6 },
+  { code = 0x4F, mode = "abs", cycles = 6 },
+  { code = 0x5F, mode = "abx", cycles = 7 },
+  { code = 0x5B, mode = "aby", cycles = 7 },
+  { code = 0x43, mode = "izx", cycles = 8 },
+  { code = 0x53, mode = "izy", cycles = 8 },
+]
+
+[[instruction]]
+name = "rra"
+group = "illegal-opcodes"
+title = "Rotate right then add"
+summary = "Does ROR on memory, then ADC with the result."
+operation = "M ← ROR M ; A ← A + M + C"
+flags = "**---**"
+kind = "illegal"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+  "If D=1, the computation is done in binary-coded decimal (BCD). On the 6510, only the result and C are reliable: N, V and Z come from the binary computation or an intermediate step, not from the decimal result.",
+]
+opcodes = [
+  { code = 0x67, mode = "zp", cycles = 5 },
+  { code = 0x77, mode = "zpx", cycles = 6 },
+  { code = 0x6F, mode = "abs", cycles = 6 },
+  { code = 0x7F, mode = "abx", cycles = 7 },
+  { code = 0x7B, mode = "aby", cycles = 7 },
+  { code = 0x63, mode = "izx", cycles = 8 },
+  { code = 0x73, mode = "izy", cycles = 8 },
+]
+
+[[instruction]]
+name = "sax"
+group = "illegal-opcodes"
+title = "Store A AND X"
+summary = "Writes A & X to memory."
+operation = "M ← A & X"
+flags = "-------"
+kind = "illegal"
+notes = [
+  "No flag changed.",
+  "Beware: in KickAss, axs means SBX ($CB), not SAX.",
+]
+opcodes = [
+  { code = 0x87, mode = "zp", cycles = 3 },
+  { code = 0x97, mode = "zpy", cycles = 4 },
+  { code = 0x8F, mode = "abs", cycles = 4 },
+  { code = 0x83, mode = "izx", cycles = 6 },
+]
+
+[[instruction]]
+name = "lax"
+aliases = ["lxa"]
+group = "illegal-opcodes"
+title = "Load A and X"
+summary = "Copies the same byte into A and X."
+operation = "A, X ← M"
+flags = "*----*-"
+kind = "illegal"
+notes = [
+  "The immediate form ($AB, also called LXA) is unstable.",
+  "Unstable: the result depends on an internal constant that varies with the chip and the temperature. Safe only with an operand of 0, or A=$FF.",
+]
+opcodes = [
+  { code = 0xAB, mode = "imm", cycles = 2 },
+  { code = 0xA7, mode = "zp", cycles = 3 },
+  { code = 0xB7, mode = "zpy", cycles = 4 },
+  { code = 0xAF, mode = "abs", cycles = 4 },
+  { code = 0xBF, mode = "aby", cycles = 4, extra = "page" },
+  { code = 0xA3, mode = "izx", cycles = 6 },
+  { code = 0xB3, mode = "izy", cycles = 5, extra = "page" },
+]
+
+[[instruction]]
+name = "dcp"
+aliases = ["dcm"]
+group = "illegal-opcodes"
+title = "Decrement then compare"
+summary = "Does DEC on memory, then CMP with the result."
+operation = "M ← M − 1 ; A − M"
+flags = "*----**"
+kind = "illegal"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+]
+opcodes = [
+  { code = 0xC7, mode = "zp", cycles = 5 },
+  { code = 0xD7, mode = "zpx", cycles = 6 },
+  { code = 0xCF, mode = "abs", cycles = 6 },
+  { code = 0xDF, mode = "abx", cycles = 7 },
+  { code = 0xDB, mode = "aby", cycles = 7 },
+  { code = 0xC3, mode = "izx", cycles = 8 },
+  { code = 0xD3, mode = "izy", cycles = 8 },
+]
+
+[[instruction]]
+name = "isc"
+aliases = ["ins", "isb"]
+group = "illegal-opcodes"
+title = "Increment then subtract"
+summary = "Does INC on memory, then SBC with the result."
+operation = "M ← M + 1 ; A ← A − M − (1 − C)"
+flags = "**---**"
+kind = "illegal"
+notes = [
+  "Read-modify-write: the 6510 first writes the old value back, then the new one. On an I/O register (for example $D019), this makes two writes.",
+  "If D=1, the computation is done in binary-coded decimal (BCD). On the 6510, only the result and C are reliable: N, V and Z come from the binary computation or an intermediate step, not from the decimal result.",
+]
+opcodes = [
+  { code = 0xE7, mode = "zp", cycles = 5 },
+  { code = 0xF7, mode = "zpx", cycles = 6 },
+  { code = 0xEF, mode = "abs", cycles = 6 },
+  { code = 0xFF, mode = "abx", cycles = 7 },
+  { code = 0xFB, mode = "aby", cycles = 7 },
+  { code = 0xE3, mode = "izx", cycles = 8 },
+  { code = 0xF3, mode = "izy", cycles = 8 },
+]
+
+[[instruction]]
+name = "anc"
+group = "illegal-opcodes"
+title = "AND then copy N to C"
+summary = "Does AND #immediate, then copies bit 7 of the result into C."
+operation = "A ← A & M ; C ← A7"
+flags = "*----**"
+kind = "illegal"
+notes = [
+  "anc2 is the same operation with opcode $2B.",
+]
+opcodes = [
+  { code = 0x0B, mode = "imm", cycles = 2 },
+]
+
+[[instruction]]
+name = "anc2"
+group = "illegal-opcodes"
+title = "AND then copy N to C (opcode $2B)"
+summary = "Like ANC, with the other opcode."
+operation = "A ← A & M ; C ← A7"
+flags = "*----**"
+kind = "illegal"
+opcodes = [
+  { code = 0x2B, mode = "imm", cycles = 2 },
+]
+
+[[instruction]]
+name = "alr"
+aliases = ["asr"]
+group = "illegal-opcodes"
+title = "AND then shift right"
+summary = "Does AND #immediate, then LSR on A."
+operation = "A ← (A & M) >> 1"
+flags = "0----**"
+kind = "illegal"
+notes = [
+  "N is always 0 afterwards, as after LSR.",
+]
+opcodes = [
+  { code = 0x4B, mode = "imm", cycles = 2 },
+]
+
+[[instruction]]
+name = "arr"
+group = "illegal-opcodes"
+title = "AND then rotate right"
+summary = "Does AND #immediate, then ROR on A; C and V come from bits 6 and 5 of the result."
+operation = "A ← ROR (A & M) ; C ← A6 ; V ← A6 ^ A5"
+flags = "**---**"
+kind = "illegal"
+notes = [
+  "In decimal mode, the result follows special rules.",
+]
+opcodes = [
+  { code = 0x6B, mode = "imm", cycles = 2 },
+]
+
+[[instruction]]
+name = "axs"
+aliases = ["sbx"]
+group = "illegal-opcodes"
+title = "Subtract from A AND X"
+summary = "Computes (A & X) − immediate, without carry, and puts the result into X."
+operation = "X ← (A & X) − M"
+flags = "*----**"
+kind = "illegal"
+notes = [
+  "C and Z as for CMP. Decimal mode has no effect.",
+  "Handy to move X by a fixed step: LDA #$FF / AXS #−8.",
+]
+opcodes = [
+  { code = 0xCB, mode = "imm", cycles = 2 },
+]
+
+[[instruction]]
+name = "sbc2"
+group = "illegal-opcodes"
+title = "Subtract with carry (opcode $EB)"
+summary = "Same as immediate SBC."
+operation = "A ← A − M − (1 − C)"
+flags = "**---**"
+kind = "illegal"
+notes = [
+  "If D=1, the computation is done in binary-coded decimal (BCD). On the 6510, only the result and C are reliable: N, V and Z come from the binary computation or an intermediate step, not from the decimal result.",
+]
+opcodes = [
+  { code = 0xEB, mode = "imm", cycles = 2 },
+]
+
+[[instruction]]
+name = "las"
+aliases = ["lae", "lds"]
+group = "illegal-opcodes"
+title = "Load A, X and S"
+summary = "Does M & S, then copies the result into A, X and S."
+operation = "A, X, S ← M & S"
+flags = "*----*-"
+kind = "illegal"
+opcodes = [
+  { code = 0xBB, mode = "aby", cycles = 4, extra = "page" },
+]
+
+[[instruction]]
+name = "xaa"
+aliases = ["ane"]
+group = "illegal-opcodes"
+title = "Transfer X then AND"
+summary = "Unpredictable result; roughly A ← X & immediate."
+operation = "A ← (A | magic) & X & M"
+flags = "*----*-"
+kind = "unstable"
+notes = [
+  "Unstable: the result depends on an internal constant that varies with the chip and the temperature. Safe only with an operand of 0, or A=$FF.",
+]
+opcodes = [
+  { code = 0x8B, mode = "imm", cycles = 2 },
+]
+
+[[instruction]]
+name = "ahx"
+aliases = ["sha"]
+group = "illegal-opcodes"
+title = "Store A AND X AND (H+1)"
+summary = "Writes A & X & (high byte of the address + 1)."
+operation = "M ← A & X & (H + 1)"
+flags = "-------"
+kind = "unstable"
+notes = [
+  "Unstable: the high byte of the address + 1 takes part in the AND; if indexing crosses a page, the written address itself may change. A VIC DMA during the instruction also changes the result.",
+]
+opcodes = [
+  { code = 0x9F, mode = "aby", cycles = 5 },
+  { code = 0x93, mode = "izy", cycles = 6 },
+]
+
+[[instruction]]
+name = "shx"
+group = "illegal-opcodes"
+title = "Store X AND (H+1)"
+summary = "Writes X & (high byte of the address + 1)."
+operation = "M ← X & (H + 1)"
+flags = "-------"
+kind = "unstable"
+notes = [
+  "Unstable: the high byte of the address + 1 takes part in the AND; if indexing crosses a page, the written address itself may change. A VIC DMA during the instruction also changes the result.",
+]
+opcodes = [
+  { code = 0x9E, mode = "aby", cycles = 5 },
+]
+
+[[instruction]]
+name = "shy"
+group = "illegal-opcodes"
+title = "Store Y AND (H+1)"
+summary = "Writes Y & (high byte of the address + 1)."
+operation = "M ← Y & (H + 1)"
+flags = "-------"
+kind = "unstable"
+notes = [
+  "Unstable: the high byte of the address + 1 takes part in the AND; if indexing crosses a page, the written address itself may change. A VIC DMA during the instruction also changes the result.",
+]
+opcodes = [
+  { code = 0x9C, mode = "abx", cycles = 5 },
+]
+
+[[instruction]]
+name = "tas"
+aliases = ["shs"]
+group = "illegal-opcodes"
+title = "Put A AND X in S, then store"
+summary = "S ← A & X, then writes S & (high byte of the address + 1)."
+operation = "S ← A & X ; M ← S & (H + 1)"
+flags = "-------"
+kind = "unstable"
+notes = [
+  "Unstable: the high byte of the address + 1 takes part in the AND; if indexing crosses a page, the written address itself may change. A VIC DMA during the instruction also changes the result.",
+]
+opcodes = [
+  { code = 0x9B, mode = "aby", cycles = 5 },
+]

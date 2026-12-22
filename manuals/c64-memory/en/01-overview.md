@@ -26,9 +26,26 @@ The table shows the default layout, as seen just after power-on (processor port 
 
 The first page (`$0000-$00FF`) is the **zero page**: the 6510 reaches it with shorter and faster instructions, and only there can it use indirect addressing through a pointer `($nn),Y`. BASIC and the KERNAL use almost all of it. The bytes `$FB-$FE` are left unused by the system and are the usual place for the pointers of a machine language program; many more become available when BASIC is not used.
 
-Page 1 (`$0100-$01FF`) is the hardware stack: `JSR`, `PHA` and interrupts push there, from `$01FF` downwards.
+Page 1 (`$0100-$01FF`) is the hardware stack: `JSR`, `PHA` and interrupts push there, from `$01FF` downwards. Its bottom part doubles as work space, since the stack seldom grows that deep: BASIC turns numbers into text at `$00FF-$010A`, and the tape routines log read errors at `$0100-$013E`.
 
 Pages 2 and 3 hold the BASIC input buffer, the tables of open files, the keyboard buffer, editor variables, and from `$0300` a table of **RAM vectors**. The KERNAL and BASIC jump through these vectors for interrupts and for the main I/O routines, so a program can redirect them, for example the IRQ vector `$0314-$0315`. The KERNAL routine `RESTOR` (`$FF8A`) puts back the default values.
+
+## Free memory {#free-memory}
+
+Besides the 4 KB at `$C000-$CFFF`, a few places of the low memory are never touched by BASIC or the KERNAL:
+
+| Addresses | Size | Note |
+|---|---|---|
+| `$0002` | 1 byte | Unused zero page byte |
+| `$FB-$FE` | 4 bytes | Free zero page bytes, for two pointers |
+| `$02A7-$02FF` | 89 bytes | Unused system bytes |
+| `$0313` | 1 byte | Unused byte between the USR vector and the IRQ vector |
+| `$0334-$033B` | 8 bytes | Unused bytes after the RAM vectors |
+| `$033C-$03FB` | 192 bytes | Cassette buffer: free as long as no tape operation runs |
+| `$03FC-$03FF` | 4 bytes | Unused bytes after the cassette buffer |
+| `$07E8-$07F7` | 16 bytes | Between the default screen and the sprite pointers |
+
+A program that does not return to BASIC can also use most of the BASIC work bytes of the zero page (`$03-$8F`); the KERNAL bytes (`$90-$FA`) stay in use as long as its interrupt handler or I/O routines run. Opening an RS-232 file takes 512 bytes from the top of BASIC memory for its buffers.
 
 ## BASIC memory {#basic-memory}
 

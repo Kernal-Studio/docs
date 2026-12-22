@@ -1,0 +1,6 @@
+id = "cia"
+credit = { en = "Written for Kernal Studio.", fr = "Écrit pour Kernal Studio." }
+
+[title]
+en = "CIA 6526 interface chips"
+fr = "Circuits d’interface CIA 6526"

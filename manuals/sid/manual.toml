@@ -1,0 +1,6 @@
+id = "sid"
+credit = { en = "Written for Kernal Studio.", fr = "Écrit pour Kernal Studio." }
+
+[title]
+en = "SID sound chip"
+fr = "Circuit sonore SID"

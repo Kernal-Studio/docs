@@ -26,9 +26,26 @@ Le tableau montre la disposition par défaut, telle qu’elle se présente à la
 
 La première page (`$0000-$00FF`) est la **page zéro** : le 6510 y accède avec des instructions plus courtes et plus rapides, et c’est seulement là qu’il peut utiliser l’adressage indirect par un pointeur `($nn),Y`. Le BASIC et le KERNAL l’occupent presque entièrement. Les octets `$FB-$FE` ne sont pas utilisés par le système et accueillent d’habitude les pointeurs d’un programme en langage machine ; bien d’autres se libèrent quand le BASIC n’est pas utilisé.
 
-La page 1 (`$0100-$01FF`) est la pile matérielle : `JSR`, `PHA` et les interruptions y empilent, à partir de `$01FF` en descendant.
+La page 1 (`$0100-$01FF`) est la pile matérielle : `JSR`, `PHA` et les interruptions y empilent, à partir de `$01FF` en descendant. Son bas sert aussi d’espace de travail, la pile descendant rarement aussi loin : le BASIC y convertit les nombres en texte (`$00FF-$010A`), et les routines de la cassette y notent les erreurs de lecture (`$0100-$013E`).
 
 Les pages 2 et 3 contiennent le tampon de saisie du BASIC, les tables des fichiers ouverts, le tampon clavier, des variables de l’éditeur d’écran et, à partir de `$0300`, une table de **vecteurs en RAM**. Le KERNAL et le BASIC sautent par ces vecteurs pour les interruptions et les principales routines d’entrée-sortie : un programme peut donc les détourner, par exemple le vecteur d’IRQ `$0314-$0315`. La routine KERNAL `RESTOR` (`$FF8A`) rétablit les valeurs par défaut.
+
+## Mémoire libre {#free-memory}
+
+Outre les 4 Ko de `$C000-$CFFF`, quelques endroits de la mémoire basse ne sont jamais touchés par le BASIC ni par le KERNAL :
+
+| Adresses | Taille | Remarque |
+|---|---|---|
+| `$0002` | 1 octet | Octet inutilisé de la page zéro |
+| `$FB-$FE` | 4 octets | Octets libres de la page zéro, pour deux pointeurs |
+| `$02A7-$02FF` | 89 octets | Octets système inutilisés |
+| `$0313` | 1 octet | Octet inutilisé entre le vecteur USR et le vecteur IRQ |
+| `$0334-$033B` | 8 octets | Octets inutilisés après les vecteurs en RAM |
+| `$033C-$03FB` | 192 octets | Tampon cassette : libre tant qu’aucune opération sur cassette n’a lieu |
+| `$03FC-$03FF` | 4 octets | Octets inutilisés après le tampon cassette |
+| `$07E8-$07F7` | 16 octets | Entre l’écran par défaut et les pointeurs de sprites |
+
+Un programme qui ne revient pas au BASIC peut aussi prendre la plupart des octets de travail du BASIC en page zéro (`$03-$8F`) ; ceux du KERNAL (`$90-$FA`) restent occupés tant que sa routine d’interruption ou ses routines d’entrée-sortie tournent. L’ouverture d’un fichier RS-232 prend 512 octets en haut de la mémoire BASIC pour ses tampons.
 
 ## Mémoire du BASIC {#basic-memory}
 
