@@ -175,6 +175,22 @@ The IDE defines `PAL` or `NTSC` at each build, according to the standard of the 
 
 KickAss receives the same symbol (`-define PAL` or `-define NTSC`), so a source gives the same program with both assemblers.
 
+### The machine {#machine-symbols}
+
+The IDE also defines the machine of the project: `C64`, `C128`, `C16` or `PLUS4`. For the C16 and the Plus/4 it adds `TED`, since most programs run on both:
+
+```asm
+#if TED
+        lda #$71
+        sta $ff19               // border of the TED
+#else
+        lda #1
+        sta $d020               // border of the VIC-II
+#endif
+```
+
+KickAss receives the same symbols.
+
 ## #define, #undef {#define}
 
 ```asm

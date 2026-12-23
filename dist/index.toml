@@ -167,18 +167,18 @@ file = "kernalkompiler.en.ksdoc"
 id = "kernalkompiler"
 lang = "en"
 title = "KernalKompiler"
-version = "1.0.0"
-size = 11566
-sha256 = "4b86618e9fc36d2257bb2a8ff985a2994315d3d70da1f684380aba628c6f980d"
+version = "1.1.0"
+size = 11717
+sha256 = "1da126de0ccfffdfc9bb287ad8a5cce566657567203ac2c58bac6478ca68bf1b"
 
 [[pack]]
 file = "kernalkompiler.fr.ksdoc"
 id = "kernalkompiler"
 lang = "fr"
 title = "KernalKompiler"
-version = "1.0.0"
-size = 12319
-sha256 = "86d58464cff192971e183308c41463d1431d0541c4b63ba4488555b1061e3791"
+version = "1.1.0"
+size = 12473
+sha256 = "39823634c208dfa5dcaf796178bc074c27b62fa982f41a8728c34cdd5205ee4d"
 
 [[pack]]
 file = "kickass-directives.en.ksdoc"

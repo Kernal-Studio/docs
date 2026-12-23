@@ -1,0 +1,375 @@
+language = "basic-3.5"
+
+[[keyword]]
+name = "RGR"
+token = 0xCC
+syntax = "RGR(0)"
+summary = "Current graphic mode, 0 to 4."
+description = "Returns the mode chosen by the last [GRAPHIC](#graphic). The argument is a dummy value."
+
+[[keyword]]
+name = "RCLR"
+token = 0xCD
+syntax = "RCLR(source)"
+summary = "Colour currently given to a colour source."
+description = "Returns the colour (1 to 16) last set for the source with [COLOR](#color): 0 background, 1 foreground, 2 and 3 multicolours, 4 border. [RLUM](#rlum) gives its luminance."
+
+[[keyword]]
+name = "RLUM"
+token = 0xCE
+syntax = "RLUM(source)"
+summary = "Luminance currently given to a colour source, 0 to 7."
+description = "The sources are those of [COLOR](#color). [RCLR](#rclr) gives the colour."
+
+[[keyword]]
+name = "JOY"
+token = 0xCF
+syntax = "JOY(port)"
+summary = "Direction and fire button of a joystick."
+description = """Port 1 or 2. Returns 0 when centred, 1 to 8 for the eight directions clockwise from up, plus 128 when fire is pressed.
+
+```basic-3.5
+10 J=JOY(2):IF J AND 128 THEN PRINT "FIRE"
+```"""
+
+[[keyword]]
+name = "RDOT"
+token = 0xD0
+syntax = "RDOT(n)"
+summary = "Position or colour source of the pixel cursor."
+description = "n = 0 gives the x coordinate, 1 the y coordinate, 2 the colour source of the pixel under the cursor."
+
+[[keyword]]
+name = "DEC"
+token = 0xD1
+syntax = "DEC(hex$)"
+summary = "Value of a hexadecimal string."
+description = "`DEC(\"C000\")` is 49152. The string holds at most four hexadecimal digits. The reverse is [HEX$](#hex)."
+
+[[keyword]]
+name = "HEX$"
+token = 0xD2
+syntax = "HEX$(n)"
+summary = "Four-digit hexadecimal string of a number from 0 to 65535."
+description = "`HEX$(49152)` is `\"C000\"`. The reverse is [DEC](#dec)."
+
+[[keyword]]
+name = "ERR$"
+token = 0xD3
+syntax = "ERR$(n)"
+summary = "Text of the error message number n."
+description = "Used with the variables `ER` (number of the last error) and `EL` (its line) in an error handler set by [TRAP](#trap): `PRINT ERR$(ER)`."
+
+[[keyword]]
+name = "INSTR"
+token = 0xD4
+syntax = "INSTR(string$, searched$ [, start])"
+summary = "Position of a string inside another one."
+description = "Returns the position (from 1) of the first occurrence of `searched$` from position `start` (1 by default), or 0 if it is not there."
+
+[[keyword]]
+name = "ELSE"
+token = 0xD5
+syntax = "IF condition THEN statements : ELSE statements"
+summary = "What an IF does when its condition is false."
+description = """The ELSE part must be on the same line as the IF; BASIC 3.5 has no block over several lines.
+
+```basic-3.5
+10 IF X>0 THEN PRINT "POSITIVE":ELSE PRINT "NOT POSITIVE"
+```"""
+
+[[keyword]]
+name = "RESUME"
+token = 0xD6
+syntax = "RESUME [line | NEXT]"
+summary = "Ends an error handler and goes on with the program."
+description = "Without argument, runs again the statement that failed; `RESUME NEXT` goes on after it; `RESUME line` goes to that line. Only in a handler set by [TRAP](#trap)."
+
+[[keyword]]
+name = "TRAP"
+token = 0xD7
+syntax = "TRAP [line]"
+summary = "Sends errors to a line of the program instead of stopping."
+description = "After `TRAP 1000`, an error jumps to line 1000 with `ER`, `EL` and [ERR$](#err) describing it; [RESUME](#resume) goes back. `TRAP` without a line turns the handler off. RUN/STOP is trapped too."
+
+[[keyword]]
+name = "TRON"
+token = 0xD8
+syntax = "TRON"
+summary = "Turns tracing on: the number of each line run is printed."
+description = "Numbers appear between brackets as the program runs. [TROFF](#troff) turns it off."
+
+[[keyword]]
+name = "TROFF"
+token = 0xD9
+syntax = "TROFF"
+summary = "Turns tracing off."
+description = "Stops what [TRON](#tron) started."
+
+[[keyword]]
+name = "SOUND"
+token = 0xDA
+syntax = "SOUND voice, frequency, duration"
+summary = "Plays a sound on one of the two voices of the TED."
+description = """Voice 1 or 2 plays a square wave, voice 3 is the noise of voice 2. The frequency is the value of the TED register, 0 to 1023: the higher, the higher the note. The duration is in sixtieths of a second. The program goes on while the sound plays; a new SOUND on the same voice waits for the end of the one before. See [Sound](#ted-sound) for the frequency in hertz.
+
+```basic-3.5
+10 VOL 8:SOUND 1,800,60
+```"""
+
+[[keyword]]
+name = "VOL"
+token = 0xDB
+syntax = "VOL level"
+summary = "Sets the volume of the TED, 0 to 8."
+description = "Applies to both voices of [SOUND](#sound). 0 is silent."
+
+[[keyword]]
+name = "AUTO"
+token = 0xDC
+syntax = "AUTO [step]"
+summary = "Numbers the program lines automatically while typing."
+description = "After a numbered line is entered, the next number (that number plus the step) is written for the next line. `AUTO` alone turns it off."
+
+[[keyword]]
+name = "PUDEF"
+token = 0xDD
+syntax = "PUDEF \"characters\""
+summary = "Changes the fill, separator, decimal point and currency characters of PRINT USING."
+description = "Up to four characters, in this order: filler (space), thousands separator (comma), decimal point (full stop), currency sign (dollar). See [USING](#using)."
+
+[[keyword]]
+name = "GRAPHIC"
+token = 0xDE
+syntax = "GRAPHIC mode [, clear] | GRAPHIC CLR"
+summary = "Chooses the screen mode and reserves the bitmap."
+description = "Modes: 0 text, 1 high-resolution bitmap, 2 bitmap with five lines of text at the bottom, 3 multicolour bitmap, 4 multicolour with text. A clear value of 1 clears the bitmap. The first bitmap mode reserves 10 KB at $1800-$3FFF for the colours and the bitmap, which moves the start of BASIC programs from $1001 to $4001, even after a return to mode 0. `GRAPHIC CLR` gives that memory back. On a C16 little room is then left for the program."
+
+[[keyword]]
+name = "PAINT"
+token = 0xDF
+syntax = "PAINT [source], x, y [, mode]"
+summary = "Fills an area of the bitmap from a point."
+description = "Fills with the colour source until it meets a border; mode 1 stops on any colour other than the background."
+
+[[keyword]]
+name = "CHAR"
+token = 0xE0
+syntax = "CHAR [source], column, row, text$ [, reverse]"
+summary = "Writes text at a character position, on the bitmap or the text screen."
+description = "Column and row count in characters. A reverse value of 1 writes in reverse video."
+
+[[keyword]]
+name = "BOX"
+token = 0xE1
+syntax = "BOX [source], x1, y1 [, x2, y2] [, angle] [, fill]"
+summary = "Draws a rectangle, possibly rotated and filled."
+description = "Corners (x1,y1) and (x2,y2); the angle in degrees turns it about its centre; fill = 1 paints the inside."
+
+[[keyword]]
+name = "CIRCLE"
+token = 0xE2
+syntax = "CIRCLE [source], x, y, xr [, yr] [, start, end] [, angle] [, increment]"
+summary = "Draws a circle, an ellipse, an arc or a polygon."
+description = "Centre (x,y), radii xr and yr; start and end angles give an arc; a large increment (in degrees between the points) gives a polygon: 120 a triangle."
+
+[[keyword]]
+name = "GSHAPE"
+token = 0xE3
+syntax = "GSHAPE shape$ [, x, y] [, mode]"
+summary = "Draws a shape saved by SSHAPE."
+description = "Mode 0 copies the shape, 1 inverts it, 2 ORs, 3 ANDs, 4 exclusive-ORs it with what is on the screen."
+
+[[keyword]]
+name = "SSHAPE"
+token = 0xE4
+syntax = "SSHAPE shape$, x1, y1 [, x2, y2]"
+summary = "Saves an area of the bitmap in a string."
+description = "The string, at most 255 bytes, is drawn back with [GSHAPE](#gshape)."
+
+[[keyword]]
+name = "DRAW"
+token = 0xE5
+syntax = "DRAW [source] [, x1, y1] [TO x2, y2 …]"
+summary = "Draws a point or lines."
+description = "`DRAW 1,10,10 TO 100,10 TO 100,100` draws two connected lines. Source 0 erases."
+
+[[keyword]]
+name = "LOCATE"
+token = 0xE6
+syntax = "LOCATE x, y"
+summary = "Moves the pixel cursor without drawing."
+description = "Graphic statements that omit their start point begin there. [RDOT](#rdot) reads it back."
+
+[[keyword]]
+name = "COLOR"
+token = 0xE7
+syntax = "COLOR source, colour [, luminance]"
+summary = "Gives a colour (1 to 16) and a luminance (0 to 7) to a colour source."
+description = "Sources: 0 background, 1 foreground (text and bitmap), 2 and 3 multicolours, 4 border. Colours count from 1 (black), one more than the hue numbers of the TED; luminance 0 is the darkest, 7 the brightest, and is 0 when left out. See [Colours](#ted-colours)."
+
+[[keyword]]
+name = "SCNCLR"
+token = 0xE8
+syntax = "SCNCLR"
+summary = "Clears the screen in use."
+description = "The text screen, or the bitmap in a [GRAPHIC](#graphic) mode."
+
+[[keyword]]
+name = "SCALE"
+token = 0xE9
+syntax = "SCALE on"
+summary = "Scales the coordinates of the graphic statements."
+description = "With 1, coordinates go from 0 to 1023 on both axes, whatever the mode; 0 returns to pixels (320 × 200, or 160 × 200 in multicolour)."
+
+[[keyword]]
+name = "HELP"
+token = 0xEA
+syntax = "HELP"
+summary = "Lists the line of the last error and highlights where it happened."
+description = "The HELP key types it."
+
+[[keyword]]
+name = "DO"
+token = 0xEB
+syntax = "DO [UNTIL condition | WHILE condition]"
+summary = "Starts a loop closed by LOOP."
+description = """The loop runs while the WHILE condition is true, or until the UNTIL condition becomes true; the test can be on [DO](#do), on [LOOP](#loop) or on neither (endless loop left by [EXIT](#exit)).
+
+```basic-3.5
+10 DO UNTIL I=10:I=I+1:PRINT I:LOOP
+```"""
+
+[[keyword]]
+name = "LOOP"
+token = 0xEC
+syntax = "LOOP [UNTIL condition | WHILE condition]"
+summary = "Closes a DO loop."
+description = "A condition on LOOP is tested after the body, which then always runs once. See [DO](#do)."
+
+[[keyword]]
+name = "EXIT"
+token = 0xED
+syntax = "EXIT"
+summary = "Leaves the innermost DO loop."
+description = "Goes on after its [LOOP](#loop)."
+
+[[keyword]]
+name = "DIRECTORY"
+token = 0xEE
+syntax = "DIRECTORY [Ddrive] [, Uunit] [, \"pattern\"]"
+summary = "Shows the directory of a disk without erasing the program."
+description = "Unit 8 by default."
+
+[[keyword]]
+name = "DSAVE"
+token = 0xEF
+syntax = "DSAVE \"name\" [, Ddrive] [, Uunit]"
+summary = "Saves the program on disk."
+description = "Like `SAVE \"name\",8`."
+
+[[keyword]]
+name = "DLOAD"
+token = 0xF0
+syntax = "DLOAD \"name\" [, Ddrive] [, Uunit]"
+summary = "Loads a BASIC program from disk."
+description = "Like `LOAD \"name\",8`: the program goes to the start of BASIC, whatever address it was saved from."
+
+[[keyword]]
+name = "HEADER"
+token = 0xF1
+syntax = "HEADER \"name\" [, Iid] , Ddrive [, Uunit]"
+summary = "Formats a disk."
+description = "With an identifier the disk is fully formatted; without one only its directory is cleared. Asks `ARE YOU SURE?` in direct mode."
+
+[[keyword]]
+name = "SCRATCH"
+token = 0xF2
+syntax = "SCRATCH \"name\" [, Ddrive] [, Uunit]"
+summary = "Deletes files from a disk."
+description = "Wildcards `*` and `?` are accepted. Asks for confirmation in direct mode."
+
+[[keyword]]
+name = "COLLECT"
+token = 0xF3
+syntax = "COLLECT [Ddrive] [, Uunit]"
+summary = "Validates a disk: frees the blocks of badly closed files."
+description = "Sends the DOS `VALIDATE` command."
+
+[[keyword]]
+name = "COPY"
+token = 0xF4
+syntax = "COPY [Ddrive,] \"source\" TO [Ddrive,] \"copy\" [, Uunit]"
+summary = "Copies a file on the same drive unit."
+description = "Copying between two drives needs a dual-drive unit."
+
+[[keyword]]
+name = "RENAME"
+token = 0xF5
+syntax = "RENAME \"old\" TO \"new\" [, Ddrive] [, Uunit]"
+summary = "Renames a file on disk."
+description = "Sends the DOS rename command."
+
+[[keyword]]
+name = "BACKUP"
+token = 0xF6
+syntax = "BACKUP Dsource TO Ddestination [, Uunit]"
+summary = "Copies a whole disk to the other drive of a dual-drive unit."
+description = "Does not work with a single drive such as the 1541 or the 1551."
+
+[[keyword]]
+name = "DELETE"
+token = 0xF7
+syntax = "DELETE [first] [- last]"
+summary = "Deletes lines of the program."
+description = "`DELETE 100-200` deletes that range; `DELETE -50` up to line 50; `DELETE 300-` from line 300."
+
+[[keyword]]
+name = "RENUMBER"
+token = 0xF8
+syntax = "RENUMBER [new start [, step [, old start]]]"
+summary = "Renumbers the program, GOTO and GOSUB targets included."
+description = "Defaults: lines from 10, by steps of 10, from the first line."
+
+[[keyword]]
+name = "KEY"
+token = 0xF9
+syntax = "KEY [number, text$]"
+summary = "Defines or lists the texts of the function keys."
+description = """Keys 1 to 3 are F1 to F3, 4 to 6 the same keys with SHIFT (F4 to F6), 7 is SHIFT with HELP (F7) and 8 is HELP. `CHR$(13)` in the text presses RETURN. `KEY` alone lists them.
+
+```basic-3.5
+KEY 1,"LIST"+CHR$(13)
+```"""
+
+[[keyword]]
+name = "MONITOR"
+token = 0xFA
+syntax = "MONITOR"
+summary = "Enters TEDMON, the machine-language monitor of the ROM."
+description = "TEDMON shows and changes memory and registers, assembles and disassembles, with four-digit hexadecimal addresses. `X` returns to BASIC."
+
+[[keyword]]
+name = "USING"
+token = 0xFB
+syntax = "PRINT [#file,] USING format$; values"
+summary = "Prints values through a format."
+description = """In the format, `#` stands for a digit or a character, `.` for the decimal point, `,` for a separator, `+` and `-` for the sign, `$` for the currency, `^^^^` for an exponent, `=` centres a string and `>` aligns it right.
+
+```basic-3.5
+10 PRINT USING "###.##";3.14159
+```"""
+
+[[keyword]]
+name = "UNTIL"
+token = 0xFC
+syntax = "DO UNTIL condition | LOOP UNTIL condition"
+summary = "Loop condition: repeat until it becomes true."
+description = "See [DO](#do) and [LOOP](#loop)."
+
+[[keyword]]
+name = "WHILE"
+token = 0xFD
+syntax = "DO WHILE condition | LOOP WHILE condition"
+summary = "Loop condition: repeat while it is true."
+description = "See [DO](#do) and [LOOP](#loop)."
