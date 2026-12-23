@@ -217,6 +217,24 @@ size = 29712
 sha256 = "a5ea34e3ab6ee4f7bc5a7d1ee473a41482bd56c5e6d2d2c3287208167a0d19b4"
 
 [[pack]]
+file = "plus4.en.ksdoc"
+id = "plus4"
+lang = "en"
+title = "Commodore 16 and Plus/4"
+version = "1.0.0"
+size = 12648
+sha256 = "28bb359a9fe6eb98e0712c004542805bea9fb9fdf4b4aa203e1348073c340805"
+
+[[pack]]
+file = "plus4.fr.ksdoc"
+id = "plus4"
+lang = "fr"
+title = "Commodore 16 et Plus/4"
+version = "1.0.0"
+size = 13638
+sha256 = "29385c297e94530b9add75e1d1255df11cb02df5fdab37261c3ab8a9af50185b"
+
+[[pack]]
 file = "sid.en.ksdoc"
 id = "sid"
 lang = "en"

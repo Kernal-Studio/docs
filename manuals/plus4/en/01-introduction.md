@@ -29,7 +29,7 @@ COMMODORE BASIC V3.5 60671 BYTES FREE
 3-PLUS-1 ON KEY F1
 ```
 
-on a Plus/4, or `12277 BYTES FREE` without the second line on a C16. The screen is white letters… no: black letters on a light background, with a border of the same colour.
+on a Plus/4, or `12277 BYTES FREE` without the second line on a C16.
 
 ## In Kernal Studio {#in-kernal-studio}
 
@@ -37,6 +37,6 @@ on a Plus/4, or `12277 BYTES FREE` without the second line on a C16. The screen 
 - A `.bas` file is a BASIC 3.5 program: coloured and checked as BASIC 3.5, tokenized as the Plus/4 does and loaded at $1001. Breakpoints and steps on its lines work as on the C64, and step over and step out follow its `GOSUB`s.
 - Builds define the symbols `C16` or `PLUS4`, and `TED` for both, besides `PAL` or `NTSC`.
 - The TED panel decodes the registers: mode, addresses, colours, beam, interrupts, timers and voices. The processor port panel shows the ROM map. The memory view does not colour the C64's zones on these machines: their map is in [Memory](#memory).
-- From the PC keyboard: Escape is RUN/STOP, End is HELP and F9 is ESC. The Keyboard panel draws the Plus/4's keys.
+- From the PC keyboard: Escape is RUN/STOP, End is HELP and F9 is ESC; the arrows give the four cursor keys.
 - Snapshots, quick slots and rewind work; a VICE snapshot cannot be saved or loaded on these machines.
 - Not emulated: the 1551 drive, the 6551 and the user port, the memory expansions of the C16.

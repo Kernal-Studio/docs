@@ -16,6 +16,7 @@ described in Kernal Studio's decision record `docs/decisions/0030-documentation-
 | C64 peripherals and file formats | `peripherals` | en, fr | 1541 drive and DOS, datasette, PRG/P00/D64/G64/T64/TAP/CRT, cartridge types, keyboard and controllers, serial bus |
 | Character sets and codes | `charsets` | en, fr | the two character sets, PETSCII, screen codes, colour codes, key codes |
 | Commodore 128 | `c128` | en, fr | C128 mode: memory banks and MMU ($D500/$FF00), 8502 port, keyboard ($D02F), 2 MHz mode ($D030), VDC ($D600), BASIC 7.0 and its 93 keywords |
+| Commodore 16 and Plus/4 | `plus4` | en, fr | C16, C116 and Plus/4: memory map, ROM banks ($FF3E/$FF3F, $FDD0), I/O, processor port, TED registers ($FF00), video modes, colours, timers, sound, keyboard, BASIC 3.5 and its 50 keywords |
 
 Facts the authors were not sure of are listed in [todo.md](todo.md), to be checked and fixed.
 | 6510 instructions | `6510` | en, fr | registers, addressing modes, every instruction with its opcodes and cycles, illegal opcodes |

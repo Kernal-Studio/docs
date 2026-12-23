@@ -83,6 +83,17 @@ taken from sources; text is always written anew (see the README).
 - How control codes look in quote and insert modes (0-31 → reversed 128-159, 128-159 → reversed
   192-223, DEL reversed only in insert mode): read from the code at `$E716`, not run.
 
+## plus4
+
+- `KEY` numbering: 7 for SHIFT+HELP (F7) and 8 for HELP, from the default texts; not
+  traced in the ROM.
+- $FEC0-$FEFF for the 1551 drives, and the meaning of $FF1A-$FF1B: not checked (neither
+  is emulated).
+- `GRAPHIC` reserving $1800-$3FFF: matches the move of BASIC to $4001, the exact start of
+  the colour area not traced.
+- `SOUND` on a voice already playing waiting for the end of the previous sound, and
+  `SCNCLR` taking no argument: not run.
+
 ## Known differences
 
 - NTSC clock: the packs give the hardware value, 1,022,727 Hz; the emulator uses VICE's value,
