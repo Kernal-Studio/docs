@@ -59,18 +59,18 @@ file = "c128.en.ksdoc"
 id = "c128"
 lang = "en"
 title = "Commodore 128"
-version = "1.0.0"
-size = 14912
-sha256 = "9ab0a194394cd5180db4390d9825950e16998fe86aa528acab0117be38d72f7a"
+version = "1.0.2"
+size = 15024
+sha256 = "ddc0454772715498acb30f558b5a62b4d3e2db8f4e8294b2f87ae39cd8c04dd5"
 
 [[pack]]
 file = "c128.fr.ksdoc"
 id = "c128"
 lang = "fr"
 title = "Commodore 128"
-version = "1.0.0"
-size = 15987
-sha256 = "47136fb982e41ee6339a0e746207670bdcd236d2c2b770c440f62370eb623dc5"
+version = "1.0.3"
+size = 16107
+sha256 = "be8e801010b7c61828b9ff832fa176898fa35c7e6bbf98cfd2471807662fa70c"
 
 [[pack]]
 file = "c64-memory.en.ksdoc"

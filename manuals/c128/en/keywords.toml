@@ -21,7 +21,7 @@ syntax = "JOY(port)"
 summary = "Direction and fire button of a joystick."
 description = """Port 1 or 2. Returns 0 when centred, 1 to 8 for the eight directions clockwise from up, plus 128 when fire is pressed.
 
-```basic
+```basic-7
 10 J=JOY(2):IF J AND 128 THEN PRINT "FIRE"
 ```"""
 
@@ -67,7 +67,7 @@ syntax = "IF condition THEN statements : ELSE statements"
 summary = "What an IF does when its condition is false."
 description = """The ELSE part must be on the same line as the IF. For several lines, use [BEGIN](#begin) … [BEND](#bend).
 
-```basic
+```basic-7
 10 IF X>0 THEN PRINT "POSITIVE":ELSE PRINT "NOT POSITIVE"
 ```"""
 
@@ -106,7 +106,7 @@ syntax = "SOUND voice, frequency, duration [, direction, minimum, step, waveform
 summary = "Plays a sound on one SID voice."
 description = """Voice 1 to 3; frequency is the SID register value (0 to 65535); duration in sixtieths of a second. The optional values make the frequency sweep up, down or both ways. The program goes on while the sound plays.
 
-```basic
+```basic-7
 10 VOL 8:SOUND 1,4000,60
 ```"""
 
@@ -229,7 +229,7 @@ syntax = "DO [UNTIL condition | WHILE condition]"
 summary = "Starts a loop closed by LOOP."
 description = """The loop runs while the WHILE condition is true, or until the UNTIL condition becomes true; the test can be on [DO](#do), on [LOOP](#loop) or on neither (endless loop left by [EXIT](#exit)).
 
-```basic
+```basic-7
 10 DO UNTIL I=10:I=I+1:PRINT I:LOOP
 ```"""
 
@@ -331,7 +331,7 @@ syntax = "KEY [number, text$]"
 summary = "Defines or lists the texts of the function keys."
 description = """Keys 1 to 8 are F1 to F8 (SHIFT for the even ones); `CHR$(13)` in the text presses RETURN. `KEY` alone lists them.
 
-```basic
+```basic-7
 KEY 1,"LIST"+CHR$(13)
 ```"""
 
@@ -349,7 +349,7 @@ syntax = "PRINT [#file,] USING format$; values"
 summary = "Prints values through a format."
 description = """In the format, `#` stands for a digit or a character, `.` for the decimal point, `,` for a separator, `+` and `-` for the sign, `$` for the currency, `^^^^` for an exponent, `=` centres a string and `>` aligns it right.
 
-```basic
+```basic-7
 10 PRINT USING "###.##";3.14159
 ```"""
 
@@ -463,7 +463,7 @@ description = """Token: `$FE $04` (two bytes).
 
 Letters A to G are notes, `#` and `$` sharp and flat, `W H Q I S` the durations (whole to sixteenth), `.` dots a note, `R` a rest; `Vn` chooses the voice, `On` the octave, `Tn` the envelope, `Un` the volume, `Xn` the filter, `M` waits for the voices to end their notes.
 
-```basic
+```basic-7
 10 PLAY "V1O4T0QCDEFGAB"
 ```"""
 
@@ -627,7 +627,7 @@ description = """Token: `$FE $18` (two bytes).
 
 When the condition is false, every line up to [BEND](#bend) is skipped.
 
-```basic
+```basic-7
 10 IF X=0 THEN BEGIN
 20 PRINT "ZERO"
 30 BEND:ELSE PRINT "NOT ZERO"

@@ -20,7 +20,8 @@ The 8502 starts at the reset vector as on the C64. The C128 KERNAL clears the MM
 ## In Kernal Studio {#in-kernal-studio}
 
 - A project becomes a C128 project in Project ▸ Project settings ▸ Computer. The four ROM images of the C128 (KERNAL, BASIC low, BASIC high, character set) are set in Settings ▸ Emulator ▸ C128 ROMs.
-- A `.bas` file of a C128 project is a BASIC 7.0 program: tokenized as the C128 does and loaded at $1C01.
+- A `.bas` file of a C128 project is a BASIC 7.0 program: coloured and checked as BASIC 7.0, tokenized as the C128 does and loaded at $1C01. Step over and step out follow its `GOSUB`s.
 - The memory view shows RAM bank 0 or 1, and Go to accepts a bank: `1:$4000`.
 - The 80-column screen is a panel of its own, next to the 40-column one.
-- Not emulated: the Z80 and CP/M, the 1571 drive (a 1541 is plugged in), the 40/80 DISPLAY key (read as up).
+- The Keyboard panel draws the top row and the keypad of the C128; CAPS LOCK and 40/80 DISPLAY stay down until clicked again. From the PC keyboard: Alt is ALT, End is HELP, F9 is ESC and Page Down is NO SCROLL.
+- Not emulated: the Z80 and CP/M, the 1571 drive (a 1541 is plugged in).

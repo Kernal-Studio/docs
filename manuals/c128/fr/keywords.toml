@@ -21,7 +21,7 @@ syntax = "JOY(port)"
 summary = "Direction et bouton de tir d'une manette."
 description = """Port 1 ou 2. Renvoie 0 au repos, 1 à 8 pour les huit directions dans le sens des aiguilles d'une montre à partir du haut, plus 128 quand le tir est enfoncé.
 
-```basic
+```basic-7
 10 J=JOY(2):IF J AND 128 THEN PRINT "FEU"
 ```"""
 
@@ -67,7 +67,7 @@ syntax = "IF condition THEN statements : ELSE statements"
 summary = "Ce que fait un IF quand sa condition est fausse."
 description = """La partie ELSE doit être sur la même ligne que le IF. Pour plusieurs lignes, utiliser [BEGIN](#begin) … [BEND](#bend).
 
-```basic
+```basic-7
 10 IF X>0 THEN PRINT "POSITIF":ELSE PRINT "PAS POSITIF"
 ```"""
 
@@ -106,7 +106,7 @@ syntax = "SOUND voice, frequency, duration [, direction, minimum, step, waveform
 summary = "Joue un son sur une voix du SID."
 description = """Voix 1 à 3 ; la fréquence est la valeur du registre du SID (0 à 65535) ; la durée en soixantièmes de seconde. Les valeurs facultatives font monter, descendre ou osciller la fréquence. Le programme continue pendant le son.
 
-```basic
+```basic-7
 10 VOL 8:SOUND 1,4000,60
 ```"""
 
@@ -229,7 +229,7 @@ syntax = "DO [UNTIL condition | WHILE condition]"
 summary = "Commence une boucle fermée par LOOP."
 description = """La boucle tourne tant que la condition WHILE est vraie, ou jusqu'à ce que la condition UNTIL devienne vraie ; le test peut être sur [DO](#do), sur [LOOP](#loop) ou sur aucun (boucle sans fin quittée par [EXIT](#exit)).
 
-```basic
+```basic-7
 10 DO UNTIL I=10:I=I+1:PRINT I:LOOP
 ```"""
 
@@ -331,7 +331,7 @@ syntax = "KEY [number, text$]"
 summary = "Définit ou liste les textes des touches de fonction."
 description = """Les touches 1 à 8 sont F1 à F8 (SHIFT pour les paires) ; `CHR$(13)` dans le texte appuie sur RETURN. `KEY` seul les liste.
 
-```basic
+```basic-7
 KEY 1,"LIST"+CHR$(13)
 ```"""
 
@@ -349,7 +349,7 @@ syntax = "PRINT [#file,] USING format$; values"
 summary = "Affiche des valeurs selon un format."
 description = """Dans le format, `#` tient la place d'un chiffre ou d'un caractère, `.` de la virgule décimale, `,` d'un séparateur, `+` et `-` du signe, `$` de la monnaie, `^^^^` d'un exposant ; `=` centre une chaîne et `>` l'aligne à droite.
 
-```basic
+```basic-7
 10 PRINT USING "###.##";3.14159
 ```"""
 
@@ -463,7 +463,7 @@ description = """Jeton : `$FE $04` (deux octets).
 
 Les lettres A à G sont les notes, `#` et `$` dièse et bémol, `W H Q I S` les durées (ronde à double croche), `.` pointe une note, `R` un silence ; `Vn` choisit la voix, `On` l'octave, `Tn` l'enveloppe, `Un` le volume, `Xn` le filtre, `M` attend la fin des notes des voix.
 
-```basic
+```basic-7
 10 PLAY "V1O4T0QCDEFGAB"
 ```"""
 
@@ -627,7 +627,7 @@ description = """Jeton : `$FE $18` (deux octets).
 
 Quand la condition est fausse, toutes les lignes jusqu'à [BEND](#bend) sont sautées.
 
-```basic
+```basic-7
 10 IF X=0 THEN BEGIN
 20 PRINT "ZERO"
 30 BEND:ELSE PRINT "PAS ZERO"

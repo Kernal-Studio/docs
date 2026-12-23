@@ -20,7 +20,8 @@ Le 8502 démarre au vecteur de réinitialisation comme sur le C64. Le KERNAL du 
 ## Dans Kernal Studio {#in-kernal-studio}
 
 - Un projet devient un projet C128 dans Projet ▸ Paramètres du projet ▸ Ordinateur. Les quatre images ROM du C128 (KERNAL, BASIC bas, BASIC haut, jeu de caractères) se règlent dans Paramètres ▸ Émulateur ▸ ROM du C128.
-- Un fichier `.bas` d'un projet C128 est un programme BASIC 7.0 : tokenisé comme le fait le C128 et chargé en $1C01.
+- Un fichier `.bas` d'un projet C128 est un programme BASIC 7.0 : coloré et vérifié comme du BASIC 7.0, tokenisé comme le fait le C128 et chargé en $1C01. « Pas à pas principal » et « Pas sortant » suivent ses `GOSUB`.
 - La vue mémoire montre la banque de RAM 0 ou 1, et « Aller à » accepte une banque : `1:$4000`.
 - L'écran 80 colonnes est un panneau à part, à côté de l'écran 40 colonnes.
-- Non émulés : le Z80 et CP/M, le lecteur 1571 (un 1541 est branché), la touche 40/80 DISPLAY (lue relâchée).
+- Le panneau Clavier dessine la rangée du haut et le pavé numérique du C128 ; CAPS LOCK et 40/80 DISPLAY restent enfoncées jusqu'au clic suivant. Depuis le clavier du PC : Alt donne ALT, Fin donne HELP, F9 donne ESC et Page suivante donne NO SCROLL.
+- Non émulés : le Z80 et CP/M, le lecteur 1571 (un 1541 est branché).
