@@ -1,0 +1,730 @@
+language = "basic-7"
+
+[[keyword]]
+name = "RGR"
+token = 0xCC
+syntax = "RGR(0)"
+summary = "Current graphic mode, 0 to 5."
+description = "Returns the mode chosen by the last [GRAPHIC](#graphic). The argument is a dummy value."
+
+[[keyword]]
+name = "RCLR"
+token = 0xCD
+syntax = "RCLR(source)"
+summary = "Colour currently given to a colour source."
+description = "Returns the colour (1 to 16) last set for the source with [COLOR](#color): background, foreground, multicolours, border, text."
+
+[[keyword]]
+name = "JOY"
+token = 0xCF
+syntax = "JOY(port)"
+summary = "Direction and fire button of a joystick."
+description = """Port 1 or 2. Returns 0 when centred, 1 to 8 for the eight directions clockwise from up, plus 128 when fire is pressed.
+
+```basic
+10 J=JOY(2):IF J AND 128 THEN PRINT "FIRE"
+```"""
+
+[[keyword]]
+name = "RDOT"
+token = 0xD0
+syntax = "RDOT(n)"
+summary = "Position or colour source of the pixel cursor."
+description = "n = 0 gives the x coordinate, 1 the y coordinate, 2 the colour source of the pixel under the cursor."
+
+[[keyword]]
+name = "DEC"
+token = 0xD1
+syntax = "DEC(hex$)"
+summary = "Value of a hexadecimal string."
+description = "`DEC(\"C000\")` is 49152. The string holds at most four hexadecimal digits. The reverse is [HEX$](#hex)."
+
+[[keyword]]
+name = "HEX$"
+token = 0xD2
+syntax = "HEX$(n)"
+summary = "Four-digit hexadecimal string of a number from 0 to 65535."
+description = "`HEX$(49152)` is `\"C000\"`. The reverse is [DEC](#dec)."
+
+[[keyword]]
+name = "ERR$"
+token = 0xD3
+syntax = "ERR$(n)"
+summary = "Text of the error message number n."
+description = "Used with the variables `ER` (number of the last error) and `EL` (its line) in an error handler set by [TRAP](#trap): `PRINT ERR$(ER)`."
+
+[[keyword]]
+name = "INSTR"
+token = 0xD4
+syntax = "INSTR(string$, searched$ [, start])"
+summary = "Position of a string inside another one."
+description = "Returns the position (from 1) of the first occurrence of `searched$` from position `start` (1 by default), or 0 if it is not there."
+
+[[keyword]]
+name = "ELSE"
+token = 0xD5
+syntax = "IF condition THEN statements : ELSE statements"
+summary = "What an IF does when its condition is false."
+description = """The ELSE part must be on the same line as the IF. For several lines, use [BEGIN](#begin) … [BEND](#bend).
+
+```basic
+10 IF X>0 THEN PRINT "POSITIVE":ELSE PRINT "NOT POSITIVE"
+```"""
+
+[[keyword]]
+name = "RESUME"
+token = 0xD6
+syntax = "RESUME [line | NEXT]"
+summary = "Ends an error handler and goes on with the program."
+description = "Without argument, runs again the statement that failed; `RESUME NEXT` goes on after it; `RESUME line` goes to that line. Only in a handler set by [TRAP](#trap)."
+
+[[keyword]]
+name = "TRAP"
+token = 0xD7
+syntax = "TRAP [line]"
+summary = "Sends errors to a line of the program instead of stopping."
+description = "After `TRAP 1000`, an error jumps to line 1000 with `ER`, `EL` and [ERR$](#err) describing it; [RESUME](#resume) goes back. `TRAP` without a line turns the handler off. RUN/STOP is trapped too."
+
+[[keyword]]
+name = "TRON"
+token = 0xD8
+syntax = "TRON"
+summary = "Turns tracing on: the number of each line run is printed."
+description = "Numbers appear between brackets as the program runs. [TROFF](#troff) turns it off."
+
+[[keyword]]
+name = "TROFF"
+token = 0xD9
+syntax = "TROFF"
+summary = "Turns tracing off."
+description = "Stops what [TRON](#tron) started."
+
+[[keyword]]
+name = "SOUND"
+token = 0xDA
+syntax = "SOUND voice, frequency, duration [, direction, minimum, step, waveform, pulse width]"
+summary = "Plays a sound on one SID voice."
+description = """Voice 1 to 3; frequency is the SID register value (0 to 65535); duration in sixtieths of a second. The optional values make the frequency sweep up, down or both ways. The program goes on while the sound plays.
+
+```basic
+10 VOL 8:SOUND 1,4000,60
+```"""
+
+[[keyword]]
+name = "VOL"
+token = 0xDB
+syntax = "VOL level"
+summary = "Sets the SID volume, 0 to 15."
+description = "Applies to [SOUND](#sound) and [PLAY](#play)."
+
+[[keyword]]
+name = "AUTO"
+token = 0xDC
+syntax = "AUTO [step]"
+summary = "Numbers the program lines automatically while typing."
+description = "After a numbered line is entered, the next number (that number plus the step) is written for the next line. `AUTO` alone turns it off."
+
+[[keyword]]
+name = "PUDEF"
+token = 0xDD
+syntax = "PUDEF \"characters\""
+summary = "Changes the fill, separator, decimal point and currency characters of PRINT USING."
+description = "Up to four characters, in this order: filler (space), thousands separator (comma), decimal point (full stop), currency sign (dollar). See [USING](#using)."
+
+[[keyword]]
+name = "GRAPHIC"
+token = 0xDE
+syntax = "GRAPHIC mode [, clear [, split line]] | GRAPHIC CLR"
+summary = "Chooses the screen mode and reserves the bitmap."
+description = "Modes: 0 text in 40 columns, 1 high-resolution bitmap, 2 bitmap with text at the bottom, 3 multicolour bitmap, 4 multicolour with text, 5 text in 80 columns (VDC). The first bitmap mode reserves $1C00-$3FFF of bank 0 for the bitmap and its colours, which moves the start of BASIC programs from $1C01 to $4001, even after a return to mode 0. `GRAPHIC CLR` gives that memory back."
+
+[[keyword]]
+name = "PAINT"
+token = 0xDF
+syntax = "PAINT [source], x, y [, mode]"
+summary = "Fills an area of the bitmap from a point."
+description = "Fills with the colour source until it meets a border; mode 1 stops on any colour other than the background."
+
+[[keyword]]
+name = "CHAR"
+token = 0xE0
+syntax = "CHAR [source], column, row, text$ [, reverse]"
+summary = "Writes text at a character position, on the bitmap or the text screen."
+description = "Column and row count in characters. A reverse value of 1 writes in reverse video."
+
+[[keyword]]
+name = "BOX"
+token = 0xE1
+syntax = "BOX [source], x1, y1 [, x2, y2] [, angle] [, fill]"
+summary = "Draws a rectangle, possibly rotated and filled."
+description = "Corners (x1,y1) and (x2,y2); the angle in degrees turns it about its centre; fill = 1 paints the inside."
+
+[[keyword]]
+name = "CIRCLE"
+token = 0xE2
+syntax = "CIRCLE [source], x, y, xr [, yr] [, start, end] [, angle] [, increment]"
+summary = "Draws a circle, an ellipse, an arc or a polygon."
+description = "Centre (x,y), radii xr and yr; start and end angles give an arc; a large increment (in degrees between the points) gives a polygon: 120 a triangle."
+
+[[keyword]]
+name = "GSHAPE"
+token = 0xE3
+syntax = "GSHAPE shape$ [, x, y] [, mode]"
+summary = "Draws a shape saved by SSHAPE."
+description = "Mode 0 copies the shape, 1 inverts it, 2 ORs, 3 ANDs, 4 exclusive-ORs it with what is on the screen."
+
+[[keyword]]
+name = "SSHAPE"
+token = 0xE4
+syntax = "SSHAPE shape$, x1, y1 [, x2, y2]"
+summary = "Saves an area of the bitmap in a string."
+description = "The string, at most 255 bytes, is drawn back with [GSHAPE](#gshape)."
+
+[[keyword]]
+name = "DRAW"
+token = 0xE5
+syntax = "DRAW [source] [, x1, y1] [TO x2, y2 …]"
+summary = "Draws a point or lines."
+description = "`DRAW 1,10,10 TO 100,10 TO 100,100` draws two connected lines. Source 0 erases."
+
+[[keyword]]
+name = "LOCATE"
+token = 0xE6
+syntax = "LOCATE x, y"
+summary = "Moves the pixel cursor without drawing."
+description = "Graphic statements that omit their start point begin there. [RDOT](#rdot) reads it back."
+
+[[keyword]]
+name = "COLOR"
+token = 0xE7
+syntax = "COLOR source, colour"
+summary = "Gives a colour (1 to 16) to a colour source."
+description = "Sources: 0 background, 1 foreground of the bitmap, 2 and 3 multicolours, 4 border, 5 text colour, 6 background of the 80-column screen. Colours count from 1 (black), one more than the VIC-II numbers."
+
+[[keyword]]
+name = "SCNCLR"
+token = 0xE8
+syntax = "SCNCLR [mode]"
+summary = "Clears the screen of a mode."
+description = "Without argument, clears the screen in use; with a mode number (as for [GRAPHIC](#graphic)), clears that one."
+
+[[keyword]]
+name = "SCALE"
+token = 0xE9
+syntax = "SCALE on [, xmax, ymax]"
+summary = "Scales the coordinates of the graphic statements."
+description = "With 1, coordinates go from 0 to 1023 (x) and 0 to 1023 (y) by default, or to the given maximums; 0 returns to pixels."
+
+[[keyword]]
+name = "HELP"
+token = 0xEA
+syntax = "HELP"
+summary = "Lists the line of the last error and highlights where it happened."
+description = "The HELP key types it."
+
+[[keyword]]
+name = "DO"
+token = 0xEB
+syntax = "DO [UNTIL condition | WHILE condition]"
+summary = "Starts a loop closed by LOOP."
+description = """The loop runs while the WHILE condition is true, or until the UNTIL condition becomes true; the test can be on [DO](#do), on [LOOP](#loop) or on neither (endless loop left by [EXIT](#exit)).
+
+```basic
+10 DO UNTIL I=10:I=I+1:PRINT I:LOOP
+```"""
+
+[[keyword]]
+name = "LOOP"
+token = 0xEC
+syntax = "LOOP [UNTIL condition | WHILE condition]"
+summary = "Closes a DO loop."
+description = "A condition on LOOP is tested after the body, which then always runs once. See [DO](#do)."
+
+[[keyword]]
+name = "EXIT"
+token = 0xED
+syntax = "EXIT"
+summary = "Leaves the innermost DO loop."
+description = "Goes on after its [LOOP](#loop)."
+
+[[keyword]]
+name = "DIRECTORY"
+token = 0xEE
+syntax = "DIRECTORY [Ddrive] [, Uunit] [, \"pattern\"]"
+summary = "Shows the directory of a disk without erasing the program."
+description = "Unit 8 by default. Same as [CATALOG](#catalog)."
+
+[[keyword]]
+name = "DSAVE"
+token = 0xEF
+syntax = "DSAVE \"name\" [, Ddrive] [, Uunit]"
+summary = "Saves the program on disk."
+description = "Like `SAVE \"name\",8`."
+
+[[keyword]]
+name = "DLOAD"
+token = 0xF0
+syntax = "DLOAD \"name\" [, Ddrive] [, Uunit]"
+summary = "Loads a BASIC program from disk."
+description = "Like `LOAD \"name\",8`: the program goes to the start of BASIC, whatever address it was saved from."
+
+[[keyword]]
+name = "HEADER"
+token = 0xF1
+syntax = "HEADER \"name\" [, Iid] , Ddrive [, Uunit]"
+summary = "Formats a disk."
+description = "With an identifier the disk is fully formatted; without one only its directory is cleared. Asks `ARE YOU SURE?` in direct mode."
+
+[[keyword]]
+name = "SCRATCH"
+token = 0xF2
+syntax = "SCRATCH \"name\" [, Ddrive] [, Uunit]"
+summary = "Deletes files from a disk."
+description = "Wildcards `*` and `?` are accepted. Asks for confirmation in direct mode."
+
+[[keyword]]
+name = "COLLECT"
+token = 0xF3
+syntax = "COLLECT [Ddrive] [, Uunit]"
+summary = "Validates a disk: frees the blocks of badly closed files."
+description = "Sends the DOS `VALIDATE` command."
+
+[[keyword]]
+name = "COPY"
+token = 0xF4
+syntax = "COPY [Ddrive,] \"source\" TO [Ddrive,] \"copy\" [, Uunit]"
+summary = "Copies a file on the same drive unit."
+description = "Copying between two drives needs a dual-drive unit."
+
+[[keyword]]
+name = "RENAME"
+token = 0xF5
+syntax = "RENAME \"old\" TO \"new\" [, Ddrive] [, Uunit]"
+summary = "Renames a file on disk."
+description = "Sends the DOS rename command."
+
+[[keyword]]
+name = "BACKUP"
+token = 0xF6
+syntax = "BACKUP Dsource TO Ddestination [, Uunit]"
+summary = "Copies a whole disk to the other drive of a dual-drive unit."
+description = "Does not work with a single drive such as the 1541 or the 1571."
+
+[[keyword]]
+name = "DELETE"
+token = 0xF7
+syntax = "DELETE [first] [- last]"
+summary = "Deletes lines of the program."
+description = "`DELETE 100-200` deletes that range; `DELETE -50` up to line 50; `DELETE 300-` from line 300."
+
+[[keyword]]
+name = "RENUMBER"
+token = 0xF8
+syntax = "RENUMBER [new start [, step [, old start]]]"
+summary = "Renumbers the program, GOTO and GOSUB targets included."
+description = "Defaults: lines from 10, by steps of 10, from the first line."
+
+[[keyword]]
+name = "KEY"
+token = 0xF9
+syntax = "KEY [number, text$]"
+summary = "Defines or lists the texts of the function keys."
+description = """Keys 1 to 8 are F1 to F8 (SHIFT for the even ones); `CHR$(13)` in the text presses RETURN. `KEY` alone lists them.
+
+```basic
+KEY 1,"LIST"+CHR$(13)
+```"""
+
+[[keyword]]
+name = "MONITOR"
+token = 0xFA
+syntax = "MONITOR"
+summary = "Enters the machine-language monitor of the ROM."
+description = "The monitor shows and changes memory and registers, assembles and disassembles, with five-digit addresses whose first digit is the bank (`1C000` = $C000 of bank 1). `X` returns to BASIC."
+
+[[keyword]]
+name = "USING"
+token = 0xFB
+syntax = "PRINT [#file,] USING format$; values"
+summary = "Prints values through a format."
+description = """In the format, `#` stands for a digit or a character, `.` for the decimal point, `,` for a separator, `+` and `-` for the sign, `$` for the currency, `^^^^` for an exponent, `=` centres a string and `>` aligns it right.
+
+```basic
+10 PRINT USING "###.##";3.14159
+```"""
+
+[[keyword]]
+name = "UNTIL"
+token = 0xFC
+syntax = "DO UNTIL condition | LOOP UNTIL condition"
+summary = "Loop condition: repeat until it becomes true."
+description = "See [DO](#do) and [LOOP](#loop)."
+
+[[keyword]]
+name = "WHILE"
+token = 0xFD
+syntax = "DO WHILE condition | LOOP WHILE condition"
+summary = "Loop condition: repeat while it is true."
+description = "See [DO](#do) and [LOOP](#loop)."
+
+[[keyword]]
+name = "POT"
+syntax = "POT(n)"
+summary = "Position of a paddle, 0 to 255."
+description = """Token: `$CE $02` (two bytes).
+
+Paddles 1 to 4 (two per port). 256 is added while its button is pressed."""
+
+[[keyword]]
+name = "BUMP"
+syntax = "BUMP(type)"
+summary = "Sprites that collided since the last call."
+description = """Token: `$CE $03` (two bytes).
+
+Type 1: sprite against sprite; 2: sprite against the background. One bit per sprite (bit 0 = sprite 1). Reading clears it. See [COLLISION](#collision)."""
+
+[[keyword]]
+name = "PEN"
+syntax = "PEN(n)"
+summary = "Position read by the light pen."
+description = """Token: `$CE $04` (two bytes).
+
+0 and 1: x and y on the 40-column screen; 2 and 3: column and row on the 80-column screen; 4: 1 when the 80-column value is new."""
+
+[[keyword]]
+name = "RSPPOS"
+syntax = "RSPPOS(sprite, n)"
+summary = "Position or speed of a sprite."
+description = """Token: `$CE $05` (two bytes).
+
+n = 0: x; 1: y; 2: speed given by [MOVSPR](#movspr)."""
+
+[[keyword]]
+name = "RSPRITE"
+syntax = "RSPRITE(sprite, n)"
+summary = "One attribute of a sprite, as set by SPRITE."
+description = """Token: `$CE $06` (two bytes).
+
+n = 0: shown; 1: colour; 2: priority over the background; 3: x expansion; 4: y expansion; 5: multicolour. See [SPRITE](#sprite)."""
+
+[[keyword]]
+name = "RSPCOLOR"
+syntax = "RSPCOLOR(n)"
+summary = "Sprite multicolour 1 or 2."
+description = """Token: `$CE $07` (two bytes).
+
+As set by [SPRCOLOR](#sprcolor)."""
+
+[[keyword]]
+name = "XOR"
+syntax = "XOR(a, b)"
+summary = "Bitwise exclusive OR of two numbers from 0 to 65535."
+description = """Token: `$CE $08` (two bytes).
+
+`XOR(12,10)` is 6."""
+
+[[keyword]]
+name = "RWINDOW"
+syntax = "RWINDOW(n)"
+summary = "Size of the text window, or the screen in use."
+description = """Token: `$CE $09` (two bytes).
+
+n = 0: last row number of the window; 1: last column number; 2: 40 or 80, the screen in use. See [WINDOW](#window)."""
+
+[[keyword]]
+name = "POINTER"
+syntax = "POINTER(variable)"
+summary = "Address of a variable's descriptor in bank 1."
+description = """Token: `$CE $0A` (two bytes).
+
+Variables live in RAM bank 1: read them with `BANK 1` then `PEEK`. For a string, the descriptor holds its length and the address of its characters."""
+
+[[keyword]]
+name = "BANK"
+syntax = "BANK n"
+summary = "Chooses the memory configuration of PEEK, POKE, SYS, WAIT, BLOAD and BSAVE."
+description = """Token: `$FE $02` (two bytes).
+
+n from 0 to 15 is an entry of the KERNAL's table of 16 MMU configurations: 0 is RAM bank 0 alone, 1 RAM bank 1 alone, 15 (the default) RAM 0 with BASIC, KERNAL and I/O. See [Memory banks](#memory-banks)."""
+
+[[keyword]]
+name = "FILTER"
+syntax = "FILTER [cutoff] [, low-pass] [, band-pass] [, high-pass] [, resonance]"
+summary = "Sets the SID filter."
+description = """Token: `$FE $03` (two bytes).
+
+Cutoff 0 to 2047; each pass type is 1 (on) or 0; resonance 0 to 15. A voice is filtered when its [ENVELOPE](#envelope) or [PLAY](#play) asks for it."""
+
+[[keyword]]
+name = "PLAY"
+syntax = "PLAY \"notes\""
+summary = "Plays music written as text."
+description = """Token: `$FE $04` (two bytes).
+
+Letters A to G are notes, `#` and `$` sharp and flat, `W H Q I S` the durations (whole to sixteenth), `.` dots a note, `R` a rest; `Vn` chooses the voice, `On` the octave, `Tn` the envelope, `Un` the volume, `Xn` the filter, `M` waits for the voices to end their notes.
+
+```basic
+10 PLAY "V1O4T0QCDEFGAB"
+```"""
+
+[[keyword]]
+name = "TEMPO"
+syntax = "TEMPO n"
+summary = "Speed of PLAY, 1 (slowest) to 255."
+description = """Token: `$FE $05` (two bytes).
+
+The default is 8."""
+
+[[keyword]]
+name = "MOVSPR"
+syntax = "MOVSPR sprite, x, y | sprite, +dx, +dy | sprite, distance ; angle | sprite, angle # speed"
+summary = "Places a sprite, moves it, or sets it moving on its own."
+description = """Token: `$FE $06` (two bytes).
+
+Absolute or relative position, or a move of a distance in a direction (degrees, 0 = up). With `angle # speed` (speed 0 to 15) the sprite keeps moving under interrupt while the program goes on."""
+
+[[keyword]]
+name = "SPRITE"
+syntax = "SPRITE sprite [, on, colour, priority, x expand, y expand, multicolour]"
+summary = "Turns a sprite on or off and sets its attributes."
+description = """Token: `$FE $07` (two bytes).
+
+Sprites 1 to 8; on, priority, expansions and multicolour are 0 or 1; colour 1 to 16. Omitted values are kept. Its shape is made with [SPRDEF](#sprdef) or [SPRSAV](#sprsav)."""
+
+[[keyword]]
+name = "SPRCOLOR"
+syntax = "SPRCOLOR [multicolour 1] [, multicolour 2]"
+summary = "Sets the two colours shared by multicolour sprites."
+description = """Token: `$FE $08` (two bytes).
+
+Colours 1 to 16. [RSPCOLOR](#rspcolor) reads them back."""
+
+[[keyword]]
+name = "RREG"
+syntax = "RREG [a] [, x] [, y] [, status]"
+summary = "Reads the processor registers left by the last SYS."
+description = """Token: `$FE $09` (two bytes).
+
+The variables receive A, X, Y and the status register as the machine-language routine returned them."""
+
+[[keyword]]
+name = "ENVELOPE"
+syntax = "ENVELOPE n [, attack, decay, sustain, release, waveform, pulse width]"
+summary = "Defines one of the ten instruments used by PLAY."
+description = """Token: `$FE $0A` (two bytes).
+
+n 0 to 9; attack, decay, sustain and release 0 to 15; waveform 0 triangle, 1 sawtooth, 2 pulse, 3 noise, 4 ring modulation; pulse width 0 to 4095. `Tn` in [PLAY](#play) chooses it."""
+
+[[keyword]]
+name = "SLEEP"
+syntax = "SLEEP seconds"
+summary = "Waits a number of seconds."
+description = """Token: `$FE $0B` (two bytes).
+
+1 to 65535 seconds."""
+
+[[keyword]]
+name = "CATALOG"
+syntax = "CATALOG [Ddrive] [, Uunit] [, \"pattern\"]"
+summary = "Shows the directory of a disk."
+description = """Token: `$FE $0C` (two bytes).
+
+Same as [DIRECTORY](#directory)."""
+
+[[keyword]]
+name = "DOPEN"
+syntax = "DOPEN #file, \"name\" [, Llength] [, Ddrive] [, Uunit] [, W]"
+summary = "Opens a disk file."
+description = """Token: `$FE $0D` (two bytes).
+
+A sequential file opens for reading, or for writing with `W`; `L` with a record length opens a relative file. Close it with [DCLOSE](#dclose)."""
+
+[[keyword]]
+name = "APPEND"
+syntax = "APPEND #file, \"name\" [, Ddrive] [, Uunit]"
+summary = "Opens a sequential file to write at its end."
+description = """Token: `$FE $0E` (two bytes).
+
+Writes with `PRINT#` then add to the existing content."""
+
+[[keyword]]
+name = "DCLOSE"
+syntax = "DCLOSE [#file] [, Uunit]"
+summary = "Closes a disk file, or all the files of a unit."
+description = """Token: `$FE $0F` (two bytes).
+
+Without a file number, closes every file open on the unit."""
+
+[[keyword]]
+name = "BSAVE"
+syntax = "BSAVE \"name\", Bbank, Pstart TO Pend [, Ddrive] [, Uunit]"
+summary = "Saves an area of memory on disk."
+description = """Token: `$FE $10` (two bytes).
+
+The end address is not saved. Bank as for [BANK](#bank)."""
+
+[[keyword]]
+name = "BLOAD"
+syntax = "BLOAD \"name\" [, Bbank] [, Paddress] [, Ddrive] [, Uunit]"
+summary = "Loads a file into memory without running it."
+description = """Token: `$FE $11` (two bytes).
+
+At its own load address, or at the address given by P."""
+
+[[keyword]]
+name = "RECORD"
+syntax = "RECORD #file, record [, byte]"
+summary = "Positions a relative file on a record."
+description = """Token: `$FE $12` (two bytes).
+
+The next `PRINT#` or `INPUT#` works on that record, from that byte (1 by default)."""
+
+[[keyword]]
+name = "CONCAT"
+syntax = "CONCAT \"second\" TO \"first\" [, Ddrive] [, Uunit]"
+summary = "Appends a sequential file to the end of another."
+description = """Token: `$FE $13` (two bytes).
+
+The first file receives the content of the second."""
+
+[[keyword]]
+name = "DVERIFY"
+syntax = "DVERIFY \"name\" [, Ddrive] [, Uunit]"
+summary = "Compares the program in memory with a disk file."
+description = """Token: `$FE $14` (two bytes).
+
+Like `VERIFY "name",8`."""
+
+[[keyword]]
+name = "DCLEAR"
+syntax = "DCLEAR [Ddrive] [, Uunit]"
+summary = "Closes every channel of a drive and initializes it."
+description = """Token: `$FE $15` (two bytes).
+
+Use it after a disk error left files open."""
+
+[[keyword]]
+name = "SPRSAV"
+syntax = "SPRSAV source, destination"
+summary = "Copies a sprite's shape to or from a string."
+description = """Token: `$FE $16` (two bytes).
+
+Source and destination are a sprite number or a string variable; strings can also be shapes saved by [SSHAPE](#sshape)."""
+
+[[keyword]]
+name = "COLLISION"
+syntax = "COLLISION type [, line]"
+summary = "Calls a subroutine when sprites collide."
+description = """Token: `$FE $17` (two bytes).
+
+Type 1: sprite against sprite; 2: sprite against the background; 3: light pen. The line is called like a GOSUB at the next statement; without it the call is turned off. [BUMP](#bump) tells which sprites."""
+
+[[keyword]]
+name = "BEGIN"
+syntax = "IF condition THEN BEGIN : … : BEND"
+summary = "Starts a block of statements, over several lines, for THEN or ELSE."
+description = """Token: `$FE $18` (two bytes).
+
+When the condition is false, every line up to [BEND](#bend) is skipped.
+
+```basic
+10 IF X=0 THEN BEGIN
+20 PRINT "ZERO"
+30 BEND:ELSE PRINT "NOT ZERO"
+```"""
+
+[[keyword]]
+name = "BEND"
+syntax = "BEND"
+summary = "Ends a block started by BEGIN."
+description = """Token: `$FE $19` (two bytes).
+
+See [BEGIN](#begin)."""
+
+[[keyword]]
+name = "WINDOW"
+syntax = "WINDOW left, top, right, bottom [, clear]"
+summary = "Limits the text screen to a window."
+description = """Token: `$FE $1A` (two bytes).
+
+Columns and rows of the corners; clear = 1 empties it. Printing and scrolling stay inside. Pressing HOME twice returns to the full screen."""
+
+[[keyword]]
+name = "BOOT"
+syntax = "BOOT [\"name\"] [, Ddrive] [, Uunit]"
+summary = "Loads and starts a machine-language program, or the boot sector of a disk."
+description = """Token: `$FE $1B` (two bytes).
+
+With a name, the file is loaded at its own address and started there. Without a name, the boot sector (track 1, sector 0) is read and run, as at power on."""
+
+[[keyword]]
+name = "WIDTH"
+syntax = "WIDTH n"
+summary = "Line width of the graphic statements, 1 or 2 pixels."
+description = """Token: `$FE $1C` (two bytes).
+
+Applies to [DRAW](#draw), [BOX](#box), [CIRCLE](#circle)."""
+
+[[keyword]]
+name = "SPRDEF"
+syntax = "SPRDEF"
+summary = "Opens the sprite editor of the ROM."
+description = """Token: `$FE $1D` (two bytes).
+
+Draws on an enlarged grid with the keyboard; the shape is kept in the sprite memory."""
+
+[[keyword]]
+name = "QUIT"
+syntax = "QUIT"
+summary = "Reserved: gives `?UNIMPLEMENTED COMMAND ERROR`."
+description = """Token: `$FE $1E` (two bytes).
+
+The keyword exists in the table but does nothing."""
+
+[[keyword]]
+name = "STASH"
+syntax = "STASH bytes, address, expansion address, expansion bank"
+summary = "Copies memory into a RAM expansion unit (REU)."
+description = """Token: `$FE $1F` (two bytes).
+
+Needs a 17xx RAM expansion. The other way is [FETCH](#fetch), the exchange [SWAP](#swap)."""
+
+[[keyword]]
+name = "FETCH"
+syntax = "FETCH bytes, address, expansion address, expansion bank"
+summary = "Copies memory from a RAM expansion unit."
+description = """Token: `$FE $21` (two bytes).
+
+See [STASH](#stash)."""
+
+[[keyword]]
+name = "SWAP"
+syntax = "SWAP bytes, address, expansion address, expansion bank"
+summary = "Exchanges memory with a RAM expansion unit."
+description = """Token: `$FE $23` (two bytes).
+
+See [STASH](#stash)."""
+
+[[keyword]]
+name = "OFF"
+syntax = "OFF"
+summary = "Reserved: gives `?UNIMPLEMENTED COMMAND ERROR`."
+description = """Token: `$FE $24` (two bytes).
+
+The keyword exists in the table but does nothing."""
+
+[[keyword]]
+name = "FAST"
+syntax = "FAST"
+summary = "Runs the processor at 2 MHz and blanks the 40-column screen."
+description = """Token: `$FE $25` (two bytes).
+
+Programs run about twice as fast. The VIC-II cannot fetch its data at 2 MHz, so its screen is blanked; the 80-column screen keeps working. [SLOW](#slow) returns to 1 MHz. See [2 MHz mode](#fast-mode)."""
+
+[[keyword]]
+name = "SLOW"
+syntax = "SLOW"
+summary = "Returns to 1 MHz and turns the 40-column screen on again."
+description = """Token: `$FE $26` (two bytes).
+
+See [FAST](#fast)."""

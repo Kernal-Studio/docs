@@ -55,6 +55,24 @@ size = 24628
 sha256 = "002ee1f79174e14106d246c4cc7f4b528d332f60fb42934ba068fdcd28123a20"
 
 [[pack]]
+file = "c128.en.ksdoc"
+id = "c128"
+lang = "en"
+title = "Commodore 128"
+version = "1.0.0"
+size = 14912
+sha256 = "9ab0a194394cd5180db4390d9825950e16998fe86aa528acab0117be38d72f7a"
+
+[[pack]]
+file = "c128.fr.ksdoc"
+id = "c128"
+lang = "fr"
+title = "Commodore 128"
+version = "1.0.0"
+size = 15987
+sha256 = "47136fb982e41ee6339a0e746207670bdcd236d2c2b770c440f62370eb623dc5"
+
+[[pack]]
 file = "c64-memory.en.ksdoc"
 id = "c64-memory"
 lang = "en"
