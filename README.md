@@ -2,7 +2,7 @@
 
 Documentation written for Kernal Studio, the C64
 development environment, as sources of documentation packs (`.ksdoc`). The format is
-described in Kernal Studio's decision record `docs/decisions/0030-documentation-packs.md`.
+described in Kernal Studio's decision record `docs/decisions/0048-documentation-packs.md`.
 
 | Document | Identifier | Languages | Content |
 |----------|------------|-----------|---------|
