@@ -1,0 +1,55 @@
+# Compiler un programme {#building}
+
+**F7** compile le fichier principal. **F5** le compile, puis l’exécute. Les fichiers sont d’abord enregistrés. Le programme est écrit dans le dossier `build` du projet, dans un fichier `.prg`.
+
+## Erreurs et avertissements {#build-errors}
+
+Le panneau **Sortie du compilateur** donne le résultat. Cliquer sur un message pour ouvrir le fichier à cette ligne.
+
+![Un symbole inconnu, trouvé par l’assembleur](images/build-errors.png)
+
+**Journal de l’assembleur** montre le texte complet écrit par l’assembleur.
+
+## Les assembleurs {#assemblers}
+
+| | KernalKompiler | KickAss |
+|---|---|---|
+| Installation | inclus | Java et `KickAss.jar`, à installer séparément |
+| Propose | constantes, étiquettes, données, textes, imports, conditions, opcodes illégaux | la même chose, avec macros, boucles et scripts |
+
+Ce que KernalKompiler accepte est aussi valable pour KickAss : un projet peut commencer avec le premier et passer au second sans être réécrit. Le [manuel de KernalKompiler](kernalkompiler#introduction) décrit tout le langage.
+
+Pour utiliser KickAss, indiquer l’emplacement de `KickAss.jar` dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur**, puis le choisir dans les [paramètres du projet](#project-settings).
+
+## Utiliser les dessins et la musique {#using-assets}
+
+Les éditeurs de sprites, de fontes, d’images et de musique écrivent un source à côté du dessin. L’importer à l’endroit où ses données doivent aller :
+
+```asm
+* = $3000 "Sprites"
+#import "assets/ship.sprites.asm"
+```
+
+Le bouton **Copier la ligne d’import** de ces éditeurs donne la ligne à coller.
+
+## Le BASIC {#building-basic}
+
+Un programme BASIC se saisit comme du texte, une ligne numérotée après l’autre. Les codes de contrôle ont des noms lisibles : `{CLR}`, `{DOWN}`, `{F1}`. Le dialecte est celui de l’ordinateur du projet : V2, 7.0 ou 3.5.
+
+Le programme est vérifié avant son exécution : syntaxe, types, lignes manquantes, nombres hors limites, et pièges comme un mot-clé caché dans le nom d’une variable.
+
+![Le nom SCORE contient le mot-clé OR](images/basic-check.png)
+
+Le [manuel du BASIC V2](basic-v2#introduction) décrit le langage.
+
+## Distribuer un programme {#distributing}
+
+Le fichier PRG fonctionne sur n’importe quel émulateur. Dans les paramètres du projet, les cases de **Créer aussi, à côté du PRG** ajoutent à chaque compilation :
+
+| Fichier | Machines | Sur la machine |
+|---|---|---|
+| Disquette (D64) | toutes | `LOAD"*",8,1` puis `RUN` |
+| Cassette (TAP) | toutes | `LOAD` puis `RUN` |
+| Cartouche (CRT) | C64 | démarre toute seule |
+
+La Sortie du compilateur rappelle les commandes à saisir. Quand un fichier ne peut pas être créé, un avertissement dit pourquoi, et le programme est compilé malgré tout.

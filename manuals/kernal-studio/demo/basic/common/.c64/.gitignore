@@ -1,0 +1,6 @@
+# Debugger state (breakpoints, watches), personal
+/debug.toml
+# Folded blocks of the editor, personal
+/folds.toml
+# Areas and tabs of the editor view, personal
+/session.toml

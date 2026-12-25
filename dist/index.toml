@@ -145,6 +145,24 @@ size = 4738
 sha256 = "d802242dab7179188c5920ef31da31cced36f198b0a2c7c9e064bbfd34f25a11"
 
 [[pack]]
+file = "kernal-studio.en.ksdoc"
+id = "kernal-studio"
+lang = "en"
+title = "Kernal Studio manual"
+version = "1.0.0"
+size = 3497475
+sha256 = "2641c9128aa12efa31d510a55e2385f3b70e37986f38050ae519c2dda39affe9"
+
+[[pack]]
+file = "kernal-studio.fr.ksdoc"
+id = "kernal-studio"
+lang = "fr"
+title = "Manuel de Kernal Studio"
+version = "1.0.0"
+size = 3686617
+sha256 = "f3c59815f8e6847d8a999309812766862785d91c086d09cb846821c716df500e"
+
+[[pack]]
 file = "kernal.en.ksdoc"
 id = "kernal"
 lang = "en"
