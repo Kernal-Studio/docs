@@ -2,6 +2,8 @@
 """Screenshots of the Kernal Studio manual, taken without a human.
 
     scripts/shots.py status                    what the changes of the IDE may have outdated
+    scripts/shots.py status --since REV        what the changes since this commit of the IDE outdate
+    scripts/shots.py check                     languages, pictures and labels agree (run by the CI)
     scripts/shots.py take [--stale] [--lang en,fr] [NAME...]
     scripts/shots.py reviewed PAGE...|--all    the text of these pages is up to date
 
@@ -34,7 +36,10 @@ import tomllib
 import unicodedata
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageGrab
+try:
+    from PIL import Image, ImageChops, ImageGrab
+except ImportError:
+    Image = None  # Only `take` needs it.
 
 REPO = Path(__file__).resolve().parent.parent
 MANUAL = REPO / "manuals" / "kernal-studio"
@@ -201,6 +206,23 @@ def unknown_labels(lang, pages):
             if parts[0] in known:
                 out += [f'{lang}/{page}.md: "{menu}": no label "{t}"' for t in parts if t not in known]
     return sorted(set(out))
+
+
+def status_since(rev, pages, shots):
+    """What the changes since a commit of the IDE outdate, whatever was reviewed or taken."""
+    if changed_since(rev) is None:
+        raise SystemExit(f"{rev}: unknown commit of {STUDIO}")
+    for title, uses in (
+        ("Pages to read again:", {p: d["uses"] for p, d in pages.items()}),
+        ("Pictures to take again:", {n: uses_of(n, shots, pages) for n in shots}),
+    ):
+        found = [(name, outdated(rev, u)) for name, u in uses.items()]
+        found = [(name, why) for name, why in found if why]
+        if found:
+            print(title)
+        for name, why in found:
+            print(f"  {name}: {', '.join(why[:4])}{' …' if len(why) > 4 else ''}")
+    return 0
 
 
 def check(langs, pages, shots):
@@ -582,10 +604,11 @@ def take_all(jobs, shots, debug, build):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument("action", choices=["status", "take", "reviewed"])
+    parser.add_argument("action", choices=["status", "check", "take", "reviewed"])
     parser.add_argument("names", nargs="*")
     parser.add_argument("--lang", help="languages, separated by commas (default: all)")
     parser.add_argument("--stale", action="store_true", help="only the shots that may be outdated")
+    parser.add_argument("--since", metavar="REV", help="status: compare with this commit of the IDE")
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--no-build", action="store_true", help="use the IDE as it was last built")
     parser.add_argument("--debug", type=Path, help="also save the whole screens, in points, in this folder")
@@ -596,6 +619,12 @@ def main():
     unknown += [l for l in langs if l not in languages()]
     if unknown:
         parser.error("unknown: " + ", ".join(unknown))
+    if a.action == "check":
+        problems = check(langs, pages, shots)
+        print("\n".join(f"PROBLEM: {p}" for p in problems) or "The manual is consistent.")
+        return 1 if problems else 0
+    if a.action == "status" and a.since:
+        return status_since(a.since, pages, shots)
     if a.action == "status":
         return status(langs, pages, shots)
     if a.action == "reviewed":
@@ -606,6 +635,8 @@ def main():
         lock["pages"].update({p: head() for p in (pages if a.all else a.names)})
         write_lock(lock)
         return 0
+    if Image is None:
+        parser.error("take needs Pillow (python3-pil)")
     if a.stale:
         jobs = [(n, l) for n, l, _ in stale_shots(langs, pages, shots) if not a.names or n in a.names]
     elif a.names or a.all:
