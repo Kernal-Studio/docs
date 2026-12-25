@@ -46,4 +46,4 @@ Ouvrir **Fichier ▸ Paramètres… ▸ Outils ▸ Documentation**, choisir **Af
 
 ## Essayer l’exemple {#example}
 
-Le projet Star Drift s’ouvre avec **Fichier ▸ Ouvrir un projet…** une fois son dossier sur l’ordinateur. Son source utilise l’essentiel de ce que décrit ce manuel : des sprites, une fonte, une image, une musique, des régions à replier.
+Le projet Star Drift se trouve à l’adresse `https://github.com/Kernal-Studio/demo-project` : choisir **Code**, puis **Download ZIP**, le décompresser et ouvrir son dossier avec **Fichier ▸ Ouvrir un projet…**. Son source utilise l’essentiel de ce que décrit ce manuel : des sprites, une fonte, une image, une musique, des régions à replier.

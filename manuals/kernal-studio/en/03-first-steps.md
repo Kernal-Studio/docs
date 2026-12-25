@@ -46,4 +46,4 @@ Open **File ▸ Settings… ▸ Tools ▸ Documentation**, choose **Show the ava
 
 ## Try the example {#example}
 
-The Star Drift project can be opened with **File ▸ Open project…** once its folder is on the computer. Its source uses most of what this manual describes: sprites, a font, a picture, a tune, folding regions.
+The Star Drift project is at `https://github.com/Kernal-Studio/demo-project`: choose **Code**, then **Download ZIP**, unpack it, and open its folder with **File ▸ Open project…**. Its source uses most of what this manual describes: sprites, a font, a picture, a tune, folding regions.

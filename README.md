@@ -56,7 +56,8 @@ monitors, `;` comments), ` ```basic `, or ` ```text ` for output, tables and dia
 `manuals/kernal-studio` describes the application. Its pictures are taken by a script, in every
 language of its `manual.toml`, with the interface in that language (Linux; needs `xvfb`,
 `xdotool`, `bubblewrap`, Python with Pillow, the ROMs named in the `c64.toml` of Kernal Studio, and
-the example project Star Drift next to this repository, or
+the example project [Star Drift](https://github.com/Kernal-Studio/demo-project) in a folder named
+`StarDrift` next to this repository, or
 `STARDRIFT=/path`):
 
 ```bash
