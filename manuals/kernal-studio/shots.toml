@@ -1,0 +1,253 @@
+# Pages and pictures of the manual, for scripts/shots.py.
+#
+# [page.NAME]  one per file NAME.md. `uses`: the sources of kernal-studio it describes
+#              (patterns; * also matches /). When one changes, the page is to be read again.
+# [shot.NAME]  one per picture, shown with ![Caption](images/NAME.png). It depends on the sources
+#              of the pages that show it, or on its own `uses`.
+#
+#   project    sample project: "stardrift" (default, the public demo next to this repository),
+#              a folder of demo/, or "" for none
+#   tabs       files opened ("path" or "path:line") or documentation pages ("id#anchor")
+#   contents   true: contents beside the documentation page
+#   panels     panels open, from top to bottom in each bar (default ["files"])
+#   floating   panels in a window
+#   ide        other keys of [ide] in c64.toml
+#   files      files written in the project: { "name" = "content" }
+#   replace    texts changed in its files: { "name" = ["old", "new"] }
+#   git        makes a repository with a first commit, then changes texts as `replace`
+#   steps      what to do, see Session.step in shots.py. Labels in English: they are translated
+#   keep_mouse true: leave the pointer where it is (tooltips)
+#   crop       [x, y, width, height] of the picture, in points of the 1280x800 screen
+#   tolerance  pixels that may differ from the previous picture (default 60), for what moves
+
+# --- Pages ------------------------------------------------------------------
+
+[page.01-introduction]
+uses = ["README.md", "features.md"]
+
+[page.02-installation]
+uses = ["README.md", "packaging/*", "c64-ide/src/about_ui.rs", "c64-ide/src/update.rs", "docs/decisions/0003*", "docs/decisions/0004*", "docs/decisions/0005*"]
+
+[page.03-first-steps]
+uses = ["c64-ide/src/project.rs", "c64-ide/src/settings_ui.rs", "c64-ide/src/rom_id.rs", "c64-ide/src/config.rs", "docs/decisions/0005*", "docs/decisions/0006*"]
+
+[page.04-interface]
+uses = ["c64-ide/src/layout.rs", "c64-ide/src/toolbar.rs", "c64-ide/src/finder.rs", "c64-ide/src/palette.rs", "c64-ide/src/areas.rs", "c64-ide/src/title_bar.rs", "docs/decisions/0037*", "docs/decisions/0040*", "docs/decisions/0041*", "docs/decisions/0042*"]
+
+[page.05-projects]
+uses = ["c64-ide/src/project*.rs", "c64-ide/src/new_file.rs", "c64-ide/src/imports.rs", "docs/decisions/0006*", "docs/decisions/0028*", "docs/decisions/0038*"]
+
+[page.06-editor]
+uses = ["c64-ide/src/document.rs", "c64-ide/src/folding.rs", "c64-ide/src/find.rs", "c64-ide/src/project_search.rs", "c64-ide/src/indent.rs", "c64-ide/src/definition.rs", "c64-ide/src/address_link.rs", "c64-ide/src/help_topic.rs", "c64-ide/src/highlight/*", "docs/decisions/003[4567]*"]
+
+[page.07-building]
+uses = ["c64-ide/src/compile.rs", "c64-toolchain/src/basic/*", "c64-toolchain/src/builtin/mod.rs", "c64-toolchain/src/lib.rs", "docs/decisions/0025*", "docs/decisions/0026*", "docs/decisions/0027*", "docs/decisions/0028*"]
+
+[page.08-emulator]
+uses = ["c64-ide/src/emu_ui.rs", "c64-ide/src/keymap.rs", "c64-ide/src/keyboard_ui.rs", "c64-ide/src/joystick.rs", "c64-ide/src/video.rs", "docs/decisions/0011*", "docs/decisions/0013*", "docs/decisions/0015*", "docs/decisions/0016*", "docs/decisions/0017*", "docs/decisions/0021*", "docs/decisions/0022*", "docs/decisions/0024*"]
+
+[page.09-media]
+uses = ["c64-ide/src/program_ui.rs", "c64-core/src/cartridge.rs", "c64-core/src/tape.rs", "c64-core/src/image.rs", "docs/decisions/0017*", "docs/decisions/0018*", "docs/decisions/0019*", "docs/decisions/0020*", "docs/decisions/0023*"]
+
+[page.10-snapshots]
+uses = ["c64-ide/src/snapshots_ui.rs", "c64-ide/src/rewind.rs", "docs/decisions/0014*"]
+
+[page.11-debugger]
+uses = ["c64-ide/src/breakpoints.rs", "c64-ide/src/emu_ui.rs", "c64-ide/src/memory_*.rs", "c64-ide/src/sid_ui.rs", "c64-ide/src/vic_ui.rs", "c64-ide/src/ted_ui.rs", "c64-ide/src/drive_ui.rs", "c64-ide/src/calc.rs", "c64-debug/src/*", "docs/decisions/0029*", "docs/decisions/003[0123]*"]
+
+[page.12-graphics]
+uses = ["c64-ide/src/asset_ui.rs", "c64-ide/src/bitmap_ui.rs", "c64-ide/src/pixel_tool.rs", "c64-ide/src/assets/sprites.rs", "c64-ide/src/assets/font.rs", "c64-ide/src/assets/bitmap.rs", "docs/decisions/0045*", "docs/decisions/0046*"]
+
+[page.13-music]
+uses = ["c64-ide/src/music_ui.rs", "c64-ide/src/assets/music*", "c64-ide/src/assets/sid_file.rs", "docs/decisions/0047*"]
+
+[page.14-git]
+uses = ["c64-ide/src/git.rs", "c64-ide/src/git_ui.rs", "c64-ide/src/diff.rs", "docs/decisions/0039*"]
+
+[page.15-documentation]
+uses = ["c64-ide/src/help_ui.rs", "c64-ide/src/docs_ui.rs", "c64-ide/src/doc_download.rs", "docs/decisions/0048*", "docs/decisions/0049*"]
+
+[page.16-settings]
+uses = ["c64-ide/src/settings_ui.rs", "c64-ide/src/theme*.rs", "c64-ide/src/fonts.rs", "docs/decisions/0005*", "docs/decisions/0043*"]
+
+[page.17-shortcuts]
+uses = ["features.md", "c64-ide/src/keymap.rs", "docs/decisions/0015*"]
+
+[page.18-troubleshooting]
+uses = ["features.md", "c64-ide/src/config.rs", "docs/decisions/0005*"]
+
+# --- Pictures ---------------------------------------------------------------
+
+[shot.welcome]
+project = ""
+
+[shot.first-run]
+panels = ["files", "compiler", "screen"]
+tabs = ["main.asm:12"]
+steps = ["key F5", "wait 2.2"]
+tolerance = 6000
+
+[shot.settings-roms]
+steps = ["command Settings…", "wait 1", "click 270 382", "wait 1"]
+crop = [180, 85, 930, 640]
+
+[shot.new-project]
+project = ""
+steps = ["command New project…", "wait 1", "type StarDrift", "wait 0.5"]
+crop = [240, 200, 800, 380]
+
+[shot.main-window]
+tabs = ["main.asm:12", "assets/ship.sprites", "assets/theme.music"]
+panels = ["files", "compiler", "screen", "cpu"]
+steps = ["key F5", "wait 9"]
+files = { ".c64/debug.toml" = "watches = []\n[[breakpoint]]\nfile = \"main.asm\"\nline = 48\nfrom = 60\n" }
+tolerance = 900
+
+[shot.search]
+steps = ["key ctrl+space", "type sprite", "wait 1"]
+crop = [240, 45, 800, 500]
+
+[shot.split-view]
+tabs = ["main.asm:12", "assets/ship.sprites"]
+steps = ["right 455 98", "wait 0.5", "click 514 175", "wait 0.7"]
+
+[shot.project-settings]
+steps = ["command Project settings…", "wait 1"]
+crop = [400, 90, 480, 620]
+
+[shot.folding]
+tabs = ["main.asm:12"]
+steps = ["key shift+F4", "wait 0.5"]
+crop = [320, 80, 700, 620]
+
+[shot.hover-help]
+tabs = ["main.asm:12"]
+steps = ["move 439 510", "wait 2"]
+keep_mouse = true
+crop = [320, 80, 760, 700]
+
+[shot.project-search]
+steps = ["key ctrl+shift+h", "wait 1", "type SCREEN", "wait 0.5", "key Tab"]
+crop = [240, 50, 800, 500]
+
+[shot.build-errors]
+tabs = ["main.asm:12"]
+panels = ["files", "compiler"]
+replace = { "main.asm" = ["jsr draw_title", "jsr draw_titel"] }
+steps = ["key F7", "wait 2"]
+
+[shot.basic-check]
+project = "basic"
+tabs = ["guess.bas"]
+panels = ["files", "compiler"]
+replace = { "guess.bas" = ["30 T=0", "30 SCORE=0"] }
+steps = ["key F7", "wait 2"]
+
+[shot.plus4]
+project = "basic"
+tabs = ["guess.bas"]
+panels = ["screen", "ted"]
+files = { ".c64/project.toml" = "name = \"Guess\"\nmain = \"guess.bas\"\nmachine = \"plus4\"\n" }
+steps = ["key F5", "wait 6"]
+tolerance = 6000
+
+[shot.joystick]
+panels = ["joystick"]
+crop = [815, 60, 465, 740]
+
+[shot.keyboard]
+panels = ["keyboard"]
+crop = [0, 500, 1280, 300]
+
+[shot.beam]
+panels = ["screen"]
+steps = ["key F5", "wait 9", "click 1000 163", "wait 0.8"]
+files = { ".c64/debug.toml" = "watches = []\n[[breakpoint]]\nfile = \"main.asm\"\nline = 48\nfrom = 60\n" }
+
+[shot.drive-menu]
+panels = []
+steps = ["menu Emulator", "wait 0.5", "click 330 370", "wait 0.8"]
+crop = [240, 0, 640, 780]
+
+[shot.snapshots]
+panels = ["snapshots", "screen"]
+steps = ["key F5", "wait 9", "click 120 587", "tr Title", "click 293 587", "wait 1"]
+files = { ".c64/debug.toml" = "watches = []\n[[breakpoint]]\nfile = \"main.asm\"\nline = 48\nfrom = 60\n" }
+tolerance = 900
+
+[shot.debugger]
+panels = ["screen", "cpu", "watches", "memory"]
+steps = ["key F5", "wait 9"]
+files = { ".c64/debug.toml" = "watches = [\"ship_x\", \"ship_y\", \"frame\"]\n[[breakpoint]]\nfile = \"main.asm\"\nline = 48\nfrom = 60\n" }
+
+[shot.breakpoints]
+panels = ["disasm", "stack", "breakpoints", "history"]
+steps = ["key F5", "wait 9"]
+files = { ".c64/debug.toml" = "watches = []\n[[breakpoint]]\nfile = \"main.asm\"\nline = 48\nfrom = 60\n[[breakpoint]]\naddress = \"$D020\"\naccess = \"write\"\ncondition = \"a == 7\"\n" }
+
+[shot.basic-debugger]
+project = "basic"
+tabs = ["guess.bas"]
+panels = ["screen", "watches"]
+files = { ".c64/debug.toml" = "watches = [\"G\", \"T\", \"G*2\"]\n[[breakpoint]]\nfile = \"guess.bas\"\nline = 6\n" }
+steps = ["key F5", "wait 5", "click 1027 320", "type 50", "wait 0.5", "key Return", "wait 2"]
+tolerance = 6000
+
+[shot.sid-voices]
+panels = ["sid"]
+steps = ["key F5", "wait 9"]
+files = { ".c64/debug.toml" = "watches = []\n[[breakpoint]]\nfile = \"main.asm\"\nline = 48\nfrom = 60\n" }
+tolerance = 900
+
+[shot.vic-memory]
+panels = ["vic"]
+steps = ["key F5", "wait 9"]
+files = { ".c64/debug.toml" = "watches = []\n[[breakpoint]]\nfile = \"main.asm\"\nline = 48\nfrom = 60\n" }
+
+[shot.drive-debugger]
+panels = ["screen", "drive_cpu", "drive_disasm", "drive_memory"]
+steps = ["command Drive 8 switched on", "wait 0.5", "key F8", "wait 9", "key F8", "wait 1"]
+tolerance = 20000
+
+[shot.calculator]
+steps = ["key F6", "wait 0.7", "click 628 193", "type d020", "wait 0.3"]
+crop = [460, 155, 370, 485]
+
+[shot.sprites]
+tabs = ["assets/ship.sprites"]
+
+[shot.font]
+tabs = ["assets/letters.font"]
+
+[shot.bitmap]
+tabs = ["assets/title.bitmap"]
+panels = []
+
+[shot.music]
+tabs = ["assets/theme.music"]
+panels = []
+
+[shot.git-panel]
+panels = ["files", "git"]
+tabs = ["main.asm:12"]
+steps = ["click 330 659", "wait 0.8"]
+[shot.git-panel.git]
+"main.asm" = ["lda #1\n", "lda #%00000001\n"]
+"notes.txt" = ["", "x\n"]
+
+[shot.documentation]
+tabs = ["vic-ii#registers", "main.asm"]
+contents = true
+panels = []
+
+[shot.settings-interface]
+steps = ["command Settings…", "wait 1", "click 270 272", "wait 0.8"]
+crop = [180, 85, 930, 640]
+
+[shot.settings-theme]
+steps = ["command Settings…", "wait 1", "click 270 293", "wait 0.8"]
+crop = [180, 85, 930, 640]
+
+[shot.settings-keyboard]
+steps = ["command Settings…", "wait 1", "click 270 447", "wait 0.8"]
+crop = [180, 85, 930, 640]

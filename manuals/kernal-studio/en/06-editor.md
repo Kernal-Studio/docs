@@ -1,0 +1,48 @@
+# The code editor {#editor}
+
+The editor colours assembly, BASIC V2, BASIC 7.0 (C128) and BASIC 3.5 (C16 and Plus/4). The margin shows the line numbers, the breakpoints, the line about to be executed and the lines changed since the last commit.
+
+## Folding {#folding}
+
+The arrows in the margin fold the blocks. In assembly, the lines indented under a label make a block. A region gathers what you want, under a name of your own:
+
+```asm
+//region Joystick in port 2
+move_ship:
+    lda $dc00
+    rts
+//endregion
+```
+
+![A source with all its blocks folded](images/folding.png)
+
+F4 folds or unfolds the block of the cursor, Shift+F4 folds everything, Ctrl+F4 unfolds everything.
+
+## Help on hover {#hover-help}
+
+Rest the pointer on an instruction: its action, flags, addressing modes, sizes and cycles appear. The mode used on the line is highlighted. Directives have their help too. **F1** opens the page of the word under the cursor.
+
+![The help of STA](images/hover-help.png)
+
+This help comes from the manuals: see [Get the manuals](#get-manuals).
+
+## Find and replace {#find-replace}
+
+Ctrl+F finds in the file, Ctrl+H replaces. F3 and Shift+F3 go to the next and the previous result. **Aa** matches the case, **Word** finds whole words only.
+
+Ctrl+Shift+F and Ctrl+Shift+H do the same in the whole project. Before replacing, each line is shown as it will be: untick the lines or the files to leave alone.
+
+![Replacing in the whole project](images/project-search.png)
+
+## Moving around {#navigation}
+
+| Keys | Goes to |
+|---|---|
+| F2 or Ctrl+click | the definition of a label, a constant, a macro, an imported file, or the BASIC line named by GOTO or GOSUB |
+| Alt+Left | the place before the jump |
+| Ctrl+G | a line, or `line:column` |
+| Ctrl+Shift+click | the address or the name, in the Memory panel |
+
+## Indentation {#indentation}
+
+A new line starts like the previous one. Tab and Shift+Tab move the selected lines. The width of a tab, and the choice between tabs and spaces, are in **File ▸ Settings… ▸ Editor**.
