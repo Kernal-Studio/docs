@@ -1,0 +1,49 @@
+# Builds the packs again from the sources and checks them: links, languages, pictures and
+# labels of the manual of Kernal Studio. dist/ is what the application downloads: it must
+# be the result of scripts/build.sh. The tools come from the develop branch of the IDE.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    env:
+      KERNAL_STUDIO: ${{ github.workspace }}/kernal-studio
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: docs
+      - uses: actions/checkout@v7
+        with:
+          repository: Kernal-Studio/kernal-studio
+          ref: develop
+          path: kernal-studio
+      - name: Update Rust
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: kernal-studio
+      - name: Manual of Kernal Studio
+        run: docs/scripts/shots.py check
+      - name: Build and check the packs
+        run: docs/scripts/build.sh
+      - name: dist/ is up to date
+        working-directory: docs
+        run: |
+          if [ -n "$(git status --porcelain dist)" ]; then
+            git status --short dist
+            echo "::error::dist/ is not the result of the sources: run scripts/build.sh and commit dist/."
+            exit 1
+          fi
