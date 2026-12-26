@@ -11,6 +11,7 @@ On macOS, Cmd replaces Ctrl, except in Ctrl+Space and Ctrl+Tab. When the C64 has
 | Ctrl+S, Ctrl+Shift+S | save, save all |
 | Ctrl+W | close the tab |
 | Ctrl+Tab, Ctrl+Shift+Tab | next tab, previous tab |
+| Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z | undo, redo |
 | Ctrl+F, Ctrl+H | find, replace |
 | F3, Shift+F3 | next result, previous result |
 | Ctrl+Shift+F, Ctrl+Shift+H | find, replace in the project |

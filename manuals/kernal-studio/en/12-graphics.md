@@ -1,6 +1,6 @@
 # Sprites, fonts and pictures {#graphics}
 
-Drawings are files of the project, opened in tabs like sources. They are saved at each change, and Ctrl+Z undoes.
+Drawings are files of the project, opened in tabs like sources. They are saved at each change, Ctrl+Z undoes and Ctrl+Y redoes.
 
 ## From the drawing to the program {#asset-exports}
 
@@ -44,7 +44,7 @@ A `.bitmap` file is a high resolution picture of 320 × 200 pixels. The C64 show
 | R | rectangle | G | grid |
 | O | ellipse | 0-9, A-F | colour 1 (with Shift: colour 2) |
 | K | fill | + and - | zoom |
-| S | select | Ctrl+Z | undo |
+| S | select | Ctrl+Z, Ctrl+Y | undo, redo |
 
 The left button paints with colour 1, the right one with colour 2. The wheel zooms, the middle button moves the picture. Shift+click takes the colour under the pointer. **Dithering** paints every other pixel, to mix two colours.
 

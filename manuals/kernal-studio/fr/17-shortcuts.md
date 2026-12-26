@@ -11,6 +11,7 @@ Sur macOS, Cmd remplace Ctrl, sauf dans Ctrl+Espace et Ctrl+Tab. Quand le C64 a 
 | Ctrl+S, Ctrl+Maj+S | enregistrer, enregistrer tout |
 | Ctrl+W | fermer l’onglet |
 | Ctrl+Tab, Ctrl+Maj+Tab | onglet suivant, onglet précédent |
+| Ctrl+Z, Ctrl+Y ou Ctrl+Maj+Z | annuler, rétablir |
 | Ctrl+F, Ctrl+H | rechercher, remplacer |
 | F3, Maj+F3 | résultat suivant, résultat précédent |
 | Ctrl+Maj+F, Ctrl+Maj+H | rechercher, remplacer dans le projet |

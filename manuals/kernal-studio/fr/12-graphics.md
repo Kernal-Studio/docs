@@ -1,6 +1,6 @@
 # Sprites, fontes et images {#graphics}
 
-Les dessins sont des fichiers du projet, ouverts dans des onglets comme les sources. Ils sont enregistrés à chaque modification, et Ctrl+Z annule.
+Les dessins sont des fichiers du projet, ouverts dans des onglets comme les sources. Ils sont enregistrés à chaque modification, Ctrl+Z annule et Ctrl+Y rétablit.
 
 ## Du dessin au programme {#asset-exports}
 
@@ -44,7 +44,7 @@ Un fichier `.bitmap` est une image haute résolution de 320 × 200 pixels. Le C6
 | R | rectangle | G | grille |
 | O | ellipse | 0-9, A-F | couleur 1 (avec Maj : couleur 2) |
 | K | remplir | + et - | zoom |
-| S | sélectionner | Ctrl+Z | annuler |
+| S | sélectionner | Ctrl+Z, Ctrl+Y | annuler, rétablir |
 
 Le bouton gauche peint avec la couleur 1, le droit avec la couleur 2. La molette zoome, le bouton du milieu déplace l’image. Maj+clic prend la couleur sous le pointeur. **Tramage** peint un pixel sur deux, pour mélanger deux couleurs.
 
