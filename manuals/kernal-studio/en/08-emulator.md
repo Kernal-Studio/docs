@@ -37,13 +37,13 @@ The panel **C64 keyboard** draws the keyboard of the machine, with its graphic s
 
 ## Full screen and CRT effect {#crt}
 
-**View ▸ Emulated screen in full screen** (Ctrl+Shift+M) shows only the picture of the machine, which then has the keyboard, Escape included. The same keys go back to the IDE, as does the button that appears at the top when the mouse moves. A program that stops on a breakpoint brings the IDE back too.
+**View ▸ Emulated screen in full screen** (Ctrl+Shift+M) shows only the picture of the machine, which then has the keyboard, Escape included. The same keys go back to the IDE, as does the button that appears at the top when the mouse moves. A program that stops on a breakpoint brings the IDE back too. On a C128, a second button shows the other screen, 40 or 80 columns.
 
 The CRT effect gives the screen the look of a tube monitor. It is off at first: tick **Show the CRT effect** in **File ▸ Settings… ▸ Emulator ▸ Screen**. The sliders set the scanlines, the width of the beam, the curvature and the color bleed; the screen behind the window follows them at once.
 
 ![The settings of the CRT effect](images/settings-screen.png)
 
-The lines show once the screen is enlarged to about twice its size, and best in full screen. Screenshots and videos keep the plain picture.
+The lines show once the screen is enlarged to about twice its size, and best in full screen. Screenshots and videos keep the plain picture. The 80-column screen of the C128 has no color bleed, and the effect is off while **Show the beam position** is ticked.
 
 ## Joysticks {#joysticks}
 
