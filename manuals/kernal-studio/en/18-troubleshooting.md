@@ -36,6 +36,20 @@ Give the location of `KickAss.jar` in **File ▸ Settings… ▸ Tools ▸ Assem
 
 The emulator can be wrong. Please report it, with the smallest program that shows the difference.
 
+## Kernal Studio stopped unexpectedly {#problem-crash}
+
+Unsaved changes are kept apart every two seconds. After a crash or a power cut, they are offered when the project is next opened:
+
+| Choice | Effect |
+|---|---|
+| **Restore** | Opens the files with their changes, not saved yet. Ctrl+Z goes back to the file on disk |
+| **Discard the changes** | Forgets them for good |
+| **Later** | Asks again at the next opening of the project |
+
+If a file changed on disk since, a bar asks which version to keep: see [Files changed by another program](#changed-files).
+
+A crash also leaves a report. **Copy the last crash report**, in **Help ▸ About Kernal Studio**, copies it to paste it in a message. Nothing is sent by itself.
+
 ## Report a problem {#report}
 
-Problems are reported at `https://github.com/Kernal-Studio/kernal-studio/issues`. Give the system, the version (**Help ▸ About Kernal Studio**) and the steps that lead to the problem. Please do not attach ROMs or copyrighted programs.
+Problems are reported at `https://github.com/Kernal-Studio/kernal-studio/issues`. Give the system, the version (**Help ▸ About Kernal Studio**), the steps that lead to the problem and, after a crash, its [report](#problem-crash). Please do not attach ROMs or copyrighted programs.
