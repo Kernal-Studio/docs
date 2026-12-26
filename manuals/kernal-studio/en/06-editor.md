@@ -1,6 +1,6 @@
 # The code editor {#editor}
 
-The editor colours assembly, BASIC V2, BASIC 7.0 (C128) and BASIC 3.5 (C16 and Plus/4). The margin shows the line numbers, the breakpoints, the line about to be executed and the lines changed since the last commit.
+The editor colours assembly, BASIC V2, BASIC 7.0 (C128) and BASIC 3.5 (C16 and Plus/4). The margin shows the line numbers, the breakpoints, the line about to be executed, the lines changed since the last commit and the [errors of the last build](#build-errors).
 
 ## Folding {#folding}
 
@@ -17,6 +17,16 @@ move_ship:
 ![A source with all its blocks folded](images/folding.png)
 
 F4 folds or unfolds the block of the cursor, Shift+F4 folds everything, Ctrl+F4 unfolds everything.
+
+## Completion {#completion}
+
+A list opens under the word being typed. It suggests what fits this place: instructions and directives, labels, constants, macros and functions of the whole project, or the BASIC keywords of the computer of the project.
+
+![Names of the project that contain "title"](images/completion.png)
+
+Nothing is chosen at first, so Enter and Tab keep their usual effect. The down arrow enters the list, Enter or Tab inserts the chosen word, Escape closes the list. A click inserts a word too.
+
+**Ctrl+Shift+Space** opens the list at any time, with its first word already chosen. To have it only on demand, untick **Suggest words while typing** in **File ▸ Settings… ▸ Editor**.
 
 ## Help on hover {#hover-help}
 

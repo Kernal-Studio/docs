@@ -5,9 +5,9 @@
 | Page | Content |
 |---|---|
 | Language | language of the interface |
-| Editor | font, width and kind of indentation |
+| Editor | font, width and kind of indentation, completion |
 | Appearance | interface, editor theme, toolbar |
-| Emulator | default machine, ROMs, keyboard, joystick |
+| Emulator | default machine, screen, ROMs, keyboard, joystick |
 | Tools | KickAss, VICE and tests, documentation |
 
 ## Appearance {#appearance}

@@ -36,6 +36,20 @@ Indiquer l’emplacement de `KickAss.jar` dans **Fichier ▸ Paramètres… ▸ 
 
 L’émulateur peut se tromper. Merci de le signaler, avec le plus petit programme qui montre la différence.
 
+## Kernal Studio s’est arrêté tout seul {#problem-crash}
+
+Les modifications non enregistrées sont mises de côté toutes les deux secondes. Après un plantage ou une coupure de courant, elles sont proposées à la prochaine ouverture du projet :
+
+| Choix | Effet |
+|---|---|
+| **Restaurer** | Ouvre les fichiers avec leurs modifications, pas encore enregistrées. Ctrl+Z revient au fichier du disque |
+| **Abandonner les modifications** | Les oublie définitivement |
+| **Plus tard** | Redemande à la prochaine ouverture du projet |
+
+Si un fichier a changé sur le disque entre-temps, une barre demande quelle version garder : voir [Fichiers modifiés par un autre programme](#changed-files).
+
+Un plantage laisse aussi un rapport. **Copier le dernier rapport de plantage**, dans **Aide ▸ À propos de Kernal Studio**, le copie pour le coller dans un message. Rien n’est envoyé tout seul.
+
 ## Signaler un problème {#report}
 
-Les problèmes se signalent sur `https://github.com/Kernal-Studio/kernal-studio/issues`. Donner le système, la version (**Aide ▸ À propos de Kernal Studio**) et les étapes qui mènent au problème. Ne joindre ni ROM ni programmes soumis au droit d’auteur.
+Les problèmes se signalent sur `https://github.com/Kernal-Studio/kernal-studio/issues`. Donner le système, la version (**Aide ▸ À propos de Kernal Studio**), les étapes qui mènent au problème et, après un plantage, son [rapport](#problem-crash). Ne joindre ni ROM ni programmes soumis au droit d’auteur.

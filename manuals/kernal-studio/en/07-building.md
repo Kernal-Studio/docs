@@ -6,6 +6,8 @@
 
 The **Compiler output** panel gives the result. Click a message to open the file at this line.
 
+In the editor, the word at fault is underlined and the number of its line framed: red for an error, orange for a warning. Rest the pointer on either to read the message. A mark goes away as soon as its line changes; the others stay until the next build. A folded block shows the marks of its hidden lines.
+
 ![An unknown symbol, found by the assembler](images/build-errors.png)
 
 **Assembler log** shows the full text written by the assembler.

@@ -38,13 +38,13 @@ uses = ["c64-ide/src/layout.rs", "c64-ide/src/toolbar.rs", "c64-ide/src/finder.r
 uses = ["c64-ide/src/project*.rs", "c64-ide/src/new_file.rs", "c64-ide/src/imports.rs", "docs/decisions/0006*", "docs/decisions/0028*", "docs/decisions/0038*"]
 
 [page.06-editor]
-uses = ["c64-ide/src/document.rs", "c64-ide/src/folding.rs", "c64-ide/src/find.rs", "c64-ide/src/project_search.rs", "c64-ide/src/indent.rs", "c64-ide/src/definition.rs", "c64-ide/src/address_link.rs", "c64-ide/src/help_topic.rs", "c64-ide/src/highlight/*", "docs/decisions/003[4567]*"]
+uses = ["c64-ide/src/document.rs", "c64-ide/src/folding.rs", "c64-ide/src/find.rs", "c64-ide/src/project_search.rs", "c64-ide/src/indent.rs", "c64-ide/src/definition.rs", "c64-ide/src/address_link.rs", "c64-ide/src/help_topic.rs", "c64-ide/src/completion.rs", "c64-ide/src/highlight/*", "docs/decisions/003[4567]*"]
 
 [page.07-building]
-uses = ["c64-ide/src/compile.rs", "c64-toolchain/src/basic/*", "c64-toolchain/src/builtin/mod.rs", "c64-toolchain/src/lib.rs", "docs/decisions/0025*", "docs/decisions/0026*", "docs/decisions/0027*", "docs/decisions/0028*"]
+uses = ["c64-ide/src/compile.rs", "c64-ide/src/build_marks.rs", "c64-toolchain/src/basic/*", "c64-toolchain/src/builtin/mod.rs", "c64-toolchain/src/lib.rs", "docs/decisions/0025*", "docs/decisions/0026*", "docs/decisions/0027*", "docs/decisions/0028*"]
 
 [page.08-emulator]
-uses = ["c64-ide/src/emu_ui.rs", "c64-ide/src/keymap.rs", "c64-ide/src/keyboard_ui.rs", "c64-ide/src/joystick.rs", "c64-ide/src/video.rs", "docs/decisions/0011*", "docs/decisions/0013*", "docs/decisions/0015*", "docs/decisions/0016*", "docs/decisions/0017*", "docs/decisions/0021*", "docs/decisions/0022*", "docs/decisions/0024*"]
+uses = ["c64-ide/src/emu_ui.rs", "c64-ide/src/emu_ui/full_screen.rs", "c64-ide/src/crt.rs", "c64-ide/src/keymap.rs", "c64-ide/src/keyboard_ui.rs", "c64-ide/src/joystick.rs", "c64-ide/src/video.rs", "docs/decisions/0011*", "docs/decisions/0013*", "docs/decisions/0015*", "docs/decisions/0016*", "docs/decisions/0017*", "docs/decisions/0021*", "docs/decisions/0022*", "docs/decisions/0024*", "docs/decisions/0051*"]
 
 [page.09-media]
 uses = ["c64-ide/src/program_ui.rs", "c64-core/src/cartridge.rs", "c64-core/src/tape.rs", "c64-core/src/image.rs", "docs/decisions/0017*", "docs/decisions/0018*", "docs/decisions/0019*", "docs/decisions/0020*", "docs/decisions/0023*"]
@@ -74,7 +74,7 @@ uses = ["c64-ide/src/settings_ui.rs", "c64-ide/src/theme*.rs", "c64-ide/src/font
 uses = ["features.md", "c64-ide/src/keymap.rs", "docs/decisions/0015*"]
 
 [page.18-troubleshooting]
-uses = ["features.md", "c64-ide/src/config.rs", "docs/decisions/0005*"]
+uses = ["features.md", "docs/decisions/0050*", "c64-ide/src/config.rs", "docs/decisions/0005*"]
 
 # --- Pictures ---------------------------------------------------------------
 
@@ -88,7 +88,7 @@ steps = ["key F5", "wait 2.2"]
 tolerance = 6000
 
 [shot.settings-roms]
-steps = ["command Settings…", "wait 1", "click 270 382", "wait 1"]
+steps = ["command Settings…", "wait 1", "click 270 402", "wait 1"]
 crop = [180, 85, 930, 640]
 
 [shot.new-project]
@@ -120,6 +120,11 @@ tabs = ["main.asm:12"]
 steps = ["key shift+F4", "wait 0.5"]
 crop = [320, 80, 700, 620]
 
+[shot.completion]
+tabs = ["main.asm:12"]
+steps = ["key End", "key Return", "type     lda title", "wait 1"]
+crop = [320, 80, 760, 500]
+
 [shot.hover-help]
 tabs = ["main.asm:12"]
 steps = ["move 439 510", "wait 2"]
@@ -134,7 +139,8 @@ crop = [240, 50, 800, 500]
 tabs = ["main.asm:12"]
 panels = ["files", "compiler"]
 replace = { "main.asm" = ["jsr draw_title", "jsr draw_titel"] }
-steps = ["key F7", "wait 2"]
+steps = ["key F7", "wait 2", "click 400 625", "wait 1", "move 490 320", "wait 2"]
+keep_mouse = true
 
 [shot.basic-check]
 project = "basic"
@@ -248,6 +254,11 @@ crop = [180, 85, 930, 640]
 steps = ["command Settings…", "wait 1", "click 270 293", "wait 0.8"]
 crop = [180, 85, 930, 640]
 
+[shot.settings-screen]
+steps = ["command Settings…", "wait 1", "click 270 382", "wait 0.5", "click 489 273", "wait 0.8"]
+crop = [180, 85, 930, 640]
+
+
 [shot.settings-keyboard]
-steps = ["command Settings…", "wait 1", "click 270 447", "wait 0.8"]
+steps = ["command Settings…", "wait 1", "click 270 467", "wait 0.8"]
 crop = [180, 85, 930, 640]

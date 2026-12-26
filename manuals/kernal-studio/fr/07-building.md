@@ -6,6 +6,8 @@
 
 Le panneau **Sortie du compilateur** donne le résultat. Cliquer sur un message pour ouvrir le fichier à cette ligne.
 
+Dans l’éditeur, le mot en cause est souligné et le numéro de sa ligne encadré : en rouge pour une erreur, en orange pour un avertissement. Laisser le pointeur sur l’un ou l’autre pour lire le message. Une marque disparaît dès que sa ligne change ; les autres restent jusqu’à la compilation suivante. Un bloc replié montre les marques de ses lignes cachées.
+
 ![Un symbole inconnu, trouvé par l’assembleur](images/build-errors.png)
 
 **Journal de l’assembleur** montre le texte complet écrit par l’assembleur.

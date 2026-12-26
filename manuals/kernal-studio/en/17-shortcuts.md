@@ -11,10 +11,12 @@ On macOS, Cmd replaces Ctrl, except in Ctrl+Space and Ctrl+Tab. When the C64 has
 | Ctrl+S, Ctrl+Shift+S | save, save all |
 | Ctrl+W | close the tab |
 | Ctrl+Tab, Ctrl+Shift+Tab | next tab, previous tab |
+| Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z | undo, redo |
 | Ctrl+F, Ctrl+H | find, replace |
 | F3, Shift+F3 | next result, previous result |
 | Ctrl+Shift+F, Ctrl+Shift+H | find, replace in the project |
 | Ctrl+G | go to line |
+| Ctrl+Shift+Space | suggest words |
 | F2 or Ctrl+click | go to definition |
 | Alt+Left | go back |
 | Ctrl+Shift+click | show the address in the Memory panel |
@@ -51,3 +53,4 @@ On macOS, Cmd replaces Ctrl, except in Ctrl+Space and Ctrl+Tab. When the C64 has
 | Ctrl+, | settings |
 | Ctrl+plus, Ctrl+minus, Ctrl+0 | larger text, smaller text, normal size |
 | Ctrl+Shift+Enter | full screen |
+| Ctrl+Shift+M | emulated screen in full screen, and back |

@@ -35,6 +35,16 @@ Le panneau **Clavier du C64** dessine le clavier de la machine, avec ses symbole
 
 ![Le clavier du C64 à l’écran](images/keyboard.png)
 
+## Plein écran et effet CRT {#crt}
+
+**Affichage ▸ Écran émulé en plein écran** (Ctrl+Maj+M) ne montre que l’image de la machine, qui reçoit alors le clavier, Échap compris. Le même raccourci revient à l’IDE, comme le bouton qui apparaît en haut quand la souris bouge. Un programme qui s’arrête sur un point d’arrêt ramène aussi l’IDE. Sur C128, un second bouton montre l’autre écran, 40 ou 80 colonnes.
+
+L’effet CRT donne à l’écran l’aspect d’un moniteur cathodique. Il est désactivé au départ : cocher **Afficher l’effet CRT** dans **Fichier ▸ Paramètres… ▸ Émulateur ▸ Écran**. Les curseurs règlent les lignes de balayage, la largeur du faisceau, la courbure et la bavure des couleurs ; l’écran derrière la fenêtre les suit aussitôt.
+
+![Les réglages de l’effet CRT](images/settings-screen.png)
+
+Les lignes apparaissent quand l’écran est agrandi à environ deux fois sa taille, et sont les plus nettes en plein écran. Les captures et les vidéos gardent l’image brute. L’écran 80 colonnes du C128 n’a pas de bavure des couleurs, et l’effet est coupé tant que **Afficher la position du faisceau** est coché.
+
 ## Manettes {#joysticks}
 
 La liste au-dessus de l’écran choisit le port de la manette jouée au clavier du PC : les flèches, et Ctrl droit pour tirer. La plupart des jeux utilisent le port 2. Tant qu’elle est branchée, ces touches ne saisissent plus rien sur le C64.

@@ -5,9 +5,9 @@
 | Page | Contenu |
 |---|---|
 | Langue | langue de l’interface |
-| Éditeur | police, largeur et type d’indentation |
+| Éditeur | police, largeur et type d’indentation, complétion |
 | Apparence | interface, thème de l’éditeur, barre d’outils |
-| Émulateur | machine par défaut, ROM, clavier, manette |
+| Émulateur | machine par défaut, écran, ROM, clavier, manette |
 | Outils | KickAss, VICE et tests, documentation |
 
 ## Apparence {#appearance}

@@ -24,6 +24,7 @@ Le clavier du PC est un piano. Sur un clavier AZERTY, la rangée du W donne une 
 | Inser, Retour arrière | décaler les lignes |
 | Ctrl+Haut, Ctrl+Bas | octave du clavier |
 | Maj+flèches | sélectionner un bloc |
+| Ctrl+Z, Ctrl+Y | annuler, rétablir |
 | Ctrl+C, Ctrl+X, Ctrl+V | copier, couper, coller le bloc ou le motif |
 | Ctrl+Maj+Haut, Ctrl+Maj+Bas | transposer le bloc d’un demi-ton |
 | Ctrl+Maj+Page préc., Ctrl+Maj+Page suiv. | transposer d’une octave |

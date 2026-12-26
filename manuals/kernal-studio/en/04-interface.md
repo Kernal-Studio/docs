@@ -44,4 +44,4 @@ Tabs, areas, cursors and folded blocks come back the next time the project is op
 
 ## Full screen and text size {#full-screen}
 
-Ctrl+Shift+Enter switches to full screen and back. Ctrl+plus and Ctrl+minus change the size of the text, Ctrl+0 restores it.
+Ctrl+Shift+Enter switches to full screen and back; for the emulated screen alone, see [Full screen and CRT effect](#crt). Ctrl+plus and Ctrl+minus change the size of the text, Ctrl+0 restores it.

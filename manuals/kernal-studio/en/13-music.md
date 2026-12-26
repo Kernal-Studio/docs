@@ -22,6 +22,7 @@ The keyboard of the PC is a piano: the row of Z gives an octave, the row of Q th
 | Insert, Backspace | shift the rows |
 | Ctrl+Up, Ctrl+Down | octave of the keyboard |
 | Shift+arrows | select a block |
+| Ctrl+Z, Ctrl+Y | undo, redo |
 | Ctrl+C, Ctrl+X, Ctrl+V | copy, cut, paste the block or the pattern |
 | Ctrl+Shift+Up, Ctrl+Shift+Down | transpose the block by a semitone |
 | Ctrl+Shift+Page Up, Ctrl+Shift+Page Down | transpose by an octave |

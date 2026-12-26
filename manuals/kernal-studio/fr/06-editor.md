@@ -1,6 +1,6 @@
 # L’éditeur de code {#editor}
 
-L’éditeur colore l’assembleur, le BASIC V2, le BASIC 7.0 (C128) et le BASIC 3.5 (C16 et Plus/4). La marge montre les numéros de ligne, les points d’arrêt, la ligne sur le point d’être exécutée et les lignes modifiées depuis le dernier commit.
+L’éditeur colore l’assembleur, le BASIC V2, le BASIC 7.0 (C128) et le BASIC 3.5 (C16 et Plus/4). La marge montre les numéros de ligne, les points d’arrêt, la ligne sur le point d’être exécutée, les lignes modifiées depuis le dernier commit et les [erreurs de la dernière compilation](#build-errors).
 
 ## Replier le code {#folding}
 
@@ -17,6 +17,16 @@ move_ship:
 ![Un source dont tous les blocs sont repliés](images/folding.png)
 
 F4 replie ou déplie le bloc du curseur, Maj+F4 replie tout, Ctrl+F4 déplie tout.
+
+## Complétion {#completion}
+
+Une liste s’ouvre sous le mot en cours de frappe. Elle propose ce qui convient à cet endroit : instructions et directives, étiquettes, constantes, macros et fonctions de tout le projet, ou mots-clés BASIC de l’ordinateur du projet.
+
+![Les noms du projet qui contiennent « title »](images/completion.png)
+
+Rien n’est choisi au départ : Entrée et Tab gardent leur effet habituel. La flèche du bas entre dans la liste, Entrée ou Tab insère le mot choisi, Échap ferme la liste. Un clic insère aussi un mot.
+
+**Ctrl+Maj+Espace** ouvre la liste à tout moment, avec le premier mot déjà choisi. Pour ne l’avoir qu’à la demande, décocher **Proposer des mots pendant la frappe** dans **Fichier ▸ Paramètres… ▸ Éditeur**.
 
 ## Aide au survol {#hover-help}
 
