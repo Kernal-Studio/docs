@@ -1,6 +1,6 @@
 # L’éditeur de code {#editor}
 
-L’éditeur colore l’assembleur, le BASIC V2, le BASIC 7.0 (C128) et le BASIC 3.5 (C16 et Plus/4). La marge montre les numéros de ligne, les points d’arrêt, la ligne sur le point d’être exécutée et les lignes modifiées depuis le dernier commit.
+L’éditeur colore l’assembleur, le BASIC V2, le BASIC 7.0 (C128) et le BASIC 3.5 (C16 et Plus/4). La marge montre les numéros de ligne, les points d’arrêt, la ligne sur le point d’être exécutée, les lignes modifiées depuis le dernier commit et les [erreurs de la dernière compilation](#build-errors).
 
 ## Replier le code {#folding}
 

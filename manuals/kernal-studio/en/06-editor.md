@@ -1,6 +1,6 @@
 # The code editor {#editor}
 
-The editor colours assembly, BASIC V2, BASIC 7.0 (C128) and BASIC 3.5 (C16 and Plus/4). The margin shows the line numbers, the breakpoints, the line about to be executed and the lines changed since the last commit.
+The editor colours assembly, BASIC V2, BASIC 7.0 (C128) and BASIC 3.5 (C16 and Plus/4). The margin shows the line numbers, the breakpoints, the line about to be executed, the lines changed since the last commit and the [errors of the last build](#build-errors).
 
 ## Folding {#folding}
 

@@ -41,7 +41,7 @@ uses = ["c64-ide/src/project*.rs", "c64-ide/src/new_file.rs", "c64-ide/src/impor
 uses = ["c64-ide/src/document.rs", "c64-ide/src/folding.rs", "c64-ide/src/find.rs", "c64-ide/src/project_search.rs", "c64-ide/src/indent.rs", "c64-ide/src/definition.rs", "c64-ide/src/address_link.rs", "c64-ide/src/help_topic.rs", "c64-ide/src/highlight/*", "docs/decisions/003[4567]*"]
 
 [page.07-building]
-uses = ["c64-ide/src/compile.rs", "c64-toolchain/src/basic/*", "c64-toolchain/src/builtin/mod.rs", "c64-toolchain/src/lib.rs", "docs/decisions/0025*", "docs/decisions/0026*", "docs/decisions/0027*", "docs/decisions/0028*"]
+uses = ["c64-ide/src/compile.rs", "c64-ide/src/build_marks.rs", "c64-toolchain/src/basic/*", "c64-toolchain/src/builtin/mod.rs", "c64-toolchain/src/lib.rs", "docs/decisions/0025*", "docs/decisions/0026*", "docs/decisions/0027*", "docs/decisions/0028*"]
 
 [page.08-emulator]
 uses = ["c64-ide/src/emu_ui.rs", "c64-ide/src/keymap.rs", "c64-ide/src/keyboard_ui.rs", "c64-ide/src/joystick.rs", "c64-ide/src/video.rs", "docs/decisions/0011*", "docs/decisions/0013*", "docs/decisions/0015*", "docs/decisions/0016*", "docs/decisions/0017*", "docs/decisions/0021*", "docs/decisions/0022*", "docs/decisions/0024*"]
@@ -134,7 +134,8 @@ crop = [240, 50, 800, 500]
 tabs = ["main.asm:12"]
 panels = ["files", "compiler"]
 replace = { "main.asm" = ["jsr draw_title", "jsr draw_titel"] }
-steps = ["key F7", "wait 2"]
+steps = ["key F7", "wait 2", "click 400 625", "wait 1", "move 490 320", "wait 2"]
+keep_mouse = true
 
 [shot.basic-check]
 project = "basic"
