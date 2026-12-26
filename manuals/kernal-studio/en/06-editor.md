@@ -18,6 +18,16 @@ move_ship:
 
 F4 folds or unfolds the block of the cursor, Shift+F4 folds everything, Ctrl+F4 unfolds everything.
 
+## Completion {#completion}
+
+A list opens under the word being typed. It suggests what fits this place: instructions and directives, labels, constants, macros and functions of the whole project, or the BASIC keywords of the computer of the project.
+
+![Names of the project that contain "title"](images/completion.png)
+
+Nothing is chosen at first, so Enter and Tab keep their usual effect. The down arrow enters the list, Enter or Tab inserts the chosen word, Escape closes the list. A click inserts a word too.
+
+**Ctrl+Shift+Space** opens the list at any time, with its first word already chosen. To have it only on demand, untick **Suggest words while typing** in **File ▸ Settings… ▸ Editor**.
+
 ## Help on hover {#hover-help}
 
 Rest the pointer on an instruction: its action, flags, addressing modes, sizes and cycles appear. The mode used on the line is highlighted. Directives have their help too. **F1** opens the page of the word under the cursor.

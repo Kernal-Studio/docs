@@ -35,12 +35,21 @@ A `.font` file holds 1 to 256 characters of 8 × 8 pixels. The tools are those o
 
 ![The bitmap editor](images/bitmap.png)
 
-A `.bitmap` file is a high resolution picture of 320 × 200 pixels. The C64 shows two colours at most in each cell of 8 × 8 pixels. **Third color in a cell** says what to do when a third one is drawn: refuse it, use the colours of the cell, or replace the less used one.
+A `.bitmap` file is a picture in one of the two modes of the C64:
+
+| Mode | Pixels | Colours of a cell |
+|---|---|---|
+| high resolution | 320 × 200 | two |
+| multicolour | 160 × 200, twice as wide | three, and a background common to the whole picture |
+
+The **Multicolor** button changes the mode and converts the drawing. The background is chosen under the palette.
+
+**Third color in a cell** (**Fourth color in a cell** in multicolour) says what to do with a colour too many: refuse it, use the colours of the cell, or replace the less used one.
 
 | Key | Tool | Key | Action |
 |---|---|---|---|
 | P | draw | X | exchange the two colours |
-| L | line | T | next rule for the third colour |
+| L | line | T | next rule for a colour too many |
 | R | rectangle | G | grid |
 | O | ellipse | 0-9, A-F | colour 1 (with Shift: colour 2) |
 | K | fill | + and - | zoom |
@@ -48,6 +57,4 @@ A `.bitmap` file is a high resolution picture of 320 × 200 pixels. The C64 show
 
 The left button paints with colour 1, the right one with colour 2. The wheel zooms, the middle button moves the picture. Shift+click takes the colour under the pointer. **Dithering** paints every other pixel, to mix two colours.
 
-**Import…** replaces the picture by an Art Studio, Doodle or PNG file. **Export picture…** writes Art Studio or PNG.
-
-Multicolour pictures are not available.
+**Import…** replaces the picture by an Art Studio, Doodle, Koala Painter or PNG file. A PNG keeps the mode of the picture, the others bring theirs. **Export picture…** writes a PNG, or an Art Studio file (Koala Painter in multicolour).

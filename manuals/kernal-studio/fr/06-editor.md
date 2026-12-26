@@ -18,6 +18,16 @@ move_ship:
 
 F4 replie ou déplie le bloc du curseur, Maj+F4 replie tout, Ctrl+F4 déplie tout.
 
+## Complétion {#completion}
+
+Une liste s’ouvre sous le mot en cours de frappe. Elle propose ce qui convient à cet endroit : instructions et directives, étiquettes, constantes, macros et fonctions de tout le projet, ou mots-clés BASIC de l’ordinateur du projet.
+
+![Les noms du projet qui contiennent « title »](images/completion.png)
+
+Rien n’est choisi au départ : Entrée et Tab gardent leur effet habituel. La flèche du bas entre dans la liste, Entrée ou Tab insère le mot choisi, Échap ferme la liste. Un clic insère aussi un mot.
+
+**Ctrl+Maj+Espace** ouvre la liste à tout moment, avec le premier mot déjà choisi. Pour ne l’avoir qu’à la demande, décocher **Proposer des mots pendant la frappe** dans **Fichier ▸ Paramètres… ▸ Éditeur**.
+
 ## Aide au survol {#hover-help}
 
 Laisser le pointeur sur une instruction : son action, ses drapeaux, ses modes d’adressage, ses tailles et ses cycles s’affichent. Le mode utilisé sur la ligne est mis en évidence. Les directives ont aussi leur aide. **F1** ouvre la page du mot sous le curseur.

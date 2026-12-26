@@ -44,4 +44,4 @@ Onglets, zones, curseurs et blocs repliés reviennent à la prochaine ouverture 
 
 ## Plein écran et taille du texte {#full-screen}
 
-Ctrl+Maj+Entrée passe en plein écran et en sort. Ctrl+plus et Ctrl+moins changent la taille du texte, Ctrl+0 la rétablit.
+Ctrl+Maj+Entrée passe en plein écran et en sort ; pour l’écran émulé seul, voir [Plein écran et effet CRT](#crt). Ctrl+plus et Ctrl+moins changent la taille du texte, Ctrl+0 la rétablit.
