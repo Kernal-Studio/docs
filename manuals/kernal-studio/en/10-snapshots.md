@@ -26,4 +26,12 @@ A snapshot holds the machine, its disk and its tape. It does not hold the ROMs, 
 
 ## Pictures and videos {#recording}
 
-**Save a PNG screenshot…**, above the screen, writes the current picture. The arrow beside it, or **Emulator ▸ Record a GIF video…**, records an animated GIF, without sound, until the same command is chosen again. Pausing the machine pauses the recording.
+**Save a PNG screenshot…**, above the screen, writes the current picture. The arrow beside it, or **Emulator ▸ Record a video**, records the screen in one of three formats:
+
+| Format | Use |
+|---|---|
+| MP4 with sound, 768 × 544 | To share: it plays everywhere, and the file is small |
+| MP4 with sound, 1536 × 1088 | The same, sharper on a large screen |
+| Animated GIF without sound, 384 × 272 | For a page that accepts only pictures |
+
+The sizes are those of PAL; they differ a little on NTSC. The recording goes on until **Stop the video recording**, in the same menu, or the button above the screen. Pausing the machine pauses it. The sound is recorded even when it is muted in the IDE, but not while the machine runs at full speed: the video is then silent.

@@ -26,4 +26,12 @@ Un instantané contient la machine, sa disquette et sa cassette. Il ne contient 
 
 ## Images et vidéos {#recording}
 
-**Enregistrer une capture PNG…**, au-dessus de l’écran, écrit l’image courante. La flèche à côté, ou **Émulateur ▸ Enregistrer une vidéo GIF…**, enregistre un GIF animé, sans le son, jusqu’à ce que la même commande soit choisie de nouveau. Mettre la machine en pause suspend l’enregistrement.
+**Enregistrer une capture PNG…**, au-dessus de l’écran, écrit l’image courante. La flèche à côté, ou **Émulateur ▸ Enregistrer une vidéo**, enregistre l’écran dans l’un des trois formats :
+
+| Format | Usage |
+|---|---|
+| MP4 avec le son, 768 × 544 | Pour partager : il se lit partout, et le fichier est petit |
+| MP4 avec le son, 1536 × 1088 | Le même, plus net sur un grand écran |
+| GIF animé sans le son, 384 × 272 | Pour une page qui n’accepte que des images |
+
+Ces tailles sont celles du PAL ; elles changent un peu en NTSC. L’enregistrement continue jusqu’à **Arrêter l'enregistrement vidéo**, dans le même menu, ou au bouton au-dessus de l’écran. Mettre la machine en pause le suspend. Le son est enregistré même s’il est coupé dans l’IDE, mais pas pendant que la machine tourne en accéléré : la vidéo est alors muette.
