@@ -47,7 +47,7 @@ The lines show once the screen is enlarged to about twice its size, and best in 
 
 ## Joysticks {#joysticks}
 
-The list above the screen chooses the port of the joystick played with the PC keyboard: the arrows, and right Ctrl to fire. Most games use port 2. While it is plugged in, these keys no longer type on the C64.
+The list above the screen chooses the port of the joystick played with the PC keyboard: the arrows, and right Ctrl to fire. Most games use port 2. While a program runs, these keys no longer type on the C64; when BASIC waits for a line, they do, and the arrows move the cursor.
 
 The **Joystick** panel gives more choices for each port:
 

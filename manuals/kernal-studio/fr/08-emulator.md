@@ -47,7 +47,7 @@ Les lignes apparaissent quand l’écran est agrandi à environ deux fois sa tai
 
 ## Manettes {#joysticks}
 
-La liste au-dessus de l’écran choisit le port de la manette jouée au clavier du PC : les flèches, et Ctrl droit pour tirer. La plupart des jeux utilisent le port 2. Tant qu’elle est branchée, ces touches ne saisissent plus rien sur le C64.
+La liste au-dessus de l’écran choisit le port de la manette jouée au clavier du PC : les flèches, et Ctrl droit pour tirer. La plupart des jeux utilisent le port 2. Pendant qu’un programme tourne, ces touches ne saisissent plus rien sur le C64 ; quand le BASIC attend une ligne, elles le font, et les flèches déplacent le curseur.
 
 Le panneau **Manette** donne plus de choix pour chaque port :
 
