@@ -50,7 +50,7 @@ uses = ["c64-ide/src/emu_ui.rs", "c64-ide/src/emu_ui/full_screen.rs", "c64-ide/s
 uses = ["c64-ide/src/program_ui.rs", "c64-core/src/cartridge.rs", "c64-core/src/tape.rs", "c64-core/src/image.rs", "docs/decisions/0017*", "docs/decisions/0018*", "docs/decisions/0019*", "docs/decisions/0020*", "docs/decisions/0023*"]
 
 [page.10-snapshots]
-uses = ["c64-ide/src/snapshots_ui.rs", "c64-ide/src/rewind.rs", "docs/decisions/0014*"]
+uses = ["c64-ide/src/snapshots_ui.rs", "c64-ide/src/rewind.rs", "c64-ide/src/video.rs", "docs/decisions/0014*"]
 
 [page.11-debugger]
 uses = ["c64-ide/src/breakpoints.rs", "c64-ide/src/emu_ui.rs", "c64-ide/src/memory_*.rs", "c64-ide/src/sid_ui.rs", "c64-ide/src/vic_ui.rs", "c64-ide/src/ted_ui.rs", "c64-ide/src/drive_ui.rs", "c64-ide/src/calc.rs", "c64-debug/src/*", "docs/decisions/0029*", "docs/decisions/003[0123]*"]

@@ -10,7 +10,7 @@ The keyboard is connected to the emulated machine. Click outside its screen.
 
 ## The arrows do not move the cursor of the C64 {#problem-arrows}
 
-They control the joystick. Choose **none** in the **Joystick** list above the screen.
+They move it when BASIC waits for a line. While a program runs, they control the joystick: choose **none** in the **Joystick** list above the screen.
 
 ## The joystick does nothing {#problem-joystick}
 

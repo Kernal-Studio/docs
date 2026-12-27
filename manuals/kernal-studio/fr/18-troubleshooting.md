@@ -10,7 +10,7 @@ Le clavier est relié à la machine émulée. Cliquer hors de son écran.
 
 ## Les flèches ne déplacent pas le curseur du C64 {#problem-arrows}
 
-Elles contrôlent la manette. Choisir **aucun** dans la liste **Manette** au-dessus de l’écran.
+Elles le déplacent quand le BASIC attend une ligne. Pendant qu’un programme tourne, elles contrôlent la manette : choisir **aucun** dans la liste **Manette** au-dessus de l’écran.
 
 ## La manette ne fait rien {#problem-joystick}
 

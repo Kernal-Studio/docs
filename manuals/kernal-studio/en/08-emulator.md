@@ -39,6 +39,8 @@ The panel **C64 keyboard** draws the keyboard of the machine, with its graphic s
 
 **View ▸ Emulated screen in full screen** (Ctrl+Shift+M) shows only the picture of the machine, which then has the keyboard, Escape included. The same keys go back to the IDE, as does the button that appears at the top when the mouse moves. A program that stops on a breakpoint brings the IDE back too. On a C128, a second button shows the other screen, 40 or 80 columns.
 
+The picture has the proportions it had on a television set, where the pixels were not square: on a C64, slightly narrower than high in PAL, and more so in NTSC. A C64 PAL picture fills a 4:3 monitor.
+
 The CRT effect gives the screen the look of a tube monitor. It is off at first: tick **Show the CRT effect** in **File ▸ Settings… ▸ Emulator ▸ Screen**. The sliders set the scanlines, the width of the beam, the curvature and the color bleed; the screen behind the window follows them at once.
 
 ![The settings of the CRT effect](images/settings-screen.png)
@@ -47,7 +49,7 @@ The lines show once the screen is enlarged to about twice its size, and best in 
 
 ## Joysticks {#joysticks}
 
-The list above the screen chooses the port of the joystick played with the PC keyboard: the arrows, and right Ctrl to fire. Most games use port 2. While it is plugged in, these keys no longer type on the C64.
+The list above the screen chooses the port of the joystick played with the PC keyboard: the arrows, and right Ctrl to fire. Most games use port 2. While a program runs, these keys no longer type on the C64; when BASIC waits for a line, they do, and the arrows move the cursor.
 
 The **Joystick** panel gives more choices for each port:
 
