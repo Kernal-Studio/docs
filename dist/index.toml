@@ -149,18 +149,18 @@ file = "kernal-studio.en.ksdoc"
 id = "kernal-studio"
 lang = "en"
 title = "Kernal Studio manual"
-version = "1.2.0"
-size = 3652991
-sha256 = "71aee98369838ea4d870810007ee1e72967a70f441249a2ca87a5024bdca37e9"
+version = "1.2.1"
+size = 3660502
+sha256 = "8114b0182fab378872356bb30fb4d18fce8b80be6e059ae4fcb884712f5cb63c"
 
 [[pack]]
 file = "kernal-studio.fr.ksdoc"
 id = "kernal-studio"
 lang = "fr"
 title = "Manuel de Kernal Studio"
-version = "1.2.0"
-size = 3850377
-sha256 = "90772e588916d2f6d65d6a131d93d7b3b55ce1d094f136968fa6ad2017e1c0be"
+version = "1.2.1"
+size = 3858201
+sha256 = "bf0d1c9fa247a6ec949ccaf75a1bd819aee48b55e5280cae474fedc77f739cdf"
 
 [[pack]]
 file = "kernal.en.ksdoc"
