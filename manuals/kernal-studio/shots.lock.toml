@@ -1,24 +1,24 @@
 # Written by scripts/shots.py: commits of kernal-studio. Do not edit.
 
 [pages]
-"01-introduction" = "8ccd1bb44ca4092cc12895bfdff8d3667250c5be"
-"02-installation" = "8ccd1bb44ca4092cc12895bfdff8d3667250c5be"
-"03-first-steps" = "eaa38868bcd782cbdb0dd873f6520fa14adb8953"
+"01-introduction" = "8af485e39084078c6b76fe349977d7e16f386490"
+"02-installation" = "8af485e39084078c6b76fe349977d7e16f386490"
+"03-first-steps" = "8af485e39084078c6b76fe349977d7e16f386490"
 "04-interface" = "eaa38868bcd782cbdb0dd873f6520fa14adb8953"
 "05-projects" = "e7444881de62521d51187542039ac64f14548375"
 "06-editor" = "eaa38868bcd782cbdb0dd873f6520fa14adb8953"
 "07-building" = "fc153aa3ea2c061d497dd8a370d4a55406f12147"
-"08-emulator" = "8ccd1bb44ca4092cc12895bfdff8d3667250c5be"
+"08-emulator" = "8af485e39084078c6b76fe349977d7e16f386490"
 "09-media" = "6fafb27f0f86b87394c1fcf50d527af5cd299a55"
-"10-snapshots" = "b75b72ba66184ab631426aa92afc40577bf6f70e"
-"11-debugger" = "8ccd1bb44ca4092cc12895bfdff8d3667250c5be"
+"10-snapshots" = "8af485e39084078c6b76fe349977d7e16f386490"
+"11-debugger" = "8af485e39084078c6b76fe349977d7e16f386490"
 "12-graphics" = "8ccd1bb44ca4092cc12895bfdff8d3667250c5be"
 "13-music" = "01267b481d37700611324cb5b34cc5b8b858cc80"
 "14-git" = "a828517f129986a453f05bc92c3a345d965f4fd6"
 "15-documentation" = "e7444881de62521d51187542039ac64f14548375"
 "16-settings" = "eaa38868bcd782cbdb0dd873f6520fa14adb8953"
-"17-shortcuts" = "8ccd1bb44ca4092cc12895bfdff8d3667250c5be"
-"18-troubleshooting" = "8ccd1bb44ca4092cc12895bfdff8d3667250c5be"
+"17-shortcuts" = "8af485e39084078c6b76fe349977d7e16f386490"
+"18-troubleshooting" = "8af485e39084078c6b76fe349977d7e16f386490"
 
 [shots]
 "en/basic-check" = "8ccd1bb44ca4092cc12895bfdff8d3667250c5be dbb541eaa98a"

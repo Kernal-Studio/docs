@@ -50,6 +50,17 @@ Si un fichier a changé sur le disque entre-temps, une barre demande quelle vers
 
 Un plantage laisse aussi un rapport. **Copier le dernier rapport de plantage**, dans **Aide ▸ À propos de Kernal Studio**, le copie pour le coller dans un message. Rien n’est envoyé tout seul.
 
+## L’émulateur s’est arrêté à cause d’une erreur interne {#problem-emulator-crash}
+
+Seul l’émulateur a planté : une barre sous la barre d’outils le signale, et les fichiers peuvent encore être modifiés et enregistrés. Les panneaux gardent le dernier état de la machine.
+
+| Bouton | Effet |
+|---|---|
+| **Démarrer une nouvelle machine** | Une machine arrêtée, avec les mêmes réglages et points d’arrêt. Le programme en mémoire, la disquette, la cassette et la cartouche sont perdus, avec leurs modifications non enregistrées |
+| **Copier le dernier rapport de plantage** | Copie le rapport, pour le coller dans un message |
+
+Sans projet, les [emplacements rapides](#quick-slots) sont perdus aussi.
+
 ## Signaler un problème {#report}
 
 Les problèmes se signalent sur `https://github.com/Kernal-Studio/kernal-studio/issues`. Donner le système, la version (**Aide ▸ À propos de Kernal Studio**), les étapes qui mènent au problème et, après un plantage, son [rapport](#problem-crash). Ne joindre ni ROM ni programmes soumis au droit d’auteur.

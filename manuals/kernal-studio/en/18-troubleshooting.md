@@ -50,6 +50,17 @@ If a file changed on disk since, a bar asks which version to keep: see [Files ch
 
 A crash also leaves a report. **Copy the last crash report**, in **Help ▸ About Kernal Studio**, copies it to paste it in a message. Nothing is sent by itself.
 
+## The emulator stopped because of an internal error {#problem-emulator-crash}
+
+Only the emulator crashed: a bar under the toolbar says so, and files can still be edited and saved. The panels keep the last state of the machine.
+
+| Button | Effect |
+|---|---|
+| **Start a new machine** | A stopped machine, with the same settings and breakpoints. The program in memory, the disk, the tape and the cartridge are lost, with their changes not saved |
+| **Copy the last crash report** | Copies the report, to paste it in a message |
+
+Without a project, the [quick slots](#quick-slots) are lost too.
+
 ## Report a problem {#report}
 
 Problems are reported at `https://github.com/Kernal-Studio/kernal-studio/issues`. Give the system, the version (**Help ▸ About Kernal Studio**), the steps that lead to the problem and, after a crash, its [report](#problem-crash). Please do not attach ROMs or copyrighted programs.
