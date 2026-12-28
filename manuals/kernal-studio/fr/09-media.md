@@ -34,9 +34,11 @@ Comme en vrai, la bande n’avance que lorsque l’ordinateur met le moteur en m
 |---|---|
 | 8K, 16K et Ultimax standard | |
 | Magic Desk, Ocean, Simons’ BASIC, Epyx FastLoad | |
-| Action Replay | **Geler** interrompt le programme et ouvre son menu |
+| Freezers : Action Replay, Retro Replay, Nordic Power, Atomic Power, Final Cartridge I et III, KCS Power, Super Snapshot V5, Freeze Frame | **Geler** interrompt le programme et ouvre le menu de la cartouche ; **Réinitialiser** redémarre la machine et garde sa mémoire |
 | EasyFlash | **Enregistrer la cartouche sous…** garde ce qui a été écrit dans sa mémoire |
 
-Final Cartridge, Retro Replay et les cartouches semblables ne sont pas prises en charge.
+**Geler** et **Réinitialiser** sont les deux boutons de la vraie cartouche. Ils sont dans **Émulateur ▸ Cartouche** et dans la barre d’outils.
+
+Super Snapshot V4, Final Cartridge Plus, Expert et Magic Formel ne sont pas prises en charge.
 
 Le manuel [Périphériques et formats de fichiers du C64](peripherals#overview) détaille le lecteur, les cassettes et ces fichiers.
