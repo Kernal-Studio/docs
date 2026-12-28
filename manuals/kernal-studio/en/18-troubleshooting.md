@@ -36,6 +36,10 @@ Give the location of `KickAss.jar` in **File ▸ Settings… ▸ Tools ▸ Assem
 
 Install it, then give its location in **File ▸ Settings… ▸ Tools ▸ Assembler** if the system does not find it by itself.
 
+## ACME is not found {#problem-acme}
+
+Install it, then give its location in **File ▸ Settings… ▸ Tools ▸ Assembler** if the system does not find it by itself.
+
 ## A program works in VICE but not here {#problem-emulation}
 
 The emulator can be wrong. Please report it, with the smallest program that shows the difference.

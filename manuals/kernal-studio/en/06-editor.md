@@ -14,7 +14,7 @@ move_ship:
 //endregion
 ```
 
-In a 64tass project, the markers are `;region` and `;endregion`, and the pairs of directives, such as `.proc` and `.pend`, make blocks too.
+In a 64tass project, the markers are `;region` and `;endregion`, and the pairs of directives, such as `.proc` and `.pend`, make blocks too. In an ACME project, the markers are the same, and the braces make blocks too.
 
 ![A source with all its blocks folded](images/folding.png)
 

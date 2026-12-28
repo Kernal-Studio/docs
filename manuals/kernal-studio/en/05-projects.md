@@ -25,7 +25,7 @@ The **main file** is the one that is built. To change it, right-click a source a
 | Setting | Use |
 |---|---|
 | Main file | the source given to the assembler |
-| Assembler | KernalKompiler, KickAss or 64tass: see [Assemblers](#assemblers) |
+| Assembler | KernalKompiler, KickAss, 64tass or ACME: see [Assemblers](#assemblers) |
 | Also create | a disk, a tape or a cartridge: see [Distributing a program](#distributing) |
 | Computer | C64, C128, C16 or Plus/4, with the memory of the C16 and the type of disk drive |
 | Video standard | PAL (Europe, 50 pictures per second) or NTSC (America, 60) |

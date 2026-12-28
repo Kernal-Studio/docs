@@ -26,7 +26,7 @@ Choisir **Nouveau projet…** sur l’écran d’accueil ou dans le menu Fichier
 
 ![La fenêtre de création d’un projet](images/new-project.png)
 
-En assembleur, garder **KernalKompiler**, l’assembleur inclus. [Compiler un programme](#assemblers) explique quand lui préférer KickAss ou 64tass.
+En assembleur, garder **KernalKompiler**, l’assembleur inclus. [Compiler un programme](#assemblers) explique quand lui préférer KickAss, 64tass ou ACME.
 
 Le projet commence avec un petit programme, prêt à être exécuté.
 

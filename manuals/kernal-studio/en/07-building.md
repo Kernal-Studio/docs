@@ -14,11 +14,11 @@ In the editor, the word at fault is underlined and the number of its line framed
 
 ## Assemblers {#assemblers}
 
-| | KernalKompiler | KickAss | 64tass |
-|---|---|---|---|
-| Installation | included | Java and `KickAss.jar`, to be installed separately | the `64tass` program, to be installed separately |
-| Offers | constants, labels, data, text, imports, conditions, illegal opcodes | the same, with macros, loops, scripts | macros, loops, functions, sections |
-| Syntax | that of KickAss | its own | that of Turbo Assembler |
+| | KernalKompiler | KickAss | 64tass | ACME |
+|---|---|---|---|---|
+| Installation | included | Java and `KickAss.jar`, to be installed separately | the `64tass` program, to be installed separately | the `acme` program, to be installed separately |
+| Offers | constants, labels, data, text, imports, conditions, illegal opcodes | the same, with macros, loops, scripts | macros, loops, functions, sections | macros, loops, zones, conditions |
+| Syntax | that of KickAss | its own | that of Turbo Assembler | its own |
 
 What KernalKompiler accepts is also valid for KickAss: a project can start with the first and move to the second without being rewritten. The [KernalKompiler manual](kernalkompiler#introduction) describes the whole language.
 
@@ -43,6 +43,31 @@ speed   .byte 50
 - To stop in a macro, set the breakpoint inside it: the line that calls it holds no code of its own.
 
 The [64tass directives](64tass-directives#home) are described in their own manual.
+
+## ACME {#acme}
+
+Once ACME is installed, choose it when creating the project or in the [project settings](#project-settings). If the system does not find it, give its location in **File ▸ Settings… ▸ Tools ▸ Assembler**; **Check the tools** shows its version. Version 0.97 is recommended.
+
+The `.a` and `.asm` files of the project are then read in its syntax: colours, folding, completion, help, definitions and exports of the editors. The sources already written are not translated.
+
+```acme
+!ifdef NTSC {
+speed   !byte 60
+} else {
+speed   !byte 50
+}
+```
+
+- `PAL` or `NTSC`, and the name of the computer (`C64`, `C128`, `C16`, `PLUS4`, `TED`), are defined following the project; the others do not exist. Test them with `!ifdef`, not with `!if`.
+- The project chooses the name and the format of the program: a `!to` line has no effect.
+- Every path starts from the folder of the main file, even in a source of another folder.
+- An old source is refused, or gives other bytes? In the project settings, choose under **Sources written for** the version of ACME it was written for.
+- To stop in a macro, set the breakpoint inside it: the line that calls it holds no code of its own. In a loop, set it on the line of the closing brace, which holds all the code of the loop.
+- In a `!pseudopc` block, breakpoints follow the address where the code runs. If this address uses a local name, such as `.there`, they are not possible there, and a warning says so.
+- The debugger knows the global names, not the local ones (`.name`, `@name`).
+- ACME gives the line of an error, not the place in the line.
+
+The [ACME pseudo opcodes](acme-directives#home) are described in their own manual.
 
 ## Using drawings and music {#using-assets}
 

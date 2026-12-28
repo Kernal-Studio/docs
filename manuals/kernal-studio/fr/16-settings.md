@@ -8,7 +8,7 @@
 | Éditeur | police, largeur et type d’indentation, complétion |
 | Apparence | interface, thème de l’éditeur, barre d’outils |
 | Émulateur | machine par défaut, écran, ROM, clavier, manette |
-| Outils | KickAss, 64tass, VICE et tests, documentation |
+| Outils | KickAss, 64tass, ACME, VICE et tests, documentation |
 
 ## Apparence {#appearance}
 

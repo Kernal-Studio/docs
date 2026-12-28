@@ -36,6 +36,10 @@ Indiquer l’emplacement de `KickAss.jar` dans **Fichier ▸ Paramètres… ▸ 
 
 L’installer, puis indiquer son emplacement dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur** si le système ne le trouve pas tout seul.
 
+## ACME est introuvable {#problem-acme}
+
+L’installer, puis indiquer son emplacement dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur** si le système ne le trouve pas de lui-même.
+
 ## Un programme marche dans VICE mais pas ici {#problem-emulation}
 
 L’émulateur peut se tromper. Merci de le signaler, avec le plus petit programme qui montre la différence.

@@ -8,7 +8,7 @@ The toolbar of the page has the back and forward buttons, the home page with the
 
 ## The manuals {#manuals}
 
-- Languages: BASIC V2, KernalKompiler, KickAss directives, 64tass directives.
+- Languages: BASIC V2, KernalKompiler, KickAss directives, 64tass directives, ACME pseudo opcodes.
 - Processors: 6510, 65C02, DTV.
 - C64: memory map, VIC-II, SID, CIA, KERNAL routines, peripherals and file formats, character sets.
 - Other machines: Commodore 128, Commodore 16 and Plus/4.

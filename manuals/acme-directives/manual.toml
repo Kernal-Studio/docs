@@ -1,0 +1,6 @@
+id = "acme-directives"
+credit = { en = "Written for Kernal Studio.", fr = "Écrit pour Kernal Studio." }
+
+[title]
+en = "ACME pseudo opcodes"
+fr = "Pseudo-opcodes d'ACME"

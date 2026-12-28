@@ -8,7 +8,7 @@
 | Editor | font, width and kind of indentation, completion |
 | Appearance | interface, editor theme, toolbar |
 | Emulator | default machine, screen, ROMs, keyboard, joystick |
-| Tools | KickAss, 64tass, VICE and tests, documentation |
+| Tools | KickAss, 64tass, ACME, VICE and tests, documentation |
 
 ## Appearance {#appearance}
 
