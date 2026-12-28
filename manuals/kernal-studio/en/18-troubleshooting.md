@@ -32,6 +32,10 @@ The manuals are not installed: see [Get the manuals](#get-manuals).
 
 Give the location of `KickAss.jar` in **File ▸ Settings… ▸ Tools ▸ Assembler**, and of Java if it is not found by itself. **Check the tools** says what is missing. Without KickAss, choose KernalKompiler in the [project settings](#project-settings).
 
+## 64tass is not found {#problem-tass}
+
+Install it, then give its location in **File ▸ Settings… ▸ Tools ▸ Assembler** if the system does not find it by itself.
+
 ## A program works in VICE but not here {#problem-emulation}
 
 The emulator can be wrong. Please report it, with the smallest program that shows the difference.

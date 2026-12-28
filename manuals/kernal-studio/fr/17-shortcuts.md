@@ -16,6 +16,7 @@ Sur macOS, Cmd remplace Ctrl, sauf dans Ctrl+Espace et Ctrl+Tab. Quand le C64 a 
 | F3, Maj+F3 | résultat suivant, résultat précédent |
 | Ctrl+Maj+F, Ctrl+Maj+H | rechercher, remplacer dans le projet |
 | Ctrl+G | aller à la ligne |
+| Ctrl+Maj+K | commenter ou décommenter les lignes |
 | Ctrl+Maj+Espace | proposer des mots |
 | F2 ou Ctrl+clic | aller à la définition |
 | Alt+Gauche | revenir en arrière |

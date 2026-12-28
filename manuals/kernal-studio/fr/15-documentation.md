@@ -8,7 +8,7 @@ La barre d’outils de la page contient les boutons précédent et suivant, l’
 
 ## Les manuels {#manuals}
 
-- Langages : BASIC V2, KernalKompiler, directives de KickAss.
+- Langages : BASIC V2, KernalKompiler, directives de KickAss, directives de 64tass.
 - Processeurs : 6510, 65C02, DTV.
 - C64 : carte de la mémoire, VIC-II, SID, CIA, routines du KERNAL, périphériques et formats de fichiers, jeux de caractères.
 - Autres machines : Commodore 128, Commodore 16 et Plus/4.

@@ -1,6 +1,24 @@
 format = 3
 
 [[pack]]
+file = "64tass-directives.en.ksdoc"
+id = "64tass-directives"
+lang = "en"
+title = "64tass directives"
+version = "1.0.0"
+size = 6232
+sha256 = "15a4907525ae7f0a488dccdae571ffd808e805c9201fa96c2a96905362da179b"
+
+[[pack]]
+file = "64tass-directives.fr.ksdoc"
+id = "64tass-directives"
+lang = "fr"
+title = "Directives de 64tass"
+version = "1.0.0"
+size = 6691
+sha256 = "0b032199ef78b6784757b761772ef709634d4b2fd59b1fb844c9c620d4d439db"
+
+[[pack]]
 file = "6510.en.ksdoc"
 id = "6510"
 lang = "en"
@@ -149,18 +167,18 @@ file = "kernal-studio.en.ksdoc"
 id = "kernal-studio"
 lang = "en"
 title = "Kernal Studio manual"
-version = "1.2.1"
-size = 3660502
-sha256 = "8114b0182fab378872356bb30fb4d18fce8b80be6e059ae4fcb884712f5cb63c"
+version = "1.3.0"
+size = 3671462
+sha256 = "043b7ce4b0c48f52df7f5d612b6c20a5b73eb082ed990b7efce2bd2a1e593b37"
 
 [[pack]]
 file = "kernal-studio.fr.ksdoc"
 id = "kernal-studio"
 lang = "fr"
 title = "Manuel de Kernal Studio"
-version = "1.2.1"
-size = 3858201
-sha256 = "bf0d1c9fa247a6ec949ccaf75a1bd819aee48b55e5280cae474fedc77f739cdf"
+version = "1.3.0"
+size = 3869896
+sha256 = "37fdaabfb7d9fbcb79519cb65777ef4b39ad958be38839c2a91e864d8cbbcfb6"
 
 [[pack]]
 file = "kernal.en.ksdoc"

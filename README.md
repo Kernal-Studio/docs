@@ -22,6 +22,7 @@ described in Kernal Studio's decision record `docs/decisions/0048-documentation-
 | 65C02 instructions | `65c02` | en, fr | what the 65C02 adds or changes (KickAss `.cpu _65c02`) |
 | DTV instructions | `dtv` | en, fr | the C64 DTV additions: BRA, SAC, SIR and its registers (KickAss `.cpu dtv`) |
 | KickAss directives | `kickass-directives` | en, fr | one line of help per directive, shown on hover in the editor, linked to the KickAss manual |
+| 64tass directives | `64tass-directives` | en, fr | one line of help per directive and function, shown on hover in the editor |
 
 Facts the authors were not sure of are listed in [todo.md](todo.md), to be checked and fixed.
 
@@ -48,7 +49,7 @@ Anchors, keyword names and location names are the same in every language: links 
 IDE rely on them. Only the texts are translated.
 
 Name the language of a code block after its fence so that the IDE colours it like its
-editor: ` ```asm ` (KickAss syntax, `//` comments), ` ```asm-classic ` (other assemblers and
+editor: ` ```asm ` (KickAss syntax, `//` comments), ` ```64tass `, ` ```asm-classic ` (other assemblers and
 monitors, `;` comments), ` ```basic `, or ` ```text ` for output, tables and diagrams.
 
 ## Manual of Kernal Studio

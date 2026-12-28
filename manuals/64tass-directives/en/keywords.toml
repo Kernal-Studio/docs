@@ -1,0 +1,948 @@
+language = "64tass"
+
+[[keyword]]
+name = ".addr"
+syntax = ".addr jump_table, start"
+summary = "Addresses on 16 bits, low byte first."
+
+[[keyword]]
+name = ".al"
+syntax = ".al"
+summary = "65816: immediate values of the accumulator take 16 bits."
+
+[[keyword]]
+name = ".align"
+syntax = ".align $100, 0"
+summary = "Advances to the next multiple of the interval (256 by default). The second value fills the gap."
+
+[[keyword]]
+name = ".alignblk"
+syntax = ".alignblk"
+summary = "Starts a block that is moved to the next page if it would cross a page boundary. Ends with .endalignblk."
+
+[[keyword]]
+name = ".alignind"
+syntax = ".alignind table"
+summary = "Adds the padding here so that a label further on starts a page."
+
+[[keyword]]
+name = ".alignpageind"
+syntax = ".alignpageind delay"
+summary = "Adds the padding here so that a .page block further on stays in one page."
+
+[[keyword]]
+name = ".as"
+syntax = ".as"
+summary = "65816: immediate values of the accumulator take 8 bits."
+
+[[keyword]]
+name = ".assert"
+summary = "Reserved by 64tass, which plans to change it. To check a condition: .cerror."
+
+[[keyword]]
+name = ".autsiz"
+syntax = ".autsiz"
+summary = "65816: SEP and REP choose the size of immediate values."
+
+[[keyword]]
+name = ".bend"
+syntax = ".bend"
+summary = "Ends .block."
+
+[[keyword]]
+name = ".bfor"
+syntax = ".bfor i in range(3)"
+summary = "Loop whose turns each have their own names. Ends with .next or .endfor."
+
+[[keyword]]
+name = ".binary"
+syntax = ".binary \"music.bin\", 2"
+summary = "Inserts the bytes of a file, from an offset and up to a length if they are given."
+
+[[keyword]]
+name = ".binclude"
+syntax = "menu .binclude \"menu.asm\""
+summary = "Includes a source in a block of its own: its names are reached through the label (menu.start)."
+
+[[keyword]]
+name = ".block"
+syntax = "sound .block"
+summary = "Starts a block that keeps its names to itself; the label gives access to them (sound.init). Ends with .bend."
+
+[[keyword]]
+name = ".break"
+syntax = ".break"
+summary = "Leaves the loop at once. It is not a breakpoint."
+
+[[keyword]]
+name = ".breakif"
+syntax = ".breakif i > 9"
+summary = "Leaves the loop if the condition is true."
+
+[[keyword]]
+name = ".brept"
+syntax = ".brept 4"
+summary = "Repeats the lines; each turn has its own names. Ends with .next or .endrept."
+
+[[keyword]]
+name = ".bwhile"
+syntax = ".bwhile n > 0"
+summary = "Loops while the condition is true; each turn has its own names. Ends with .next or .endwhile."
+
+[[keyword]]
+name = ".byte"
+syntax = ".byte 1, $ff, \"a\""
+summary = "Bytes from 0 to 255. A question mark reserves a byte."
+
+[[keyword]]
+name = ".case"
+syntax = ".case 1, 2"
+summary = "In .switch: assembled if the value is one of these and no earlier case matched."
+
+[[keyword]]
+name = ".cdef"
+syntax = ".cdef \"az\", 1"
+summary = "Text encoding: gives consecutive codes to a range of characters."
+
+[[keyword]]
+name = ".cerror"
+syntax = ".cerror * > $2000, \"Too long\""
+summary = "Stops with an error if the condition is true."
+
+[[keyword]]
+name = ".char"
+syntax = ".char -5, 12"
+summary = "Signed bytes, from -128 to 127."
+
+[[keyword]]
+name = ".check"
+summary = "Reserved by 64tass, which plans to change it."
+
+[[keyword]]
+name = ".comment"
+syntax = ".comment"
+summary = "Starts lines that are never assembled. Ends with .endc."
+
+[[keyword]]
+name = ".continue"
+syntax = ".continue"
+summary = "Goes to the next turn of the loop."
+
+[[keyword]]
+name = ".continueif"
+syntax = ".continueif i == 3"
+summary = "Goes to the next turn of the loop if the condition is true."
+
+[[keyword]]
+name = ".cpu"
+syntax = ".cpu \"65c02\""
+summary = "Chooses the processor: \"6502\", \"6502i\" (with illegal opcodes), \"65c02\", \"65816\", \"65dtv02\"…"
+
+[[keyword]]
+name = ".cwarn"
+syntax = ".cwarn * > $2000, \"Very long\""
+summary = "Shows a warning if the condition is true."
+
+[[keyword]]
+name = ".databank"
+syntax = ".databank $10"
+summary = "65816: data bank in use, for absolute addresses."
+
+[[keyword]]
+name = ".default"
+syntax = ".default"
+summary = "In .switch: assembled if no case matched."
+
+[[keyword]]
+name = ".dint"
+syntax = ".dint -70000"
+summary = "Signed values on 32 bits, low byte first."
+
+[[keyword]]
+name = ".dpage"
+syntax = ".dpage $400"
+summary = "65816: address of the direct page, for short addresses."
+
+[[keyword]]
+name = ".dsection"
+syntax = ".dsection zeropage"
+summary = "Place where the pieces of a section are gathered."
+
+[[keyword]]
+name = ".dstruct"
+syntax = ".dstruct enemy, 10, 20"
+summary = "Creates a structure, with its first values."
+
+[[keyword]]
+name = ".dunion"
+syntax = ".dunion value, 5"
+summary = "Creates a union, with its first values."
+
+[[keyword]]
+name = ".dword"
+syntax = ".dword $12345678"
+summary = "Values on 32 bits, low byte first."
+
+[[keyword]]
+name = ".edef"
+syntax = ".edef \"{clr}\", 147"
+summary = "Text encoding: replaces a string with one or several bytes."
+
+[[keyword]]
+name = ".elif"
+syntax = ".elif lives == 2"
+summary = "Other name of .elsif."
+
+[[keyword]]
+name = ".else"
+syntax = ".else"
+summary = "Assembled if no condition of the .if was true."
+
+[[keyword]]
+name = ".elsif"
+syntax = ".elsif lives == 2"
+summary = "Another condition, tested if the ones before were false."
+
+[[keyword]]
+name = ".enc"
+syntax = ".enc \"screen\""
+summary = "Chooses the text encoding: \"screen\" for screen codes, \"none\" for the normal one, or a name of your own."
+
+[[keyword]]
+name = ".encode"
+syntax = "title .encode"
+summary = "Starts an area with its own text encoding. Ends with .endencode."
+
+[[keyword]]
+name = ".end"
+syntax = ".end"
+summary = "Ends the source: what follows is ignored."
+
+[[keyword]]
+name = ".endalignblk"
+syntax = ".endalignblk"
+summary = "Ends .alignblk."
+
+[[keyword]]
+name = ".endblock"
+syntax = ".endblock"
+summary = "Ends .block."
+
+[[keyword]]
+name = ".endc"
+syntax = ".endc"
+summary = "Ends .comment."
+
+[[keyword]]
+name = ".endcomment"
+syntax = ".endcomment"
+summary = "Ends .comment."
+
+[[keyword]]
+name = ".endencode"
+syntax = ".endencode"
+summary = "Ends .encode."
+
+[[keyword]]
+name = ".endf"
+syntax = ".endf"
+summary = "Ends .function."
+
+[[keyword]]
+name = ".endfor"
+syntax = ".endfor"
+summary = "Ends .for or .bfor."
+
+[[keyword]]
+name = ".endfunction"
+syntax = ".endfunction"
+summary = "Ends .function."
+
+[[keyword]]
+name = ".endif"
+syntax = ".endif"
+summary = "Ends .if."
+
+[[keyword]]
+name = ".endlogical"
+syntax = ".endlogical"
+summary = "Ends .logical."
+
+[[keyword]]
+name = ".endm"
+syntax = ".endm"
+summary = "Ends .macro or .segment."
+
+[[keyword]]
+name = ".endmacro"
+syntax = ".endmacro"
+summary = "Ends .macro."
+
+[[keyword]]
+name = ".endn"
+syntax = ".endn"
+summary = "Ends .namespace."
+
+[[keyword]]
+name = ".endnamespace"
+syntax = ".endnamespace"
+summary = "Ends .namespace."
+
+[[keyword]]
+name = ".endp"
+syntax = ".endp"
+summary = "Ends .page."
+
+[[keyword]]
+name = ".endpage"
+syntax = ".endpage"
+summary = "Ends .page."
+
+[[keyword]]
+name = ".endproc"
+syntax = ".endproc"
+summary = "Ends .proc."
+
+[[keyword]]
+name = ".endrept"
+syntax = ".endrept"
+summary = "Ends .rept or .brept."
+
+[[keyword]]
+name = ".ends"
+syntax = ".ends"
+summary = "Ends .struct."
+
+[[keyword]]
+name = ".endsection"
+syntax = ".endsection"
+summary = "Ends .section."
+
+[[keyword]]
+name = ".endsegment"
+syntax = ".endsegment"
+summary = "Ends .segment."
+
+[[keyword]]
+name = ".endstruct"
+syntax = ".endstruct"
+summary = "Ends .struct."
+
+[[keyword]]
+name = ".endswitch"
+syntax = ".endswitch"
+summary = "Ends .switch."
+
+[[keyword]]
+name = ".endu"
+syntax = ".endu"
+summary = "Ends .union."
+
+[[keyword]]
+name = ".endunion"
+syntax = ".endunion"
+summary = "Ends .union."
+
+[[keyword]]
+name = ".endv"
+syntax = ".endv"
+summary = "Ends .virtual."
+
+[[keyword]]
+name = ".endvirtual"
+syntax = ".endvirtual"
+summary = "Ends .virtual."
+
+[[keyword]]
+name = ".endweak"
+syntax = ".endweak"
+summary = "Ends .weak."
+
+[[keyword]]
+name = ".endwhile"
+syntax = ".endwhile"
+summary = "Ends .while or .bwhile."
+
+[[keyword]]
+name = ".endwith"
+syntax = ".endwith"
+summary = "Ends .with."
+
+[[keyword]]
+name = ".eor"
+syntax = ".eor $80"
+summary = "Inverts these bits in every byte produced from here on. 0 stops it."
+
+[[keyword]]
+name = ".error"
+syntax = ".error \"Not finished\""
+summary = "Stops with an error."
+
+[[keyword]]
+name = ".fi"
+syntax = ".fi"
+summary = "Ends .if."
+
+[[keyword]]
+name = ".fill"
+syntax = ".fill 256, 0"
+summary = "Repeats a value over a number of bytes. Without a value, the room is only reserved."
+
+[[keyword]]
+name = ".for"
+syntax = ".for i := 0, i < 8, i += 1"
+summary = "Loop with a counter, or over a list (.for i in 1, 2, 5). Ends with .next or .endfor."
+
+[[keyword]]
+name = ".from"
+syntax = "speed .from settings"
+summary = "Takes the value of the same name in another scope."
+
+[[keyword]]
+name = ".function"
+syntax = "double .function x"
+summary = "Starts a function of several lines, with its parameters. Its result follows .endf."
+
+[[keyword]]
+name = ".goto"
+syntax = ".goto again"
+summary = "Assembles again from a label made with .lbl. For old sources: prefer a loop."
+
+[[keyword]]
+name = ".here"
+syntax = ".here"
+summary = "Ends .logical."
+
+[[keyword]]
+name = ".hidemac"
+syntax = ".hidemac"
+summary = "Kept for old sources. Has no effect."
+
+[[keyword]]
+name = ".if"
+syntax = ".if NTSC"
+summary = "Assembles the lines if the condition is true. Ends with .fi or .endif."
+
+[[keyword]]
+name = ".ifeq"
+syntax = ".ifeq count"
+summary = "Assembles the lines if the value is zero."
+
+[[keyword]]
+name = ".ifmi"
+syntax = ".ifmi offset"
+summary = "Assembles the lines if the value is negative."
+
+[[keyword]]
+name = ".ifne"
+syntax = ".ifne count"
+summary = "Assembles the lines if the value is not zero."
+
+[[keyword]]
+name = ".ifpl"
+syntax = ".ifpl offset"
+summary = "Assembles the lines if the value is zero or more."
+
+[[keyword]]
+name = ".include"
+syntax = ".include \"macros.asm\""
+summary = "Reads another source here. The path starts from the folder of this file."
+
+[[keyword]]
+name = ".lbl"
+syntax = "again .lbl"
+summary = "Creates a label for .goto."
+
+[[keyword]]
+name = ".lint"
+syntax = ".lint -70000"
+summary = "Signed values on 24 bits, low byte first."
+
+[[keyword]]
+name = ".logical"
+syntax = ".logical $0200"
+summary = "Assembles code to run at another address than the one where it is stored. Ends with .here."
+
+[[keyword]]
+name = ".long"
+syntax = ".long $123456"
+summary = "Values on 24 bits, low byte first."
+
+[[keyword]]
+name = ".macro"
+syntax = "border .macro color"
+summary = "Starts a macro named by its label; \\color or \\1 is its parameter. Call: #border 5. Ends with .endm."
+
+[[keyword]]
+name = ".mansiz"
+syntax = ".mansiz"
+summary = "65816: SEP and REP no longer choose the size of immediate values."
+
+[[keyword]]
+name = ".namespace"
+syntax = "vic .namespace"
+summary = "Starts an area whose names are reached through its label (vic.border). Ends with .endn."
+
+[[keyword]]
+name = ".next"
+syntax = ".next"
+summary = "Ends a loop: .for, .rept, .while and those with their own names."
+
+[[keyword]]
+name = ".null"
+syntax = ".null \"HELLO\""
+summary = "Text followed by a zero byte."
+
+[[keyword]]
+name = ".offs"
+syntax = ".offs 100"
+summary = "Moves the place where the bytes are stored, without changing the address. Prefer .logical."
+
+[[keyword]]
+name = ".option"
+syntax = ".option allow_branch_across_page = 0"
+summary = "Changes an option: here, a branch that crosses a page becomes an error."
+
+[[keyword]]
+name = ".page"
+syntax = ".page"
+summary = "Starts a block that must stay in one page, or an error is given. Ends with .endp."
+
+[[keyword]]
+name = ".pend"
+syntax = ".pend"
+summary = "Ends .proc."
+
+[[keyword]]
+name = ".proc"
+syntax = "clear .proc"
+summary = "Starts a routine that is assembled only if its label is used. Its names stay inside. Ends with .pend."
+
+[[keyword]]
+name = ".proff"
+syntax = ".proff"
+summary = "Stops the listing. The debugger does not know the lines that follow, up to .pron."
+
+[[keyword]]
+name = ".pron"
+syntax = ".pron"
+summary = "Resumes the listing."
+
+[[keyword]]
+name = ".ptext"
+syntax = ".ptext \"HELLO\""
+summary = "Text preceded by its length, in one byte."
+
+[[keyword]]
+name = ".rept"
+syntax = ".rept 4"
+summary = "Repeats the lines a number of times. Ends with .next or .endrept."
+
+[[keyword]]
+name = ".rta"
+syntax = ".rta routine"
+summary = "Address less one, on 16 bits: pushed on the stack, RTS jumps to it."
+
+[[keyword]]
+name = ".section"
+syntax = ".section zeropage"
+summary = "Starts a piece of a section, gathered where .dsection says. Ends with .send."
+
+[[keyword]]
+name = ".seed"
+syntax = ".seed 1234"
+summary = "Starts another series of numbers for random()."
+
+[[keyword]]
+name = ".segment"
+syntax = "colors .segment"
+summary = "Starts a macro whose names are visible where it is called. Ends with .endm."
+
+[[keyword]]
+name = ".send"
+syntax = ".send"
+summary = "Ends .section."
+
+[[keyword]]
+name = ".sfunction"
+syntax = "double .sfunction x, x * 2"
+summary = "Function on one line: its parameters, then its result."
+
+[[keyword]]
+name = ".shift"
+syntax = ".shift \"HELLO\""
+summary = "Text whose last byte has its bit 7 set."
+
+[[keyword]]
+name = ".shiftl"
+syntax = ".shiftl \"hello\""
+summary = "Text shifted left by one bit; the last byte has its bit 0 set."
+
+[[keyword]]
+name = ".showmac"
+syntax = ".showmac"
+summary = "Kept for old sources. Has no effect."
+
+[[keyword]]
+name = ".sint"
+syntax = ".sint -500"
+summary = "Signed values on 16 bits, low byte first."
+
+[[keyword]]
+name = ".struct"
+syntax = "enemy .struct"
+summary = "Starts the description of a structure; .dstruct creates one. Ends with .ends."
+
+[[keyword]]
+name = ".switch"
+syntax = ".switch level"
+summary = "Chooses between several .case by a value. Ends with .endswitch."
+
+[[keyword]]
+name = ".tdef"
+syntax = ".tdef \"+-\", [5, 9]"
+summary = "Text encoding: gives a code to each of these characters."
+
+[[keyword]]
+name = ".text"
+syntax = ".text \"HELLO\""
+summary = "Text, in the encoding chosen with .enc. Numbers are accepted too."
+
+[[keyword]]
+name = ".union"
+syntax = "value .union"
+summary = "Starts the description of a union: its members share the same place. Ends with .endu."
+
+[[keyword]]
+name = ".var"
+syntax = "count .var count + 1"
+summary = "Gives a value to a name that can change. Same as :=."
+
+[[keyword]]
+name = ".virtual"
+syntax = ".virtual $d400"
+summary = "Gives addresses to names without writing any byte. Ends with .endv."
+
+[[keyword]]
+name = ".warn"
+syntax = ".warn \"Check this\""
+summary = "Shows a warning."
+
+[[keyword]]
+name = ".weak"
+syntax = ".weak"
+summary = "Starts default values: the same names defined elsewhere replace them. Ends with .endweak."
+
+[[keyword]]
+name = ".while"
+syntax = ".while n > 0"
+summary = "Loops while the condition is true. Ends with .next or .endwhile."
+
+[[keyword]]
+name = ".with"
+syntax = ".with vic"
+summary = "Reaches the names of a scope without writing it. Ends with .endwith."
+
+[[keyword]]
+name = ".word"
+syntax = ".word $1234, start"
+summary = "Values on 16 bits, low byte first."
+
+[[keyword]]
+name = ".xl"
+syntax = ".xl"
+summary = "65816: immediate values of X and Y take 16 bits."
+
+[[keyword]]
+name = ".xs"
+syntax = ".xs"
+summary = "65816: immediate values of X and Y take 8 bits."
+
+[[keyword]]
+name = "abs()"
+syntax = "abs(-3)"
+summary = "Value without its sign."
+
+[[keyword]]
+name = "acos()"
+syntax = "acos(0.5)"
+summary = "Arc cosine, in radians."
+
+[[keyword]]
+name = "addr()"
+syntax = "addr(start)"
+summary = "The two bytes that .addr would write."
+
+[[keyword]]
+name = "address()"
+syntax = "address($ffd2)"
+summary = "Turns a number into an address."
+
+[[keyword]]
+name = "all()"
+syntax = "all([PAL, C64])"
+summary = "True if all the elements are true."
+
+[[keyword]]
+name = "any()"
+syntax = "any([C64, C128])"
+summary = "True if at least one element is true."
+
+[[keyword]]
+name = "asin()"
+syntax = "asin(0.5)"
+summary = "Arc sine, in radians."
+
+[[keyword]]
+name = "atan()"
+syntax = "atan(1)"
+summary = "Arc tangent, in radians."
+
+[[keyword]]
+name = "atan2()"
+syntax = "atan2(y, x)"
+summary = "Angle of the point x, y, in radians."
+
+[[keyword]]
+name = "binary()"
+syntax = "binary(\"tune.sid\", $7c)"
+summary = "Bytes of a file, from an offset and up to a length if they are given."
+
+[[keyword]]
+name = "bits()"
+syntax = "bits($5, 8)"
+summary = "Turns a value into a string of bits."
+
+[[keyword]]
+name = "bool()"
+syntax = "bool(count)"
+summary = "True or false."
+
+[[keyword]]
+name = "byte()"
+syntax = "byte(65)"
+summary = "The byte that .byte would write."
+
+[[keyword]]
+name = "bytes()"
+syntax = "bytes(\"AB\", 4)"
+summary = "Turns a value into a string of bytes, of the given length."
+
+[[keyword]]
+name = "cbrt()"
+syntax = "cbrt(27)"
+summary = "Cube root."
+
+[[keyword]]
+name = "ceil()"
+syntax = "ceil(2.1)"
+summary = "Rounds up."
+
+[[keyword]]
+name = "char()"
+syntax = "char(-1)"
+summary = "The signed byte that .char would write."
+
+[[keyword]]
+name = "code()"
+summary = "Type of the labels that mark code or data."
+
+[[keyword]]
+name = "cos()"
+syntax = "cos(rad(60))"
+summary = "Cosine of an angle in radians."
+
+[[keyword]]
+name = "cosh()"
+syntax = "cosh(1)"
+summary = "Hyperbolic cosine."
+
+[[keyword]]
+name = "deg()"
+syntax = "deg(pi)"
+summary = "Turns radians into degrees."
+
+[[keyword]]
+name = "dict()"
+syntax = "dict([(1, 2)])"
+summary = "Type of the dictionaries, { key: value }."
+
+[[keyword]]
+name = "dint()"
+syntax = "dint(-1)"
+summary = "The four bytes that .dint would write."
+
+[[keyword]]
+name = "dword()"
+syntax = "dword(1)"
+summary = "The four bytes that .dword would write."
+
+[[keyword]]
+name = "exp()"
+syntax = "exp(1)"
+summary = "Power of e."
+
+[[keyword]]
+name = "float()"
+syntax = "float(3)"
+summary = "Turns a value into a number with decimals."
+
+[[keyword]]
+name = "floor()"
+syntax = "floor(2.9)"
+summary = "Rounds down."
+
+[[keyword]]
+name = "format()"
+syntax = "format(\"%d\", start)"
+summary = "Text with values inserted: %d in decimal, %x in hexadecimal, %s as text."
+
+[[keyword]]
+name = "frac()"
+syntax = "frac(2.5)"
+summary = "What follows the decimal point."
+
+[[keyword]]
+name = "hypot()"
+syntax = "hypot(3, 4)"
+summary = "Distance from 0, 0 to a point."
+
+[[keyword]]
+name = "int()"
+syntax = "int(2.9)"
+summary = "Turns a value into a whole number."
+
+[[keyword]]
+name = "len()"
+syntax = "len(\"hello\")"
+summary = "Number of characters or elements."
+
+[[keyword]]
+name = "lint()"
+syntax = "lint(-1)"
+summary = "The three bytes that .lint would write."
+
+[[keyword]]
+name = "list()"
+syntax = "list(range(4))"
+summary = "Turns a value into a list."
+
+[[keyword]]
+name = "log()"
+syntax = "log(10)"
+summary = "Natural logarithm."
+
+[[keyword]]
+name = "log10()"
+syntax = "log10(100)"
+summary = "Logarithm in base 10."
+
+[[keyword]]
+name = "long()"
+syntax = "long(1)"
+summary = "The three bytes that .long would write."
+
+[[keyword]]
+name = "pow()"
+syntax = "pow(2, 8)"
+summary = "First value to the power of the second."
+
+[[keyword]]
+name = "rad()"
+syntax = "rad(180)"
+summary = "Turns degrees into radians."
+
+[[keyword]]
+name = "random()"
+syntax = "random(256)"
+summary = "Number that looks random, below the given one. The series is the same at each build: see .seed."
+
+[[keyword]]
+name = "range()"
+syntax = "range(0, 256, 8)"
+summary = "List of whole numbers: start, end (left out), step."
+
+[[keyword]]
+name = "repr()"
+syntax = "repr(table)"
+summary = "Text that shows a value, for a message."
+
+[[keyword]]
+name = "round()"
+syntax = "round(2.5)"
+summary = "Nearest whole number."
+
+[[keyword]]
+name = "rta()"
+syntax = "rta(start)"
+summary = "The two bytes that .rta would write."
+
+[[keyword]]
+name = "sign()"
+syntax = "sign(-5)"
+summary = "-1, 0 or 1 by the sign of the value."
+
+[[keyword]]
+name = "sin()"
+syntax = "sin(rad(30))"
+summary = "Sine of an angle in radians."
+
+[[keyword]]
+name = "sinh()"
+syntax = "sinh(1)"
+summary = "Hyperbolic sine."
+
+[[keyword]]
+name = "sint()"
+syntax = "sint(-1)"
+summary = "The two bytes that .sint would write."
+
+[[keyword]]
+name = "size()"
+syntax = "size(table)"
+summary = "Number of bytes of a block, a structure or the data after a label."
+
+[[keyword]]
+name = "sort()"
+syntax = "sort([3, 1, 2])"
+summary = "List in increasing order."
+
+[[keyword]]
+name = "sqrt()"
+syntax = "sqrt(16)"
+summary = "Square root."
+
+[[keyword]]
+name = "str()"
+syntax = "str(year)"
+summary = "Turns a value into text."
+
+[[keyword]]
+name = "tan()"
+syntax = "tan(1)"
+summary = "Tangent of an angle in radians."
+
+[[keyword]]
+name = "tanh()"
+syntax = "tanh(1)"
+summary = "Hyperbolic tangent."
+
+[[keyword]]
+name = "trunc()"
+syntax = "trunc(-2.9)"
+summary = "Removes the decimals."
+
+[[keyword]]
+name = "tuple()"
+syntax = "tuple([1, 2])"
+summary = "Turns a value into a tuple, (1, 2)."
+
+[[keyword]]
+name = "type()"
+syntax = "type(x) == str"
+summary = "Type of a value."
+
+[[keyword]]
+name = "word()"
+syntax = "word(1024)"
+summary = "The two bytes that .word would write."

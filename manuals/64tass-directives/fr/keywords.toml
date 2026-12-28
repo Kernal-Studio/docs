@@ -1,0 +1,948 @@
+language = "64tass"
+
+[[keyword]]
+name = ".addr"
+syntax = ".addr jump_table, start"
+summary = "Adresses sur 16 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = ".al"
+syntax = ".al"
+summary = "65816 : les valeurs immédiates de l'accumulateur tiennent sur 16 bits."
+
+[[keyword]]
+name = ".align"
+syntax = ".align $100, 0"
+summary = "Avance jusqu'au prochain multiple de l'intervalle (256 par défaut). La seconde valeur remplit le vide."
+
+[[keyword]]
+name = ".alignblk"
+syntax = ".alignblk"
+summary = "Ouvre un bloc déplacé à la page suivante s'il devait franchir une limite de page. Se ferme par .endalignblk."
+
+[[keyword]]
+name = ".alignind"
+syntax = ".alignind table"
+summary = "Place ici le remplissage qui fait commencer une page à une étiquette située plus loin."
+
+[[keyword]]
+name = ".alignpageind"
+syntax = ".alignpageind delay"
+summary = "Place ici le remplissage qui garde dans une seule page un bloc .page situé plus loin."
+
+[[keyword]]
+name = ".as"
+syntax = ".as"
+summary = "65816 : les valeurs immédiates de l'accumulateur tiennent sur 8 bits."
+
+[[keyword]]
+name = ".assert"
+summary = "Réservée par 64tass, qui prévoit de la changer. Pour vérifier une condition : .cerror."
+
+[[keyword]]
+name = ".autsiz"
+syntax = ".autsiz"
+summary = "65816 : SEP et REP choisissent la taille des valeurs immédiates."
+
+[[keyword]]
+name = ".bend"
+syntax = ".bend"
+summary = "Ferme .block."
+
+[[keyword]]
+name = ".bfor"
+syntax = ".bfor i in range(3)"
+summary = "Boucle dont chaque tour a ses propres noms. Se ferme par .next ou .endfor."
+
+[[keyword]]
+name = ".binary"
+syntax = ".binary \"music.bin\", 2"
+summary = "Insère les octets d'un fichier, à partir d'un décalage et sur une longueur s'ils sont donnés."
+
+[[keyword]]
+name = ".binclude"
+syntax = "menu .binclude \"menu.asm\""
+summary = "Inclut un source dans son propre bloc : ses noms s'atteignent par l'étiquette (menu.start)."
+
+[[keyword]]
+name = ".block"
+syntax = "sound .block"
+summary = "Ouvre un bloc qui garde ses noms pour lui ; l'étiquette y donne accès (sound.init). Se ferme par .bend."
+
+[[keyword]]
+name = ".break"
+syntax = ".break"
+summary = "Quitte la boucle aussitôt. Ce n'est pas un point d'arrêt."
+
+[[keyword]]
+name = ".breakif"
+syntax = ".breakif i > 9"
+summary = "Quitte la boucle si la condition est vraie."
+
+[[keyword]]
+name = ".brept"
+syntax = ".brept 4"
+summary = "Répète les lignes ; chaque tour a ses propres noms. Se ferme par .next ou .endrept."
+
+[[keyword]]
+name = ".bwhile"
+syntax = ".bwhile n > 0"
+summary = "Boucle tant que la condition est vraie ; chaque tour a ses propres noms. Se ferme par .next ou .endwhile."
+
+[[keyword]]
+name = ".byte"
+syntax = ".byte 1, $ff, \"a\""
+summary = "Octets de 0 à 255. Un point d'interrogation réserve un octet."
+
+[[keyword]]
+name = ".case"
+syntax = ".case 1, 2"
+summary = "Dans .switch : assemblé si la valeur est l'une de celles-ci et si aucun cas précédent ne convient."
+
+[[keyword]]
+name = ".cdef"
+syntax = ".cdef \"az\", 1"
+summary = "Encodage du texte : donne des codes consécutifs à une suite de caractères."
+
+[[keyword]]
+name = ".cerror"
+syntax = ".cerror * > $2000, \"Too long\""
+summary = "Arrête avec une erreur si la condition est vraie."
+
+[[keyword]]
+name = ".char"
+syntax = ".char -5, 12"
+summary = "Octets signés, de -128 à 127."
+
+[[keyword]]
+name = ".check"
+summary = "Réservée par 64tass, qui prévoit de la changer."
+
+[[keyword]]
+name = ".comment"
+syntax = ".comment"
+summary = "Ouvre des lignes jamais assemblées. Se ferme par .endc."
+
+[[keyword]]
+name = ".continue"
+syntax = ".continue"
+summary = "Passe au tour suivant de la boucle."
+
+[[keyword]]
+name = ".continueif"
+syntax = ".continueif i == 3"
+summary = "Passe au tour suivant de la boucle si la condition est vraie."
+
+[[keyword]]
+name = ".cpu"
+syntax = ".cpu \"65c02\""
+summary = "Choisit le processeur : \"6502\", \"6502i\" (avec les opcodes illégaux), \"65c02\", \"65816\", \"65dtv02\"…"
+
+[[keyword]]
+name = ".cwarn"
+syntax = ".cwarn * > $2000, \"Very long\""
+summary = "Affiche un avertissement si la condition est vraie."
+
+[[keyword]]
+name = ".databank"
+syntax = ".databank $10"
+summary = "65816 : banque de données en service, pour les adresses absolues."
+
+[[keyword]]
+name = ".default"
+syntax = ".default"
+summary = "Dans .switch : assemblé si aucun cas ne convient."
+
+[[keyword]]
+name = ".dint"
+syntax = ".dint -70000"
+summary = "Valeurs signées sur 32 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = ".dpage"
+syntax = ".dpage $400"
+summary = "65816 : adresse de la page directe, pour les adresses courtes."
+
+[[keyword]]
+name = ".dsection"
+syntax = ".dsection zeropage"
+summary = "Endroit où sont rassemblés les morceaux d'une section."
+
+[[keyword]]
+name = ".dstruct"
+syntax = ".dstruct enemy, 10, 20"
+summary = "Crée une structure, avec ses valeurs de départ."
+
+[[keyword]]
+name = ".dunion"
+syntax = ".dunion value, 5"
+summary = "Crée une union, avec ses valeurs de départ."
+
+[[keyword]]
+name = ".dword"
+syntax = ".dword $12345678"
+summary = "Valeurs sur 32 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = ".edef"
+syntax = ".edef \"{clr}\", 147"
+summary = "Encodage du texte : remplace une chaîne par un ou plusieurs octets."
+
+[[keyword]]
+name = ".elif"
+syntax = ".elif lives == 2"
+summary = "Autre nom de .elsif."
+
+[[keyword]]
+name = ".else"
+syntax = ".else"
+summary = "Assemblé si aucune condition du .if n'était vraie."
+
+[[keyword]]
+name = ".elsif"
+syntax = ".elsif lives == 2"
+summary = "Autre condition, testée si les précédentes étaient fausses."
+
+[[keyword]]
+name = ".enc"
+syntax = ".enc \"screen\""
+summary = "Choisit l'encodage du texte : \"screen\" pour les codes écran, \"none\" pour le normal, ou un nom à soi."
+
+[[keyword]]
+name = ".encode"
+syntax = "title .encode"
+summary = "Ouvre une zone qui a son propre encodage du texte. Se ferme par .endencode."
+
+[[keyword]]
+name = ".end"
+syntax = ".end"
+summary = "Termine le source : la suite est ignorée."
+
+[[keyword]]
+name = ".endalignblk"
+syntax = ".endalignblk"
+summary = "Ferme .alignblk."
+
+[[keyword]]
+name = ".endblock"
+syntax = ".endblock"
+summary = "Ferme .block."
+
+[[keyword]]
+name = ".endc"
+syntax = ".endc"
+summary = "Ferme .comment."
+
+[[keyword]]
+name = ".endcomment"
+syntax = ".endcomment"
+summary = "Ferme .comment."
+
+[[keyword]]
+name = ".endencode"
+syntax = ".endencode"
+summary = "Ferme .encode."
+
+[[keyword]]
+name = ".endf"
+syntax = ".endf"
+summary = "Ferme .function."
+
+[[keyword]]
+name = ".endfor"
+syntax = ".endfor"
+summary = "Ferme .for ou .bfor."
+
+[[keyword]]
+name = ".endfunction"
+syntax = ".endfunction"
+summary = "Ferme .function."
+
+[[keyword]]
+name = ".endif"
+syntax = ".endif"
+summary = "Ferme .if."
+
+[[keyword]]
+name = ".endlogical"
+syntax = ".endlogical"
+summary = "Ferme .logical."
+
+[[keyword]]
+name = ".endm"
+syntax = ".endm"
+summary = "Ferme .macro ou .segment."
+
+[[keyword]]
+name = ".endmacro"
+syntax = ".endmacro"
+summary = "Ferme .macro."
+
+[[keyword]]
+name = ".endn"
+syntax = ".endn"
+summary = "Ferme .namespace."
+
+[[keyword]]
+name = ".endnamespace"
+syntax = ".endnamespace"
+summary = "Ferme .namespace."
+
+[[keyword]]
+name = ".endp"
+syntax = ".endp"
+summary = "Ferme .page."
+
+[[keyword]]
+name = ".endpage"
+syntax = ".endpage"
+summary = "Ferme .page."
+
+[[keyword]]
+name = ".endproc"
+syntax = ".endproc"
+summary = "Ferme .proc."
+
+[[keyword]]
+name = ".endrept"
+syntax = ".endrept"
+summary = "Ferme .rept ou .brept."
+
+[[keyword]]
+name = ".ends"
+syntax = ".ends"
+summary = "Ferme .struct."
+
+[[keyword]]
+name = ".endsection"
+syntax = ".endsection"
+summary = "Ferme .section."
+
+[[keyword]]
+name = ".endsegment"
+syntax = ".endsegment"
+summary = "Ferme .segment."
+
+[[keyword]]
+name = ".endstruct"
+syntax = ".endstruct"
+summary = "Ferme .struct."
+
+[[keyword]]
+name = ".endswitch"
+syntax = ".endswitch"
+summary = "Ferme .switch."
+
+[[keyword]]
+name = ".endu"
+syntax = ".endu"
+summary = "Ferme .union."
+
+[[keyword]]
+name = ".endunion"
+syntax = ".endunion"
+summary = "Ferme .union."
+
+[[keyword]]
+name = ".endv"
+syntax = ".endv"
+summary = "Ferme .virtual."
+
+[[keyword]]
+name = ".endvirtual"
+syntax = ".endvirtual"
+summary = "Ferme .virtual."
+
+[[keyword]]
+name = ".endweak"
+syntax = ".endweak"
+summary = "Ferme .weak."
+
+[[keyword]]
+name = ".endwhile"
+syntax = ".endwhile"
+summary = "Ferme .while ou .bwhile."
+
+[[keyword]]
+name = ".endwith"
+syntax = ".endwith"
+summary = "Ferme .with."
+
+[[keyword]]
+name = ".eor"
+syntax = ".eor $80"
+summary = "Inverse ces bits dans tous les octets produits à partir d'ici. 0 l'arrête."
+
+[[keyword]]
+name = ".error"
+syntax = ".error \"Not finished\""
+summary = "Arrête avec une erreur."
+
+[[keyword]]
+name = ".fi"
+syntax = ".fi"
+summary = "Ferme .if."
+
+[[keyword]]
+name = ".fill"
+syntax = ".fill 256, 0"
+summary = "Répète une valeur sur un nombre d'octets. Sans valeur, la place est seulement réservée."
+
+[[keyword]]
+name = ".for"
+syntax = ".for i := 0, i < 8, i += 1"
+summary = "Boucle avec un compteur, ou sur une liste (.for i in 1, 2, 5). Se ferme par .next ou .endfor."
+
+[[keyword]]
+name = ".from"
+syntax = "speed .from settings"
+summary = "Prend la valeur du même nom dans une autre portée."
+
+[[keyword]]
+name = ".function"
+syntax = "double .function x"
+summary = "Ouvre une fonction de plusieurs lignes, avec ses paramètres. Son résultat suit .endf."
+
+[[keyword]]
+name = ".goto"
+syntax = ".goto again"
+summary = "Reprend l'assemblage à une étiquette créée par .lbl. Pour d'anciens sources : préférer une boucle."
+
+[[keyword]]
+name = ".here"
+syntax = ".here"
+summary = "Ferme .logical."
+
+[[keyword]]
+name = ".hidemac"
+syntax = ".hidemac"
+summary = "Conservée pour d'anciens sources. Sans effet."
+
+[[keyword]]
+name = ".if"
+syntax = ".if NTSC"
+summary = "Assemble les lignes si la condition est vraie. Se ferme par .fi ou .endif."
+
+[[keyword]]
+name = ".ifeq"
+syntax = ".ifeq count"
+summary = "Assemble les lignes si la valeur est nulle."
+
+[[keyword]]
+name = ".ifmi"
+syntax = ".ifmi offset"
+summary = "Assemble les lignes si la valeur est négative."
+
+[[keyword]]
+name = ".ifne"
+syntax = ".ifne count"
+summary = "Assemble les lignes si la valeur n'est pas nulle."
+
+[[keyword]]
+name = ".ifpl"
+syntax = ".ifpl offset"
+summary = "Assemble les lignes si la valeur est positive ou nulle."
+
+[[keyword]]
+name = ".include"
+syntax = ".include \"macros.asm\""
+summary = "Lit un autre source à cet endroit. Le chemin part du dossier de ce fichier."
+
+[[keyword]]
+name = ".lbl"
+syntax = "again .lbl"
+summary = "Crée une étiquette pour .goto."
+
+[[keyword]]
+name = ".lint"
+syntax = ".lint -70000"
+summary = "Valeurs signées sur 24 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = ".logical"
+syntax = ".logical $0200"
+summary = "Assemble du code qui tournera à une autre adresse que celle où il est rangé. Se ferme par .here."
+
+[[keyword]]
+name = ".long"
+syntax = ".long $123456"
+summary = "Valeurs sur 24 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = ".macro"
+syntax = "border .macro color"
+summary = "Ouvre une macro nommée par son étiquette ; \\color ou \\1 est son paramètre. Appel : #border 5. Se ferme par .endm."
+
+[[keyword]]
+name = ".mansiz"
+syntax = ".mansiz"
+summary = "65816 : SEP et REP ne choisissent plus la taille des valeurs immédiates."
+
+[[keyword]]
+name = ".namespace"
+syntax = "vic .namespace"
+summary = "Ouvre une zone dont les noms s'atteignent par son étiquette (vic.border). Se ferme par .endn."
+
+[[keyword]]
+name = ".next"
+syntax = ".next"
+summary = "Ferme une boucle : .for, .rept, .while et celles qui ont leurs propres noms."
+
+[[keyword]]
+name = ".null"
+syntax = ".null \"HELLO\""
+summary = "Texte suivi d'un octet nul."
+
+[[keyword]]
+name = ".offs"
+syntax = ".offs 100"
+summary = "Déplace l'endroit où les octets sont rangés, sans changer l'adresse. Préférer .logical."
+
+[[keyword]]
+name = ".option"
+syntax = ".option allow_branch_across_page = 0"
+summary = "Change une option : ici, un branchement qui franchit une page devient une erreur."
+
+[[keyword]]
+name = ".page"
+syntax = ".page"
+summary = "Ouvre un bloc qui doit rester dans une page, sous peine d'erreur. Se ferme par .endp."
+
+[[keyword]]
+name = ".pend"
+syntax = ".pend"
+summary = "Ferme .proc."
+
+[[keyword]]
+name = ".proc"
+syntax = "clear .proc"
+summary = "Ouvre une routine assemblée seulement si son étiquette est utilisée. Ses noms restent à l'intérieur. Se ferme par .pend."
+
+[[keyword]]
+name = ".proff"
+syntax = ".proff"
+summary = "Arrête le listage. Le débogueur ne connaît pas les lignes qui suivent, jusqu'à .pron."
+
+[[keyword]]
+name = ".pron"
+syntax = ".pron"
+summary = "Reprend le listage."
+
+[[keyword]]
+name = ".ptext"
+syntax = ".ptext \"HELLO\""
+summary = "Texte précédé de sa longueur, sur un octet."
+
+[[keyword]]
+name = ".rept"
+syntax = ".rept 4"
+summary = "Répète les lignes un nombre de fois donné. Se ferme par .next ou .endrept."
+
+[[keyword]]
+name = ".rta"
+syntax = ".rta routine"
+summary = "Adresse moins un, sur 16 bits : posée sur la pile, RTS y saute."
+
+[[keyword]]
+name = ".section"
+syntax = ".section zeropage"
+summary = "Ouvre un morceau de section, rassemblé là où l'indique .dsection. Se ferme par .send."
+
+[[keyword]]
+name = ".seed"
+syntax = ".seed 1234"
+summary = "Lance une autre suite de nombres pour random()."
+
+[[keyword]]
+name = ".segment"
+syntax = "colors .segment"
+summary = "Ouvre une macro dont les noms sont visibles là où elle est appelée. Se ferme par .endm."
+
+[[keyword]]
+name = ".send"
+syntax = ".send"
+summary = "Ferme .section."
+
+[[keyword]]
+name = ".sfunction"
+syntax = "double .sfunction x, x * 2"
+summary = "Fonction sur une ligne : ses paramètres, puis son résultat."
+
+[[keyword]]
+name = ".shift"
+syntax = ".shift \"HELLO\""
+summary = "Texte dont le dernier octet a son bit 7 à 1."
+
+[[keyword]]
+name = ".shiftl"
+syntax = ".shiftl \"hello\""
+summary = "Texte décalé d'un bit à gauche ; le dernier octet a son bit 0 à 1."
+
+[[keyword]]
+name = ".showmac"
+syntax = ".showmac"
+summary = "Conservée pour d'anciens sources. Sans effet."
+
+[[keyword]]
+name = ".sint"
+syntax = ".sint -500"
+summary = "Valeurs signées sur 16 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = ".struct"
+syntax = "enemy .struct"
+summary = "Ouvre la description d'une structure ; .dstruct en crée une. Se ferme par .ends."
+
+[[keyword]]
+name = ".switch"
+syntax = ".switch level"
+summary = "Choisit entre plusieurs .case selon une valeur. Se ferme par .endswitch."
+
+[[keyword]]
+name = ".tdef"
+syntax = ".tdef \"+-\", [5, 9]"
+summary = "Encodage du texte : donne un code à chacun de ces caractères."
+
+[[keyword]]
+name = ".text"
+syntax = ".text \"HELLO\""
+summary = "Texte, dans l'encodage choisi par .enc. Les nombres sont acceptés aussi."
+
+[[keyword]]
+name = ".union"
+syntax = "value .union"
+summary = "Ouvre la description d'une union : ses membres partagent la même place. Se ferme par .endu."
+
+[[keyword]]
+name = ".var"
+syntax = "count .var count + 1"
+summary = "Donne une valeur à un nom qui peut changer. Équivaut à :=."
+
+[[keyword]]
+name = ".virtual"
+syntax = ".virtual $d400"
+summary = "Donne des adresses à des noms sans écrire d'octet. Se ferme par .endv."
+
+[[keyword]]
+name = ".warn"
+syntax = ".warn \"Check this\""
+summary = "Affiche un avertissement."
+
+[[keyword]]
+name = ".weak"
+syntax = ".weak"
+summary = "Ouvre des valeurs par défaut : les mêmes noms définis ailleurs les remplacent. Se ferme par .endweak."
+
+[[keyword]]
+name = ".while"
+syntax = ".while n > 0"
+summary = "Boucle tant que la condition est vraie. Se ferme par .next ou .endwhile."
+
+[[keyword]]
+name = ".with"
+syntax = ".with vic"
+summary = "Atteint les noms d'une portée sans l'écrire. Se ferme par .endwith."
+
+[[keyword]]
+name = ".word"
+syntax = ".word $1234, start"
+summary = "Valeurs sur 16 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = ".xl"
+syntax = ".xl"
+summary = "65816 : les valeurs immédiates de X et Y tiennent sur 16 bits."
+
+[[keyword]]
+name = ".xs"
+syntax = ".xs"
+summary = "65816 : les valeurs immédiates de X et Y tiennent sur 8 bits."
+
+[[keyword]]
+name = "abs()"
+syntax = "abs(-3)"
+summary = "Valeur sans son signe."
+
+[[keyword]]
+name = "acos()"
+syntax = "acos(0.5)"
+summary = "Arc cosinus, en radians."
+
+[[keyword]]
+name = "addr()"
+syntax = "addr(start)"
+summary = "Les deux octets qu'écrirait .addr."
+
+[[keyword]]
+name = "address()"
+syntax = "address($ffd2)"
+summary = "Transforme un nombre en adresse."
+
+[[keyword]]
+name = "all()"
+syntax = "all([PAL, C64])"
+summary = "Vrai si tous les éléments sont vrais."
+
+[[keyword]]
+name = "any()"
+syntax = "any([C64, C128])"
+summary = "Vrai si au moins un élément est vrai."
+
+[[keyword]]
+name = "asin()"
+syntax = "asin(0.5)"
+summary = "Arc sinus, en radians."
+
+[[keyword]]
+name = "atan()"
+syntax = "atan(1)"
+summary = "Arc tangente, en radians."
+
+[[keyword]]
+name = "atan2()"
+syntax = "atan2(y, x)"
+summary = "Angle du point x, y, en radians."
+
+[[keyword]]
+name = "binary()"
+syntax = "binary(\"tune.sid\", $7c)"
+summary = "Octets d'un fichier, à partir d'un décalage et sur une longueur s'ils sont donnés."
+
+[[keyword]]
+name = "bits()"
+syntax = "bits($5, 8)"
+summary = "Transforme une valeur en chaîne de bits."
+
+[[keyword]]
+name = "bool()"
+syntax = "bool(count)"
+summary = "Vrai ou faux."
+
+[[keyword]]
+name = "byte()"
+syntax = "byte(65)"
+summary = "L'octet qu'écrirait .byte."
+
+[[keyword]]
+name = "bytes()"
+syntax = "bytes(\"AB\", 4)"
+summary = "Transforme une valeur en chaîne d'octets, de la longueur donnée."
+
+[[keyword]]
+name = "cbrt()"
+syntax = "cbrt(27)"
+summary = "Racine cubique."
+
+[[keyword]]
+name = "ceil()"
+syntax = "ceil(2.1)"
+summary = "Arrondit au-dessus."
+
+[[keyword]]
+name = "char()"
+syntax = "char(-1)"
+summary = "L'octet signé qu'écrirait .char."
+
+[[keyword]]
+name = "code()"
+summary = "Type des étiquettes qui désignent du code ou des données."
+
+[[keyword]]
+name = "cos()"
+syntax = "cos(rad(60))"
+summary = "Cosinus d'un angle en radians."
+
+[[keyword]]
+name = "cosh()"
+syntax = "cosh(1)"
+summary = "Cosinus hyperbolique."
+
+[[keyword]]
+name = "deg()"
+syntax = "deg(pi)"
+summary = "Transforme des radians en degrés."
+
+[[keyword]]
+name = "dict()"
+syntax = "dict([(1, 2)])"
+summary = "Type des dictionnaires, { clé: valeur }."
+
+[[keyword]]
+name = "dint()"
+syntax = "dint(-1)"
+summary = "Les quatre octets qu'écrirait .dint."
+
+[[keyword]]
+name = "dword()"
+syntax = "dword(1)"
+summary = "Les quatre octets qu'écrirait .dword."
+
+[[keyword]]
+name = "exp()"
+syntax = "exp(1)"
+summary = "Puissance de e."
+
+[[keyword]]
+name = "float()"
+syntax = "float(3)"
+summary = "Transforme une valeur en nombre à virgule."
+
+[[keyword]]
+name = "floor()"
+syntax = "floor(2.9)"
+summary = "Arrondit au-dessous."
+
+[[keyword]]
+name = "format()"
+syntax = "format(\"%d\", start)"
+summary = "Texte où des valeurs sont insérées : %d en décimal, %x en hexadécimal, %s en texte."
+
+[[keyword]]
+name = "frac()"
+syntax = "frac(2.5)"
+summary = "Ce qui suit la virgule."
+
+[[keyword]]
+name = "hypot()"
+syntax = "hypot(3, 4)"
+summary = "Distance de 0, 0 à un point."
+
+[[keyword]]
+name = "int()"
+syntax = "int(2.9)"
+summary = "Transforme une valeur en nombre entier."
+
+[[keyword]]
+name = "len()"
+syntax = "len(\"hello\")"
+summary = "Nombre de caractères ou d'éléments."
+
+[[keyword]]
+name = "lint()"
+syntax = "lint(-1)"
+summary = "Les trois octets qu'écrirait .lint."
+
+[[keyword]]
+name = "list()"
+syntax = "list(range(4))"
+summary = "Transforme une valeur en liste."
+
+[[keyword]]
+name = "log()"
+syntax = "log(10)"
+summary = "Logarithme naturel."
+
+[[keyword]]
+name = "log10()"
+syntax = "log10(100)"
+summary = "Logarithme en base 10."
+
+[[keyword]]
+name = "long()"
+syntax = "long(1)"
+summary = "Les trois octets qu'écrirait .long."
+
+[[keyword]]
+name = "pow()"
+syntax = "pow(2, 8)"
+summary = "Première valeur à la puissance de la seconde."
+
+[[keyword]]
+name = "rad()"
+syntax = "rad(180)"
+summary = "Transforme des degrés en radians."
+
+[[keyword]]
+name = "random()"
+syntax = "random(256)"
+summary = "Nombre d'apparence aléatoire, inférieur à celui donné. La suite est la même à chaque compilation : voir .seed."
+
+[[keyword]]
+name = "range()"
+syntax = "range(0, 256, 8)"
+summary = "Liste de nombres entiers : début, fin (exclue), pas."
+
+[[keyword]]
+name = "repr()"
+syntax = "repr(table)"
+summary = "Texte qui montre une valeur, pour un message."
+
+[[keyword]]
+name = "round()"
+syntax = "round(2.5)"
+summary = "Nombre entier le plus proche."
+
+[[keyword]]
+name = "rta()"
+syntax = "rta(start)"
+summary = "Les deux octets qu'écrirait .rta."
+
+[[keyword]]
+name = "sign()"
+syntax = "sign(-5)"
+summary = "-1, 0 ou 1 selon le signe de la valeur."
+
+[[keyword]]
+name = "sin()"
+syntax = "sin(rad(30))"
+summary = "Sinus d'un angle en radians."
+
+[[keyword]]
+name = "sinh()"
+syntax = "sinh(1)"
+summary = "Sinus hyperbolique."
+
+[[keyword]]
+name = "sint()"
+syntax = "sint(-1)"
+summary = "Les deux octets qu'écrirait .sint."
+
+[[keyword]]
+name = "size()"
+syntax = "size(table)"
+summary = "Nombre d'octets d'un bloc, d'une structure ou des données qui suivent une étiquette."
+
+[[keyword]]
+name = "sort()"
+syntax = "sort([3, 1, 2])"
+summary = "Liste dans l'ordre croissant."
+
+[[keyword]]
+name = "sqrt()"
+syntax = "sqrt(16)"
+summary = "Racine carrée."
+
+[[keyword]]
+name = "str()"
+syntax = "str(year)"
+summary = "Transforme une valeur en texte."
+
+[[keyword]]
+name = "tan()"
+syntax = "tan(1)"
+summary = "Tangente d'un angle en radians."
+
+[[keyword]]
+name = "tanh()"
+syntax = "tanh(1)"
+summary = "Tangente hyperbolique."
+
+[[keyword]]
+name = "trunc()"
+syntax = "trunc(-2.9)"
+summary = "Retire les décimales."
+
+[[keyword]]
+name = "tuple()"
+syntax = "tuple([1, 2])"
+summary = "Transforme une valeur en tuple, (1, 2)."
+
+[[keyword]]
+name = "type()"
+syntax = "type(x) == str"
+summary = "Type d'une valeur."
+
+[[keyword]]
+name = "word()"
+syntax = "word(1024)"
+summary = "Les deux octets qu'écrirait .word."

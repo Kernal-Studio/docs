@@ -32,6 +32,10 @@ Les manuels ne sont pas installés : voir [Obtenir les manuels](#get-manuals).
 
 Indiquer l’emplacement de `KickAss.jar` dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur**, et celui de Java s’il n’est pas trouvé tout seul. **Vérifier les outils** dit ce qui manque. Sans KickAss, choisir KernalKompiler dans les [paramètres du projet](#project-settings).
 
+## 64tass est introuvable {#problem-tass}
+
+L’installer, puis indiquer son emplacement dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur** si le système ne le trouve pas tout seul.
+
 ## Un programme marche dans VICE mais pas ici {#problem-emulation}
 
 L’émulateur peut se tromper. Merci de le signaler, avec le plus petit programme qui montre la différence.
