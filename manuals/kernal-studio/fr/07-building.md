@@ -14,14 +14,60 @@ Dans l’éditeur, le mot en cause est souligné et le numéro de sa ligne encad
 
 ## Les assembleurs {#assemblers}
 
-| | KernalKompiler | KickAss |
-|---|---|---|
-| Installation | inclus | Java et `KickAss.jar`, à installer séparément |
-| Propose | constantes, étiquettes, données, textes, imports, conditions, opcodes illégaux | la même chose, avec macros, boucles et scripts |
+| | KernalKompiler | KickAss | 64tass | ACME |
+|---|---|---|---|---|
+| Installation | inclus | Java et `KickAss.jar`, à installer séparément | le programme `64tass`, à installer séparément | le programme `acme`, à installer séparément |
+| Propose | constantes, étiquettes, données, textes, imports, conditions, opcodes illégaux | la même chose, avec macros, boucles et scripts | macros, boucles, fonctions, sections | macros, boucles, zones, conditions |
+| Syntaxe | celle de KickAss | la sienne | celle de Turbo Assembler | la sienne |
 
 Ce que KernalKompiler accepte est aussi valable pour KickAss : un projet peut commencer avec le premier et passer au second sans être réécrit. Le [manuel de KernalKompiler](kernalkompiler#introduction) décrit tout le langage.
 
 Pour utiliser KickAss, indiquer l’emplacement de `KickAss.jar` dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur**, puis le choisir dans les [paramètres du projet](#project-settings).
+
+## 64tass {#tass}
+
+Une fois 64tass installé, le choisir à la création du projet ou dans les [paramètres du projet](#project-settings). Si le système ne le trouve pas, indiquer son emplacement dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur** ; **Vérifier les outils** montre sa version. La version 1.60 est recommandée.
+
+Les fichiers `.asm` du projet sont alors lus dans sa syntaxe : couleurs, repli, complétion, aide, définitions et exports des éditeurs. Les sources déjà écrits ne sont pas traduits.
+
+```64tass
+        .if NTSC
+speed   .byte 60
+        .else
+speed   .byte 50
+        .fi
+```
+
+- Les noms `PAL`, `NTSC`, `C64`, `C128`, `C16`, `PLUS4` et `TED` sont vrais ou faux, selon le projet. Un source qui définit lui-même l’un d’eux ne se compile pas : retirer sa ligne.
+- **Distinguer majuscules et minuscules dans les noms**, dans les paramètres du projet, fait de `Loop` et `LOOP` deux noms. Les instructions et les directives doivent alors être en minuscules.
+- Pour s’arrêter dans une macro, poser le point d’arrêt à l’intérieur : la ligne qui l’appelle ne contient pas de code à elle.
+
+Les [directives de 64tass](64tass-directives#home) sont décrites dans leur propre manuel.
+
+## ACME {#acme}
+
+Une fois ACME installé, le choisir à la création du projet ou dans les [paramètres du projet](#project-settings). Si le système ne le trouve pas, indiquer son emplacement dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur** ; **Vérifier les outils** montre sa version. La version 0.97 est recommandée.
+
+Les fichiers `.a` et `.asm` du projet sont alors lus dans sa syntaxe : couleurs, repli, complétion, aide, définitions et exports des éditeurs. Les sources déjà écrits ne sont pas traduits.
+
+```acme
+!ifdef NTSC {
+speed   !byte 60
+} else {
+speed   !byte 50
+}
+```
+
+- `PAL` ou `NTSC`, et le nom de l’ordinateur (`C64`, `C128`, `C16`, `PLUS4`, `TED`), sont définis selon le projet ; les autres n’existent pas. Les tester avec `!ifdef`, pas avec `!if`.
+- Le projet choisit le nom et le format du programme : une ligne `!to` est sans effet.
+- Chaque chemin part du dossier du fichier principal, même dans un source d’un autre dossier.
+- Un source ancien est refusé, ou donne d’autres octets ? Dans les paramètres du projet, choisir sous **Sources écrits pour** la version d’ACME pour laquelle il a été écrit.
+- Pour s’arrêter dans une macro, poser le point d’arrêt à l’intérieur : la ligne qui l’appelle ne contient pas de code à elle. Dans une boucle, le poser sur la ligne de l’accolade fermante, qui porte tout le code de la boucle.
+- Dans un bloc `!pseudopc`, les points d’arrêt suivent l’adresse où le code tourne. Si cette adresse utilise un nom local, comme `.ici`, ils n’y sont pas possibles, et un avertissement le dit.
+- Le débogueur connaît les noms globaux, pas les noms locaux (`.nom`, `@nom`).
+- ACME donne la ligne d’une erreur, pas l’endroit dans la ligne.
+
+Les [pseudo-opcodes d’ACME](acme-directives#home) sont décrits dans leur propre manuel.
 
 ## Utiliser les dessins et la musique {#using-assets}
 
@@ -32,7 +78,7 @@ Les éditeurs de sprites, de fontes, d’images et de musique écrivent un sourc
 #import "assets/ship.sprites.asm"
 ```
 
-Le bouton **Copier la ligne d’import** de ces éditeurs donne la ligne à coller.
+Le bouton **Copier la ligne d’import** de ces éditeurs donne la ligne à coller, dans la syntaxe de l’assembleur du projet.
 
 ## Le BASIC {#building-basic}
 

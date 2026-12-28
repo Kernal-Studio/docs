@@ -25,7 +25,7 @@ Le **fichier principal** est celui qui est compilé. Pour en changer, faire un c
 | Paramètre | Rôle |
 |---|---|
 | Fichier principal | le source donné à l’assembleur |
-| Assembleur | KernalKompiler ou KickAss : voir [Les assembleurs](#assemblers) |
+| Assembleur | KernalKompiler, KickAss, 64tass ou ACME : voir [Les assembleurs](#assemblers) |
 | Créer aussi | une disquette, une cassette ou une cartouche : voir [Distribuer un programme](#distributing) |
 | Ordinateur | C64, C128, C16 ou Plus/4, avec la mémoire du C16 et le type de lecteur de disquette |
 | Standard vidéo | PAL (Europe, 50 images par seconde) ou NTSC (Amérique, 60) |

@@ -14,6 +14,8 @@ move_ship:
 //endregion
 ```
 
+Dans un projet 64tass, les marqueurs sont `;region` et `;endregion`, et les paires de directives, comme `.proc` et `.pend`, font aussi des blocs. Dans un projet ACME, les marqueurs sont les mêmes, et les accolades font aussi des blocs.
+
 ![Un source dont tous les blocs sont repliés](images/folding.png)
 
 F4 replie ou déplie le bloc du curseur, Maj+F4 replie tout, Ctrl+F4 déplie tout.
@@ -56,3 +58,5 @@ Ctrl+Maj+F et Ctrl+Maj+H font de même dans tout le projet. Avant de remplacer, 
 ## Indentation {#indentation}
 
 Une nouvelle ligne commence comme la précédente. Tab et Maj+Tab décalent les lignes sélectionnées. La largeur d’une tabulation et le choix entre tabulations et espaces sont dans **Fichier ▸ Paramètres… ▸ Éditeur**.
+
+**Édition ▸ Commenter ou décommenter les lignes** (Ctrl+Maj+K) met en commentaire les lignes sélectionnées, ou celle du curseur. La même commande les rétablit.

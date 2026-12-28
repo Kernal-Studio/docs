@@ -1,0 +1,416 @@
+language = "acme"
+
+[[keyword]]
+name = "!08"
+syntax = "!08 1, $ff, 'a'"
+summary = "Même effet que !byte."
+
+[[keyword]]
+name = "!16"
+syntax = "!16 $1234, start"
+summary = "Même effet que !word."
+
+[[keyword]]
+name = "!24"
+syntax = "!24 $123456"
+summary = "Nombres sur 24 bits, dans l'ordre du processeur."
+
+[[keyword]]
+name = "!32"
+syntax = "!32 $12345678"
+summary = "Nombres sur 32 bits, dans l'ordre du processeur."
+
+[[keyword]]
+name = "!8"
+syntax = "!8 1, $ff, 'a'"
+summary = "Même effet que !byte."
+
+[[keyword]]
+name = "!addr"
+syntax = "!addr border = $d020"
+summary = "Indique que les noms définis ici sont des adresses."
+
+[[keyword]]
+name = "!address"
+syntax = "!address border = $d020"
+summary = "Même effet que !addr."
+
+[[keyword]]
+name = "!al"
+syntax = "!al"
+summary = "65816 : les valeurs immédiates de l'accumulateur tiennent sur 16 bits."
+
+[[keyword]]
+name = "!align"
+syntax = "!align 63, 0, 0"
+summary = "Avance jusqu'à ce que l'adresse, limitée aux bits de la première valeur, soit égale à la seconde : !align 63, 0 donne un multiple de 64. La troisième valeur remplit le vide."
+
+[[keyword]]
+name = "!as"
+syntax = "!as"
+summary = "65816 : les valeurs immédiates de l'accumulateur tiennent sur 8 bits."
+
+[[keyword]]
+name = "!be16"
+syntax = "!be16 $1234"
+summary = "Nombres sur 16 bits, octet de poids fort en premier."
+
+[[keyword]]
+name = "!be24"
+syntax = "!be24 $1234"
+summary = "Nombres sur 24 bits, octet de poids fort en premier."
+
+[[keyword]]
+name = "!be32"
+syntax = "!be32 $1234"
+summary = "Nombres sur 32 bits, octet de poids fort en premier."
+
+[[keyword]]
+name = "!bin"
+syntax = "!bin \"music.bin\", $1000, 2"
+summary = "Même effet que !binary."
+
+[[keyword]]
+name = "!binary"
+syntax = "!binary \"music.bin\", $1000, 2"
+summary = "Insère les octets d'un fichier : taille et nombre d'octets à sauter s'ils sont donnés. Le chemin part du dossier du fichier principal."
+
+[[keyword]]
+name = "!by"
+syntax = "!by 1, $ff, 'a'"
+summary = "Même effet que !byte."
+
+[[keyword]]
+name = "!byt"
+syntax = "!byt 1, $ff, 'a'"
+summary = "Même effet que !byte."
+
+[[keyword]]
+name = "!byte"
+syntax = "!byte 1, $ff, 'a'"
+summary = "Octets, de -128 à 255."
+
+[[keyword]]
+name = "!cbm"
+syntax = "!cbm"
+summary = "Même effet que !convtab pet. Refusé par les versions récentes."
+
+[[keyword]]
+name = "!convtab"
+syntax = "!convtab pet"
+summary = "Choisit la conversion de !text : pet, raw, scr ou un fichier de 256 octets. Avec un bloc, seulement à l'intérieur."
+
+[[keyword]]
+name = "!cpu"
+syntax = "!cpu 65c02"
+summary = "Choisit le processeur : 6502, 6510, 65c02, 65816, c64dtv2… Avec un bloc, seulement à l'intérieur."
+
+[[keyword]]
+name = "!ct"
+syntax = "!ct pet"
+summary = "Même effet que !convtab."
+
+[[keyword]]
+name = "!debug"
+syntax = "!debug \"here\""
+summary = "Affiche un message quand le détail demandé à ACME est élevé."
+
+[[keyword]]
+name = "!do"
+syntax = "!do { … } while n < 5"
+summary = "Boucle avec une condition avant ou après son bloc : while ou until."
+
+[[keyword]]
+name = "!endoffile"
+syntax = "!endoffile"
+summary = "Ignore la suite du fichier."
+
+[[keyword]]
+name = "!eof"
+syntax = "!eof"
+summary = "Même effet que !endoffile."
+
+[[keyword]]
+name = "!error"
+syntax = "!error \"too long\""
+summary = "Signale une erreur. Le programme n'est pas compilé."
+
+[[keyword]]
+name = "!fi"
+syntax = "!fi 16, $ff"
+summary = "Même effet que !fill."
+
+[[keyword]]
+name = "!fill"
+syntax = "!fill 16, $ff"
+summary = "Écrit plusieurs fois le même octet (0 par défaut)."
+
+[[keyword]]
+name = "!for"
+syntax = "!for i, 0, 7 { !byte i }"
+summary = "Boucle qui compte d'une valeur à une autre, ou parcourt une liste : !for x in [1, 2] { … }."
+
+[[keyword]]
+name = "!h"
+syntax = "!h 0a 1b2c"
+summary = "Même effet que !hex."
+
+[[keyword]]
+name = "!hex"
+syntax = "!hex 0a 1b2c"
+summary = "Octets écrits en hexadécimal, sans signe devant."
+
+[[keyword]]
+name = "!if"
+syntax = "!if size > 256 { … } else { … }"
+summary = "Assemble le bloc si la condition est vraie. Les noms utilisés doivent exister."
+
+[[keyword]]
+name = "!ifdef"
+syntax = "!ifdef NTSC { … } else { … }"
+summary = "Assemble le bloc si le nom est défini."
+
+[[keyword]]
+name = "!ifndef"
+syntax = "!ifndef NTSC { … }"
+summary = "Assemble le bloc si le nom n'est pas défini."
+
+[[keyword]]
+name = "!info"
+syntax = "!info \"size: \", end - start"
+summary = "Affiche un message, dans le journal de l'assembleur."
+
+[[keyword]]
+name = "!initmem"
+syntax = "!initmem $ea"
+summary = "Valeur de la mémoire que rien ne remplit."
+
+[[keyword]]
+name = "!le16"
+syntax = "!le16 $1234"
+summary = "Nombres sur 16 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = "!le24"
+syntax = "!le24 $1234"
+summary = "Nombres sur 24 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = "!le32"
+syntax = "!le32 $1234"
+summary = "Nombres sur 32 bits, octet de poids faible en premier."
+
+[[keyword]]
+name = "!macro"
+syntax = "!macro border .color { … }"
+summary = "Définit une macro, appelée par +border 5. Ses paramètres commencent par un point ; précédé de ~, un paramètre peut être modifié par la macro."
+
+[[keyword]]
+name = "!pet"
+syntax = "!pet \"hello\", 13"
+summary = "Texte en PETSCII."
+
+[[keyword]]
+name = "!pseudopc"
+syntax = "!pseudopc $c000 { … }"
+summary = "Code rangé ici, mais écrit pour tourner à une autre adresse, où le programme le copie."
+
+[[keyword]]
+name = "!raw"
+syntax = "!raw \"hello\""
+summary = "Texte sans aucune conversion."
+
+[[keyword]]
+name = "!realpc"
+syntax = "!realpc"
+summary = "Termine un !pseudopc sans bloc. Refusé par les versions récentes, qui emploient un bloc."
+
+[[keyword]]
+name = "!rl"
+syntax = "!rl"
+summary = "65816 : les valeurs immédiates de X et Y tiennent sur 16 bits."
+
+[[keyword]]
+name = "!rs"
+syntax = "!rs"
+summary = "65816 : les valeurs immédiates de X et Y tiennent sur 8 bits."
+
+[[keyword]]
+name = "!scr"
+syntax = "!scr \"hello\""
+summary = "Texte en codes écran."
+
+[[keyword]]
+name = "!scrxor"
+syntax = "!scrxor $80, \"hello\""
+summary = "Texte en codes écran, chacun combiné à une valeur par XOR : $80 l'affiche en inverse."
+
+[[keyword]]
+name = "!serious"
+syntax = "!serious \"no use to go on\""
+summary = "Signale une erreur et s'arrête là."
+
+[[keyword]]
+name = "!set"
+syntax = "!set count = count + 1"
+summary = "Donne à un nom une valeur qui peut changer ensuite."
+
+[[keyword]]
+name = "!skip"
+syntax = "!skip 16"
+summary = "Réserve de la place sans choisir son contenu."
+
+[[keyword]]
+name = "!sl"
+syntax = "!sl \"symbols.txt\""
+summary = "Même effet que !symbollist."
+
+[[keyword]]
+name = "!source"
+syntax = "!source \"lib/macros.a\""
+summary = "Lit un autre source. Le chemin part du dossier du fichier principal."
+
+[[keyword]]
+name = "!src"
+syntax = "!src \"lib/macros.a\""
+summary = "Même effet que !source."
+
+[[keyword]]
+name = "!subzone"
+syntax = "!subzone draw { … }"
+summary = "Zone à l'intérieur d'une autre. Refusée par les versions récentes : !zone suffit."
+
+[[keyword]]
+name = "!symbollist"
+syntax = "!symbollist \"symbols.txt\""
+summary = "Nomme le fichier des symboles. Dans Kernal Studio, c'est le projet qui le choisit : la ligne est sans effet."
+
+[[keyword]]
+name = "!sz"
+syntax = "!sz draw { … }"
+summary = "Même effet que !subzone."
+
+[[keyword]]
+name = "!text"
+syntax = "!text \"hello\", 13"
+summary = "Texte, converti par la table choisie par !convtab ; aucune par défaut."
+
+[[keyword]]
+name = "!to"
+syntax = "!to \"game.prg\", cbm"
+summary = "Nomme le programme et son format. Dans Kernal Studio, c'est le projet qui les choisit : la ligne est sans effet."
+
+[[keyword]]
+name = "!tx"
+syntax = "!tx \"hello\", 13"
+summary = "Même effet que !text."
+
+[[keyword]]
+name = "!txt"
+syntax = "!txt \"hello\", 13"
+summary = "Même effet que !text."
+
+[[keyword]]
+name = "!warn"
+syntax = "!warn \"to be checked\""
+summary = "Affiche un avertissement. Le programme est tout de même compilé."
+
+[[keyword]]
+name = "!while"
+syntax = "!while n < 5 { … }"
+summary = "Répète le bloc tant que la condition est vraie."
+
+[[keyword]]
+name = "!wo"
+syntax = "!wo $1234, start"
+summary = "Même effet que !word."
+
+[[keyword]]
+name = "!word"
+syntax = "!word $1234, start"
+summary = "Nombres sur 16 bits, dans l'ordre du processeur : octet de poids faible en premier sur un 6510."
+
+[[keyword]]
+name = "!xor"
+syntax = "!xor $ff { !byte 1 }"
+summary = "Combine par XOR les octets suivants, ou ceux du bloc, avec une valeur."
+
+[[keyword]]
+name = "!zn"
+syntax = "!zn draw { … }"
+summary = "Même effet que !zone."
+
+[[keyword]]
+name = "!zone"
+syntax = "!zone draw { … }"
+summary = "Ouvre une partie du source qui a ses propres noms en .nom. Sans bloc, jusqu'à la zone suivante."
+
+[[keyword]]
+name = "addr()"
+syntax = "addr(start)"
+summary = "La même valeur, marquée comme adresse."
+
+[[keyword]]
+name = "address()"
+syntax = "address(start)"
+summary = "Même effet que addr()."
+
+[[keyword]]
+name = "arccos()"
+syntax = "arccos(0.5)"
+summary = "Angle en radians qui a ce cosinus."
+
+[[keyword]]
+name = "arcsin()"
+syntax = "arcsin(0.5)"
+summary = "Angle en radians qui a ce sinus."
+
+[[keyword]]
+name = "arctan()"
+syntax = "arctan(1)"
+summary = "Angle en radians qui a cette tangente."
+
+[[keyword]]
+name = "cos()"
+syntax = "cos(angle)"
+summary = "Cosinus d'un angle en radians."
+
+[[keyword]]
+name = "float()"
+syntax = "float(1) / 3"
+summary = "Nombre à décimales : les divisions les gardent."
+
+[[keyword]]
+name = "int()"
+syntax = "int(3.7)"
+summary = "Retire les décimales."
+
+[[keyword]]
+name = "is_list()"
+syntax = "is_list(x)"
+summary = "1 si la valeur est une liste, 0 sinon."
+
+[[keyword]]
+name = "is_number()"
+syntax = "is_number(x)"
+summary = "1 si la valeur est un nombre, 0 sinon."
+
+[[keyword]]
+name = "is_string()"
+syntax = "is_string(x)"
+summary = "1 si la valeur est un texte, 0 sinon."
+
+[[keyword]]
+name = "len()"
+syntax = "len(\"hello\")"
+summary = "Longueur d'un texte ou d'une liste."
+
+[[keyword]]
+name = "sin()"
+syntax = "sin(angle)"
+summary = "Sinus d'un angle en radians."
+
+[[keyword]]
+name = "tan()"
+syntax = "tan(angle)"
+summary = "Tangente d'un angle en radians."

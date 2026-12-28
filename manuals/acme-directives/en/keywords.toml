@@ -1,0 +1,416 @@
+language = "acme"
+
+[[keyword]]
+name = "!08"
+syntax = "!08 1, $ff, 'a'"
+summary = "Same as !byte."
+
+[[keyword]]
+name = "!16"
+syntax = "!16 $1234, start"
+summary = "Same as !word."
+
+[[keyword]]
+name = "!24"
+syntax = "!24 $123456"
+summary = "Numbers on 24 bits, in the order of the processor."
+
+[[keyword]]
+name = "!32"
+syntax = "!32 $12345678"
+summary = "Numbers on 32 bits, in the order of the processor."
+
+[[keyword]]
+name = "!8"
+syntax = "!8 1, $ff, 'a'"
+summary = "Same as !byte."
+
+[[keyword]]
+name = "!addr"
+syntax = "!addr border = $d020"
+summary = "Says that the names defined here are addresses."
+
+[[keyword]]
+name = "!address"
+syntax = "!address border = $d020"
+summary = "Same as !addr."
+
+[[keyword]]
+name = "!al"
+syntax = "!al"
+summary = "65816: immediate values of the accumulator take 16 bits."
+
+[[keyword]]
+name = "!align"
+syntax = "!align 63, 0, 0"
+summary = "Advances until the address, limited to the bits of the first value, equals the second one: !align 63, 0 gives a multiple of 64. The third value fills the gap."
+
+[[keyword]]
+name = "!as"
+syntax = "!as"
+summary = "65816: immediate values of the accumulator take 8 bits."
+
+[[keyword]]
+name = "!be16"
+syntax = "!be16 $1234"
+summary = "Numbers on 16 bits, high byte first."
+
+[[keyword]]
+name = "!be24"
+syntax = "!be24 $1234"
+summary = "Numbers on 24 bits, high byte first."
+
+[[keyword]]
+name = "!be32"
+syntax = "!be32 $1234"
+summary = "Numbers on 32 bits, high byte first."
+
+[[keyword]]
+name = "!bin"
+syntax = "!bin \"music.bin\", $1000, 2"
+summary = "Same as !binary."
+
+[[keyword]]
+name = "!binary"
+syntax = "!binary \"music.bin\", $1000, 2"
+summary = "Inserts the bytes of a file: size and number of bytes to skip if they are given. The path starts from the folder of the main file."
+
+[[keyword]]
+name = "!by"
+syntax = "!by 1, $ff, 'a'"
+summary = "Same as !byte."
+
+[[keyword]]
+name = "!byt"
+syntax = "!byt 1, $ff, 'a'"
+summary = "Same as !byte."
+
+[[keyword]]
+name = "!byte"
+syntax = "!byte 1, $ff, 'a'"
+summary = "Bytes, from -128 to 255."
+
+[[keyword]]
+name = "!cbm"
+syntax = "!cbm"
+summary = "Same as !convtab pet. Refused by recent versions."
+
+[[keyword]]
+name = "!convtab"
+syntax = "!convtab pet"
+summary = "Chooses the conversion of !text: pet, raw, scr or a file of 256 bytes. With a block, only inside it."
+
+[[keyword]]
+name = "!cpu"
+syntax = "!cpu 65c02"
+summary = "Chooses the processor: 6502, 6510, 65c02, 65816, c64dtv2… With a block, only inside it."
+
+[[keyword]]
+name = "!ct"
+syntax = "!ct pet"
+summary = "Same as !convtab."
+
+[[keyword]]
+name = "!debug"
+syntax = "!debug \"here\""
+summary = "Shows a message when the detail asked of ACME is high."
+
+[[keyword]]
+name = "!do"
+syntax = "!do { … } while n < 5"
+summary = "Loop with a condition before or after its block: while or until."
+
+[[keyword]]
+name = "!endoffile"
+syntax = "!endoffile"
+summary = "Ignores the rest of the file."
+
+[[keyword]]
+name = "!eof"
+syntax = "!eof"
+summary = "Same as !endoffile."
+
+[[keyword]]
+name = "!error"
+syntax = "!error \"too long\""
+summary = "Reports an error. The program is not built."
+
+[[keyword]]
+name = "!fi"
+syntax = "!fi 16, $ff"
+summary = "Same as !fill."
+
+[[keyword]]
+name = "!fill"
+syntax = "!fill 16, $ff"
+summary = "Writes the same byte several times (0 by default)."
+
+[[keyword]]
+name = "!for"
+syntax = "!for i, 0, 7 { !byte i }"
+summary = "Loop that counts from a value to another, or goes through a list: !for x in [1, 2] { … }."
+
+[[keyword]]
+name = "!h"
+syntax = "!h 0a 1b2c"
+summary = "Same as !hex."
+
+[[keyword]]
+name = "!hex"
+syntax = "!hex 0a 1b2c"
+summary = "Bytes written in hexadecimal, without any sign before them."
+
+[[keyword]]
+name = "!if"
+syntax = "!if size > 256 { … } else { … }"
+summary = "Assembles the block if the condition is true. The names it uses must exist."
+
+[[keyword]]
+name = "!ifdef"
+syntax = "!ifdef NTSC { … } else { … }"
+summary = "Assembles the block if the name is defined."
+
+[[keyword]]
+name = "!ifndef"
+syntax = "!ifndef NTSC { … }"
+summary = "Assembles the block if the name is not defined."
+
+[[keyword]]
+name = "!info"
+syntax = "!info \"size: \", end - start"
+summary = "Shows a message, in the log of the assembler."
+
+[[keyword]]
+name = "!initmem"
+syntax = "!initmem $ea"
+summary = "Value of the memory that nothing fills."
+
+[[keyword]]
+name = "!le16"
+syntax = "!le16 $1234"
+summary = "Numbers on 16 bits, low byte first."
+
+[[keyword]]
+name = "!le24"
+syntax = "!le24 $1234"
+summary = "Numbers on 24 bits, low byte first."
+
+[[keyword]]
+name = "!le32"
+syntax = "!le32 $1234"
+summary = "Numbers on 32 bits, low byte first."
+
+[[keyword]]
+name = "!macro"
+syntax = "!macro border .color { … }"
+summary = "Defines a macro, called with +border 5. Its parameters start with a dot; with ~ before it, a parameter can be changed by the macro."
+
+[[keyword]]
+name = "!pet"
+syntax = "!pet \"hello\", 13"
+summary = "Text in PETSCII."
+
+[[keyword]]
+name = "!pseudopc"
+syntax = "!pseudopc $c000 { … }"
+summary = "Code stored here, but written to run at another address, where the program copies it."
+
+[[keyword]]
+name = "!raw"
+syntax = "!raw \"hello\""
+summary = "Text without any conversion."
+
+[[keyword]]
+name = "!realpc"
+syntax = "!realpc"
+summary = "Ends a !pseudopc without a block. Refused by recent versions, which use a block."
+
+[[keyword]]
+name = "!rl"
+syntax = "!rl"
+summary = "65816: immediate values of X and Y take 16 bits."
+
+[[keyword]]
+name = "!rs"
+syntax = "!rs"
+summary = "65816: immediate values of X and Y take 8 bits."
+
+[[keyword]]
+name = "!scr"
+syntax = "!scr \"hello\""
+summary = "Text in screen codes."
+
+[[keyword]]
+name = "!scrxor"
+syntax = "!scrxor $80, \"hello\""
+summary = "Text in screen codes, each combined with a value by XOR: $80 shows it in reverse."
+
+[[keyword]]
+name = "!serious"
+syntax = "!serious \"no use to go on\""
+summary = "Reports an error and stops there."
+
+[[keyword]]
+name = "!set"
+syntax = "!set count = count + 1"
+summary = "Gives a name a value that can change later."
+
+[[keyword]]
+name = "!skip"
+syntax = "!skip 16"
+summary = "Leaves room without choosing what it holds."
+
+[[keyword]]
+name = "!sl"
+syntax = "!sl \"symbols.txt\""
+summary = "Same as !symbollist."
+
+[[keyword]]
+name = "!source"
+syntax = "!source \"lib/macros.a\""
+summary = "Reads another source. The path starts from the folder of the main file."
+
+[[keyword]]
+name = "!src"
+syntax = "!src \"lib/macros.a\""
+summary = "Same as !source."
+
+[[keyword]]
+name = "!subzone"
+syntax = "!subzone draw { … }"
+summary = "Zone inside another one. Refused by recent versions: !zone does it."
+
+[[keyword]]
+name = "!symbollist"
+syntax = "!symbollist \"symbols.txt\""
+summary = "Names the file of the symbols. In Kernal Studio, the project chooses it: the line has no effect."
+
+[[keyword]]
+name = "!sz"
+syntax = "!sz draw { … }"
+summary = "Same as !subzone."
+
+[[keyword]]
+name = "!text"
+syntax = "!text \"hello\", 13"
+summary = "Text, converted by the table that !convtab chose; none by default."
+
+[[keyword]]
+name = "!to"
+syntax = "!to \"game.prg\", cbm"
+summary = "Names the program and its format. In Kernal Studio, the project chooses them: the line has no effect."
+
+[[keyword]]
+name = "!tx"
+syntax = "!tx \"hello\", 13"
+summary = "Same as !text."
+
+[[keyword]]
+name = "!txt"
+syntax = "!txt \"hello\", 13"
+summary = "Same as !text."
+
+[[keyword]]
+name = "!warn"
+syntax = "!warn \"to be checked\""
+summary = "Shows a warning. The program is still built."
+
+[[keyword]]
+name = "!while"
+syntax = "!while n < 5 { … }"
+summary = "Repeats the block as long as the condition is true."
+
+[[keyword]]
+name = "!wo"
+syntax = "!wo $1234, start"
+summary = "Same as !word."
+
+[[keyword]]
+name = "!word"
+syntax = "!word $1234, start"
+summary = "Numbers on 16 bits, in the order of the processor: low byte first on a 6510."
+
+[[keyword]]
+name = "!xor"
+syntax = "!xor $ff { !byte 1 }"
+summary = "Combines the bytes that follow, or those of the block, with a value by XOR."
+
+[[keyword]]
+name = "!zn"
+syntax = "!zn draw { … }"
+summary = "Same as !zone."
+
+[[keyword]]
+name = "!zone"
+syntax = "!zone draw { … }"
+summary = "Starts a part of the source with its own names in .name. Without a block, up to the next zone."
+
+[[keyword]]
+name = "addr()"
+syntax = "addr(start)"
+summary = "The same value, marked as an address."
+
+[[keyword]]
+name = "address()"
+syntax = "address(start)"
+summary = "Same as addr()."
+
+[[keyword]]
+name = "arccos()"
+syntax = "arccos(0.5)"
+summary = "Angle in radians that has this cosine."
+
+[[keyword]]
+name = "arcsin()"
+syntax = "arcsin(0.5)"
+summary = "Angle in radians that has this sine."
+
+[[keyword]]
+name = "arctan()"
+syntax = "arctan(1)"
+summary = "Angle in radians that has this tangent."
+
+[[keyword]]
+name = "cos()"
+syntax = "cos(angle)"
+summary = "Cosine of an angle in radians."
+
+[[keyword]]
+name = "float()"
+syntax = "float(1) / 3"
+summary = "Number with decimals: divisions keep them."
+
+[[keyword]]
+name = "int()"
+syntax = "int(3.7)"
+summary = "Removes the decimals."
+
+[[keyword]]
+name = "is_list()"
+syntax = "is_list(x)"
+summary = "1 if the value is a list, 0 otherwise."
+
+[[keyword]]
+name = "is_number()"
+syntax = "is_number(x)"
+summary = "1 if the value is a number, 0 otherwise."
+
+[[keyword]]
+name = "is_string()"
+syntax = "is_string(x)"
+summary = "1 if the value is a text, 0 otherwise."
+
+[[keyword]]
+name = "len()"
+syntax = "len(\"hello\")"
+summary = "Length of a text or a list."
+
+[[keyword]]
+name = "sin()"
+syntax = "sin(angle)"
+summary = "Sine of an angle in radians."
+
+[[keyword]]
+name = "tan()"
+syntax = "tan(angle)"
+summary = "Tangent of an angle in radians."

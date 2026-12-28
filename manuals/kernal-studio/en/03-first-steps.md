@@ -26,7 +26,7 @@ Choose **New project…** on the welcome screen or in the File menu. Give a name
 
 ![The new project window](images/new-project.png)
 
-For assembly, keep **KernalKompiler**, the included assembler. [Building a program](#assemblers) explains when to choose KickAss instead.
+For assembly, keep **KernalKompiler**, the included assembler. [Building a program](#assemblers) explains when to choose KickAss, 64tass or ACME instead.
 
 The project starts with a small program, ready to run.
 

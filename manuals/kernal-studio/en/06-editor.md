@@ -14,6 +14,8 @@ move_ship:
 //endregion
 ```
 
+In a 64tass project, the markers are `;region` and `;endregion`, and the pairs of directives, such as `.proc` and `.pend`, make blocks too. In an ACME project, the markers are the same, and the braces make blocks too.
+
 ![A source with all its blocks folded](images/folding.png)
 
 F4 folds or unfolds the block of the cursor, Shift+F4 folds everything, Ctrl+F4 unfolds everything.
@@ -56,3 +58,5 @@ Ctrl+Shift+F and Ctrl+Shift+H do the same in the whole project. Before replacing
 ## Indentation {#indentation}
 
 A new line starts like the previous one. Tab and Shift+Tab move the selected lines. The width of a tab, and the choice between tabs and spaces, are in **File ▸ Settings… ▸ Editor**.
+
+**Edit ▸ Comment or uncomment lines** (Ctrl+Shift+K) puts the selected lines, or that of the cursor, in comments. The same command brings them back.

@@ -32,6 +32,14 @@ The manuals are not installed: see [Get the manuals](#get-manuals).
 
 Give the location of `KickAss.jar` in **File ▸ Settings… ▸ Tools ▸ Assembler**, and of Java if it is not found by itself. **Check the tools** says what is missing. Without KickAss, choose KernalKompiler in the [project settings](#project-settings).
 
+## 64tass is not found {#problem-tass}
+
+Install it, then give its location in **File ▸ Settings… ▸ Tools ▸ Assembler** if the system does not find it by itself.
+
+## ACME is not found {#problem-acme}
+
+Install it, then give its location in **File ▸ Settings… ▸ Tools ▸ Assembler** if the system does not find it by itself.
+
 ## A program works in VICE but not here {#problem-emulation}
 
 The emulator can be wrong. Please report it, with the smallest program that shows the difference.
@@ -49,6 +57,17 @@ Unsaved changes are kept apart every two seconds. After a crash or a power cut, 
 If a file changed on disk since, a bar asks which version to keep: see [Files changed by another program](#changed-files).
 
 A crash also leaves a report. **Copy the last crash report**, in **Help ▸ About Kernal Studio**, copies it to paste it in a message. Nothing is sent by itself.
+
+## The emulator stopped because of an internal error {#problem-emulator-crash}
+
+Only the emulator crashed: a bar under the toolbar says so, and files can still be edited and saved. The panels keep the last state of the machine.
+
+| Button | Effect |
+|---|---|
+| **Start a new machine** | A stopped machine, with the same settings and breakpoints. The program in memory, the disk, the tape and the cartridge are lost, with their changes not saved |
+| **Copy the last crash report** | Copies the report, to paste it in a message |
+
+Without a project, the [quick slots](#quick-slots) are lost too.
 
 ## Report a problem {#report}
 

@@ -32,6 +32,14 @@ Les manuels ne sont pas installés : voir [Obtenir les manuels](#get-manuals).
 
 Indiquer l’emplacement de `KickAss.jar` dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur**, et celui de Java s’il n’est pas trouvé tout seul. **Vérifier les outils** dit ce qui manque. Sans KickAss, choisir KernalKompiler dans les [paramètres du projet](#project-settings).
 
+## 64tass est introuvable {#problem-tass}
+
+L’installer, puis indiquer son emplacement dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur** si le système ne le trouve pas tout seul.
+
+## ACME est introuvable {#problem-acme}
+
+L’installer, puis indiquer son emplacement dans **Fichier ▸ Paramètres… ▸ Outils ▸ Assembleur** si le système ne le trouve pas de lui-même.
+
 ## Un programme marche dans VICE mais pas ici {#problem-emulation}
 
 L’émulateur peut se tromper. Merci de le signaler, avec le plus petit programme qui montre la différence.
@@ -49,6 +57,17 @@ Les modifications non enregistrées sont mises de côté toutes les deux seconde
 Si un fichier a changé sur le disque entre-temps, une barre demande quelle version garder : voir [Fichiers modifiés par un autre programme](#changed-files).
 
 Un plantage laisse aussi un rapport. **Copier le dernier rapport de plantage**, dans **Aide ▸ À propos de Kernal Studio**, le copie pour le coller dans un message. Rien n’est envoyé tout seul.
+
+## L’émulateur s’est arrêté à cause d’une erreur interne {#problem-emulator-crash}
+
+Seul l’émulateur a planté : une barre sous la barre d’outils le signale, et les fichiers peuvent encore être modifiés et enregistrés. Les panneaux gardent le dernier état de la machine.
+
+| Bouton | Effet |
+|---|---|
+| **Démarrer une nouvelle machine** | Une machine arrêtée, avec les mêmes réglages et points d’arrêt. Le programme en mémoire, la disquette, la cassette et la cartouche sont perdus, avec leurs modifications non enregistrées |
+| **Copier le dernier rapport de plantage** | Copie le rapport, pour le coller dans un message |
+
+Sans projet, les [emplacements rapides](#quick-slots) sont perdus aussi.
 
 ## Signaler un problème {#report}
 
