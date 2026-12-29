@@ -9,6 +9,7 @@
 | Appearance | interface, editor theme, toolbar |
 | Emulator | default machine, screen, ROMs, keyboard, joystick |
 | Tools | KickAss, 64tass, ACME, VICE and tests, documentation |
+| Applications menu | launcher, icon and file types of the AppImage; shown only there: see [Applications menu](#applications-menu) |
 
 ## Appearance {#appearance}
 

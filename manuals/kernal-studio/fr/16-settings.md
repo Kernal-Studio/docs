@@ -9,6 +9,7 @@
 | Apparence | interface, thème de l’éditeur, barre d’outils |
 | Émulateur | machine par défaut, écran, ROM, clavier, manette |
 | Outils | KickAss, 64tass, ACME, VICE et tests, documentation |
+| Menu des applications | lanceur, icône et types de fichiers de l’AppImage ; affichée seulement dans celle-ci : voir [Menu des applications](#applications-menu) |
 
 ## Apparence {#appearance}
 
