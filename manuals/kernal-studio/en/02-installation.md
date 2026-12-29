@@ -12,6 +12,19 @@ chmod +x kernal-studio-*.AppImage
 
 It runs on Debian 12, Ubuntu 22.04, Fedora, RHEL 9 and later versions. If it does not start on a system without FUSE, run it with `--appimage-extract-and-run`.
 
+### Applications menu {#applications-menu}
+
+The first time, the AppImage offers to add itself to the applications menu, with its icon and its file types. The launcher then follows the AppImage when it is updated or moved. **File ▸ Settings… ▸ Applications menu** adds or removes it later.
+
+The file manager can then open these files with Kernal Studio:
+
+| Files | Opened in |
+|---|---|
+| `.prg` `.d64` `.g64` `.t64` `.tap` | the emulator |
+| `.asm` `.bas` `.sprites` `.font` `.bitmap` `.music` `.sid` | the editor, in their project if they are in one |
+
+Each file opens a new window of Kernal Studio. Cartridges (`.crt`) are not in the list, because security certificates have the same extension: open them with **Emulator ▸ Cartridge**.
+
 ## Windows {#install-windows}
 
 Unpack the `.zip` and run `kernal-studio.exe`. The program is not signed, so Windows shows a warning at the first start: choose **More info**, then **Run anyway**.

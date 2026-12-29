@@ -12,6 +12,19 @@ chmod +x kernal-studio-*.AppImage
 
 Il fonctionne sur Debian 12, Ubuntu 22.04, Fedora, RHEL 9 et les versions suivantes. S’il ne démarre pas sur un système sans FUSE, le lancer avec `--appimage-extract-and-run`.
 
+### Menu des applications {#applications-menu}
+
+La première fois, l’AppImage propose de s’ajouter au menu des applications, avec son icône et ses types de fichiers. Le lanceur suit ensuite l’AppImage quand elle est mise à jour ou déplacée. **Fichier ▸ Paramètres… ▸ Menu des applications** permet de l’ajouter ou de le supprimer plus tard.
+
+Le gestionnaire de fichiers peut alors ouvrir ces fichiers avec Kernal Studio :
+
+| Fichiers | Ouverts dans |
+|---|---|
+| `.prg` `.d64` `.g64` `.t64` `.tap` | l’émulateur |
+| `.asm` `.bas` `.sprites` `.font` `.bitmap` `.music` `.sid` | l’éditeur, dans leur projet s’ils en ont un |
+
+Chaque fichier ouvre une nouvelle fenêtre de Kernal Studio. Les cartouches (`.crt`) ne sont pas dans la liste, car les certificats de sécurité ont la même extension : les ouvrir avec **Émulateur ▸ Cartouche**.
+
 ## Windows {#install-windows}
 
 Décompresser le `.zip` et lancer `kernal-studio.exe`. Le programme n’est pas signé : Windows affiche un avertissement au premier lancement. Choisir **Informations complémentaires**, puis **Exécuter quand même**.
