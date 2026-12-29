@@ -34,9 +34,11 @@ As on the real machine, the tape only moves when the computer starts the motor. 
 |---|---|
 | Standard 8K, 16K, Ultimax | |
 | Magic Desk, Ocean, Simons' BASIC, Epyx FastLoad | |
-| Action Replay | **Freeze** interrupts the program and opens its menu |
+| Freezers: Action Replay, Retro Replay, Nordic Power, Atomic Power, Final Cartridge I and III, KCS Power, Super Snapshot V5, Freeze Frame | **Freeze** interrupts the program and opens the menu of the cartridge; **Reset** restarts the machine and keeps its memory |
 | EasyFlash | **Save the cartridge as…** keeps what was written in its memory |
 
-Final Cartridge, Retro Replay and similar ones are not supported.
+**Freeze** and **Reset** are the two buttons of the real cartridge. They are in **Emulator ▸ Cartridge** and in the toolbar.
+
+Super Snapshot V4, Final Cartridge Plus, Expert and Magic Formel are not supported.
 
 The manual [C64 peripherals and file formats](peripherals#overview) details the drive, the tapes and these files.
