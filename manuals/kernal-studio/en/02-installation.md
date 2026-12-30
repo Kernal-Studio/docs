@@ -29,13 +29,13 @@ Each file opens a new window of Kernal Studio. Cartridges (`.crt`) are not in th
 
 Unpack the `.zip` and run `kernal-studio.exe`. The program is not signed, so Windows shows a warning at the first start: choose **More info**, then **Run anyway**.
 
+**Note:** the Windows package has not been tried on a real machine yet. Reports are welcome.
+
 ## macOS {#install-macos}
 
 Open the `.dmg` and drag Kernal Studio to Applications. The program is not signed: after the first attempt to open it, go to **System Settings ▸ Privacy & Security** and choose **Open Anyway**.
 
 The function keys may need Fn. macOS keeps F11 (step into) for itself until that shortcut is turned off in **System Settings ▸ Keyboard**.
-
-**Note:** the Windows and macOS packages have not been tried on real machines yet. Reports are welcome.
 
 ## Updates {#updates}
 
