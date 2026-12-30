@@ -29,13 +29,13 @@ Chaque fichier ouvre une nouvelle fenêtre de Kernal Studio. Les cartouches (`.c
 
 Décompresser le `.zip` et lancer `kernal-studio.exe`. Le programme n’est pas signé : Windows affiche un avertissement au premier lancement. Choisir **Informations complémentaires**, puis **Exécuter quand même**.
 
+**Note :** le paquet pour Windows n’a pas encore été essayé sur une vraie machine. Les retours sont bienvenus.
+
 ## macOS {#install-macos}
 
 Ouvrir le `.dmg` et glisser Kernal Studio dans Applications. Le programme n’est pas signé : après la première tentative d’ouverture, aller dans **Réglages Système ▸ Confidentialité et sécurité** et choisir **Ouvrir quand même**.
 
 Les touches de fonction peuvent nécessiter Fn. macOS garde F11 (pas à pas détaillé) pour lui tant que ce raccourci n’est pas désactivé dans **Réglages Système ▸ Clavier**.
-
-**Note :** les paquets pour Windows et macOS n’ont pas encore été essayés sur de vraies machines. Les retours sont bienvenus.
 
 ## Mises à jour {#updates}
 
